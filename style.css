@@ -510,3 +510,10 @@ html:not(.theme-apple):not(.theme-stripe) .hero .hero-logo{filter:brightness(0) 
 /* menu laman utama: "Loan Calculator" sentiasa satu baris (981-1100px) */
 .top .nav a{white-space:nowrap}
 @media (min-width:981px) and (max-width:1100px){.top{gap:10px}.top .nav{gap:12px;font-size:12px}.top .btn-wa{padding-left:14px;padding-right:14px}}
+
+/* kad harga laman utama: gambar sisi kereta menghadap kanan */
+.price-index a{overflow:hidden}
+.price-index .pi-img{display:flex;align-items:center;justify-content:center;height:104px;margin:-14px -16px 10px;padding:10px 12px;background:linear-gradient(#f5f5f7,#e9e9ee)}
+.price-index .pi-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.price-index .pi-img img.faces-left{transform:scaleX(-1)}
+@media (max-width:620px){.price-index .pi-img{height:88px;margin:-12px -12px 9px;padding:8px}}

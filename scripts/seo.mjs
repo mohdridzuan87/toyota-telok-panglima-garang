@@ -467,6 +467,8 @@ ${D.models.map(m => `<section id="${m.id}">
     jsonld: [crumbs([[T.navHome, T.home], [T.navList, urlOf(lang)]]), listLd], date: ctx.date[lang], waMsg: T.waGeneral, v: ctx.v });
 }
 
+// gambar sisi pada kad harga laman utama; gambar rasmi Toyota menghadap kiri, dicermin supaya menghadap KANAN (arahan Wan)
+const homeSide = m => { const src = sideFor(m.name); return src ? `<span class="pi-img"><img src="/${src}"${src.startsWith("img/side/") ? ' class="faces-left"' : ""} alt="" loading="lazy"></span>` : ""; };
 // Senarai harga ringkas dalam halaman utama (HTML statik)
 function homeBlock(lang, D, ctx) {
   const T = TXT[lang];
@@ -477,7 +479,7 @@ function homeBlock(lang, D, ctx) {
     <h2>${T.homeH2(ctx.month[lang])}</h2>
     <p class="sub">${T.homeSub(ctx.date[lang])}</p>
     <ul class="price-index">
-${D.models.map(m => `      <li><a href="${urlOf(lang, m.id).slice(lang === "en" ? 4 : 1)}"><b>Toyota ${esc(m.name)}</b><span>${T.fromW} ${rm(Math.min(...m.grades.map(g => g.price)))}*</span></a></li>`).join("\n")}
+${D.models.map(m => `      <li><a href="${urlOf(lang, m.id).slice(lang === "en" ? 4 : 1)}">${homeSide(m)}<b>Toyota ${esc(m.name)}</b><span>${T.fromW} ${rm(Math.min(...m.grades.map(g => g.price)))}*</span></a></li>`).join("\n")}
     </ul>
     <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>
   </div>
