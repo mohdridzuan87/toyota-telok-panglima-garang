@@ -162,7 +162,7 @@ const PYTHON = process.env.PYTHON || (process.platform === "win32" ? "python" : 
 const colourProblems = [], noPrice = new Set(); // noPrice: PDF yang pembaca harga gagal; tak disimpan dalam cache
 function addPrices(link, pdf, file) {
   try {
-    const { rows } = JSON.parse(execFileSync(PYTHON, ["-I", "-B", path.join(ROOT, "scripts", "colours.py"), file], { encoding: "utf8" }));
+    const { rows } = JSON.parse(execFileSync(PYTHON, ["-B", path.join(ROOT, "scripts", "colours.py"), file], { encoding: "utf8" }));
     if (!rows.length && pdf.rows.length) throw new Error("jadual warna tak dijumpai");
     // Nama, kod & harga daripada bacaan kedudukan (muktamad). Bacaan teks pernah menganjak kod/harga ke baris lain,
     // jadi daripadanya hanya diambil ketersediaan ikut varian, dipadankan ikut NAMA warna.
@@ -172,7 +172,7 @@ function addPrices(link, pdf, file) {
     });
   } catch (e) {
     noPrice.add(link);
-    colourProblems.push("Pembaca harga warna gagal: " + link + " (" + String(e.message).split("\n")[0] + ")");
+    colourProblems.push("Pembaca harga warna gagal: " + link + " (" + String(e.stderr || e.message).trim().split("\n").pop() + ")");
   }
   return pdf;
 }
