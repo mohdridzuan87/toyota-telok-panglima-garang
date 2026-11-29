@@ -105,7 +105,7 @@ if (!tiles.length && prevData) { // promo gagal: kekalkan rebate lama
 
 /* ---------- 3. Harga warna dari PDF senarai harga ---------- */
 // PARSER_V: naikkan bila parsePdfText berubah supaya semua PDF dibaca semula (cache lama dibuang)
-const PARSER_V = 3;
+const PARSER_V = 4;
 let cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
 if (cache.__v !== PARSER_V) cache = { __v: PARSER_V };
 const normC = s => String(s || "").toLowerCase().replace(/\(2-?\s?tone\)|\b2-?\s?tone\b|with black roof/g, " 2tone ").replace(/\([^)]*\)/g, " ")
@@ -119,7 +119,8 @@ function parsePdfText(txt) {
       on = true;
       // Lajur varian dalam pengepala jadual (selepas "Code"), tanpa "Price" dan teks hubungan
       const after = ln.split(/\bCode\b/)[1];
-      if (after) cols = after.split(/\s{2,}/).map(s => s.trim()).filter(s => s && !/^price$/i.test(s) && !/information|contact|toyota|website|freephone/i.test(s));
+      // Fortuner: tajuk "2.8 VRZ A/T 4x4 2.7 SRZ A/T 4x4" cuma dipisah satu ruang, jadi pecah juga selepas "4x4"
+      if (after) cols = after.split(/\s{2,}|(?<=4x4)\s+/i).map(s => s.trim()).filter(s => s && !/^price$/i.test(s) && !/information|contact|toyota|website|freephone/i.test(s));
     }
     if (!on) continue;
     // Kod warna kadang-kadang di baris SENDIRI di atas nama (cth. Yaris "089" lalu "1) Platinum White Pearl")
