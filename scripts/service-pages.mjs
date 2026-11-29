@@ -36,6 +36,10 @@ const S = {
     related: "Model Berkaitan",
     imgOnly: "Untuk kod model ini, sila rujuk jadual rasmi Toyota di bawah. Angka dalam PDF tak lulus semakan automatik kami, jadi kami tak taip semula harganya.",
     zoom: "Tekan gambar untuk besarkan", sheetAlt: (n, code) => `Jadual service Maxcheck Toyota ${n} ${code}`,
+    oddItem: (pk, ticked, parts) => `${pk} (item bertanda ${ticked}, ditulis ${parts})`,
+    oddMany: list => `Dalam PDF Toyota, jumlah item bertanda ✓ tak sama dengan Total Parts Amount yang ditulis: ${list}. Harga di sini ikut angka dalam PDF. Untuk senarai alat ganti, rujuk jadual rasmi di bawah dan sahkan dengan Service Advisor di Toyota Service Centre.`,
+    overItem: (pk, price, ala) => `${pk}: Package Price ${price}, Total Ala Carte ${ala}`,
+    over: list => `Dalam jadual Toyota sendiri, Package Price ini lebih tinggi daripada Total Ala Carte Price. ${list}. Kami papar tepat seperti yang Toyota tulis; sila sahkan harga akhir dengan Service Advisor di Toyota Service Centre.`,
     odd: (pk, ticked, parts) => `Dalam PDF Toyota, item bertanda ✓ untuk ${pk} berjumlah ${ticked}, tetapi Total Parts Amount ditulis ${parts}. Harga di sini ikut angka dalam PDF. Untuk senarai alat ganti, rujuk jadual rasmi di bawah dan sahkan dengan Service Advisor.`,
     extraImg: "Rujuk bahagian “Other Service Requirement” dalam jadual rasmi di bawah.",
     applies: "Nota Toyota: untuk",
@@ -82,6 +86,10 @@ const S = {
     related: "Related Models",
     imgOnly: "For this model code, please see Toyota's official sheet below. The figures in the PDF did not pass our automatic checks, so we have not retyped them.",
     zoom: "Tap the image to enlarge", sheetAlt: (n, code) => `Toyota ${n} ${code} Maxcheck service schedule`,
+    oddItem: (pk, ticked, parts) => `${pk} (ticked items ${ticked}, printed ${parts})`,
+    oddMany: list => `In Toyota's PDF, the ticked items do not add up to the printed Total Parts Amount: ${list}. The prices here follow the PDF. For the parts list, see the official sheet below and confirm with your Service Advisor at a Toyota Service Centre.`,
+    overItem: (pk, price, ala) => `${pk}: Package Price ${price}, Total Ala Carte ${ala}`,
+    over: list => `In Toyota's own sheet, this Package Price is higher than the Total Ala Carte Price. ${list}. We show it exactly as Toyota prints it; please confirm the final price with your Service Advisor at a Toyota Service Centre.`,
     odd: (pk, ticked, parts) => `In Toyota's PDF, the items ticked for ${pk} add up to ${ticked}, but the Total Parts Amount is printed as ${parts}. The prices here follow the PDF. For the parts list, see the official sheet below and confirm with your Service Advisor.`,
     extraImg: "See “Other Service Requirement” on the official sheet below.",
     applies: "Toyota's note: applies to",
@@ -148,13 +156,17 @@ function variantBlock(lang, name, v, esc) {
   const totals = [
     sum("Total Parts Amount", p => cents(p.parts)),
     sum("Labour Amount", p => (p.labour ? cents(p.labour) : "Free")),
+    ...(v.packages.some(p => p.ev) ? [sum("EV Inspection System", p => cents(p.ev))] : []),
     sum("Service Tax (8%)", p => cents(p.tax)),
     sum("Total Ala Carte Price", p => cents(p.ala), hasPk ? "" : "sv-pk"),
     ...(hasPk ? [sum("Package Price", p => money(p.price), "sv-pk")] : []),
     ...v.fullLabels.map((l, i) => sum(esc(l), p => money(p.full[i])))
   ].join("\n");
   const gaps = hasPk ? v.packages.filter(p => p.ala - p.price > GAP).map(p => `<p class="sv-warn">${T.gap(esc(p.name), money(p.price), cents(p.ala))}</p>`).join("") : "";
-  const odds = odd.map(o => `<p class="sv-warn">${T.odd(esc(o.name), cents(o.ticked), cents(o.parts))}</p>`).join("");
+  const over = v.over || [];
+  const odds = (odd.length === 1 ? `<p class="sv-warn">${T.odd(esc(odd[0].name), cents(odd[0].ticked), cents(odd[0].parts))}</p>`
+    : odd.length ? `<p class="sv-warn">${T.oddMany(odd.map(o => T.oddItem(esc(o.name), cents(o.ticked), cents(o.parts))).join("; "))}</p>` : "")
+    + (over.length ? `<p class="sv-warn">${T.over(over.map(o => T.overItem(esc(o.name), money(o.price), cents(o.ala))).join("; "))}</p>` : "");
   return `${applies}<p class="sv-sheetbtn"><button type="button" data-sheet="${esc(v.img)}">${T.sheetThis}</button></p>
 <h3>${T.byKm}</h3>
 <p class="p-note">${T.byKmHint}</p>

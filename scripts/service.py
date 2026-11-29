@@ -23,6 +23,18 @@ NAMES = {"COMPULSORY1STSERVICE": ("c1", "Compulsory 1st Service"), "COMPULSORY2N
          "SERVICEC": ("sc", "Service C"), "SERVICED": ("sd", "Service D"), "SERVICEE": ("se", "Service E")}
 
 
+# Jadual yang angka dalam PDF TOYOTA SENDIRI tak sepadan. Setiap satu dibaca dengan mata (30 Nov 2026) dan bacaan teks betul;
+# harga dipapar tepat seperti Toyota tulis, dengan amaran automatik. Kunci = (cap PDF, muka surat): bila Toyota tukar PDF,
+# pengecualian ini terbatal sendiri dan semakan penuh terpakai semula. Jangan tambah tanpa semak helaian itu dengan mata.
+VERIFIED = {
+    ("118381d01f2a", 1): {"ticks"},  # Toyota 86 ZN6: jumlah alat ganti bertanda beza RM0.30 daripada Total Parts
+    ("0dbf57f014f0", 1): {"pack"},   # Rush F850: Package Price Compulsory 1st RM268 > Ala Carte RM227.25
+    ("7df6591344c3", 5): {"ticks"},  # Hilux GUN135: harga unit minyak tak sepadan Total Parts (beza RM70 / RM50)
+    ("c2e5b646c369", 2): {"ticks"},  # GR Yaris AT: Air Cleaner bertanda tapi tak dikira dalam Total Parts (RM199.20)
+    ("3b8ab3507382", 1): {"pack"},   # Corolla Cross HEV ZVG10: Package Price Advance & Advance Plus > Ala Carte
+}
+
+
 class Bad(Exception):
     pass
 
@@ -75,7 +87,24 @@ def title_label(s):
     return re.sub(r"\s*-?\s*(\d+)\s*W\s*-?\s*(\d+)", r" \1W-\2", s, flags=re.I).strip()
 
 
-def parse_page(page):
+def covered_words(page, draws, words):
+    """Perkataan yang ditindih lapisan isi (kotak latar) yang dilukis SELEPAS teks itu, jadi tak nampak pada jadual."""
+    seq = {}
+    for span in page.get_texttrace():
+        for ch in span["chars"]:
+            seq[(chr(ch[0]), round(ch[3][0]), round((ch[3][1] + ch[3][3]) / 2))] = span["seqno"]
+    fills = [d for d in draws if d["type"] in ("f", "fs") and d.get("fill") is not None and (d.get("fill_opacity") or 1) > 0.99
+             and d["rect"].width > 30 and d["rect"].height > 8]
+    hidden = []
+    for w in words:
+        x, y = round(w[0]), (w[1] + w[3]) / 2
+        n = next((seq[(w[4][0], x + dx, round(y) + dy)] for dx in (0, -1, 1) for dy in (0, -1, 1, -2, 2) if (w[4][0], x + dx, round(y) + dy) in seq), None)
+        if n is not None and any(d["seqno"] > n and pymupdf.Point((w[0] + w[2]) / 2, y) in d["rect"] for d in fills):
+            hidden.append(w)
+    return hidden
+
+
+def parse_page(page, allow=frozenset()):
     words = page.get_text("words")
     draws = page.get_drawings()
     rows = group_rows(words)
@@ -145,6 +174,10 @@ def parse_page(page):
     need(len(anchors) >= 2, "terlalu sedikit baris alat ganti")
     right = max(w[2] for w in area if re.fullmatch(r"[\d,]+\.\d{2}", w[4]))
     qtys = sorted([w for w in area if w[0] > right and re.fullmatch(r"\d{1,2}", w[4])], key=mid)
+    if len(qtys) != len(anchors):  # cth. Fortuner: digit Qty lama tertinggal di bawah latar jadual
+        gone = covered_words(page, draws, qtys)
+        qtys = [w for w in qtys if w not in gone]
+        area = [w for w in area if w not in gone]
     need(len(qtys) == len(anchors), "bilangan Qty (%d) tak sama dengan baris harga (%d)" % (len(qtys), len(anchors)))
     own, loose = [[] for _ in anchors], []
     for w in area:
@@ -196,22 +229,28 @@ def parse_page(page):
     y_lab, y_tax, y_ala = find("LABOUR AMOUNT", y_parts), find("SERVICE TAX", y_parts), find("TOTAL ALA CARTE", y_parts)
     need(y_lab and y_tax and y_ala, "baris jumlah tak lengkap")
     parts, labour, tax, ala = (line_values(y) for y in (y_parts, y_lab, y_tax, y_ala))
+    y_ev = next((y for y, ws in rows if y_lab < y < y_tax and text(ws).upper().startswith("EV INSPECTION")), None)
+    ev = line_values(y_ev) if y_ev else [0.0] * len(cols)
     y_pack = find("PACKAGE PRICE", y_ala, 24)
     if y_pack and not amounts([w for w in row_at(y_pack) if w[0] >= left]):
         y_pack = None
     pack = line_values(y_pack) if y_pack else None  # sesetengah jadual (EV, GR) tiada Package Price
-    odd = []
+    odd, over = [], []
     for i, k in enumerate(keys):
         s = sum(it["unit"] * (it["per"][i] or it["qty"]) for it in items if it["on"][i])
         if not close(s, parts[i]):
             odd.append({"name": labels[i], "ticked": round(s, 2), "parts": parts[i]})
-        need(close(parts[i] + labour[i] + tax[i], ala[i]), "%s: parts+labour+tax != ala carte" % labels[i])
-        need(abs(tax[i] - labour[i] * 0.08) < 0.02, "%s: service tax bukan 8%% labour" % labels[i])
+        need(close(parts[i] + labour[i] + ev[i] + tax[i], ala[i]), "%s: parts+labour+tax != ala carte" % labels[i])
+        need(abs(tax[i] - (labour[i] + ev[i]) * 0.08) < 0.02, "%s: service tax bukan 8%% labour" % labels[i])
         if pack:
-            need(0 < pack[i] <= ala[i] + 0.01 and pack[i] > ala[i] * 0.85, "%s: package price %.2f pelik (ala carte %.2f)" % (labels[i], pack[i], ala[i]))
+            fine = 0 < pack[i] <= ala[i] + 0.01 and pack[i] > ala[i] * 0.85
+            if not fine and "pack" in allow and ala[i] * 0.85 < pack[i] < ala[i] * 1.5:  # disahkan dengan mata, lihat VERIFIED
+                over.append({"name": labels[i], "price": pack[i], "ala": ala[i]})
+                continue
+            need(fine, "%s: package price %.2f pelik (ala carte %.2f)" % (labels[i], pack[i], ala[i]))
 
     # kalau lebih separuh pakej tak sepadan, bacaan tak boleh dipercayai
-    need(len(odd) <= len(keys) // 2, "%s: jumlah alat ganti bertanda %.2f != Total Parts %.2f" % ((odd[0]["name"], odd[0]["ticked"], odd[0]["parts"]) if odd else ("", 0, 0)))
+    need("ticks" in allow or len(odd) <= len(keys) // 2, "%s: jumlah alat ganti bertanda %.2f != Total Parts %.2f" % ((odd[0]["name"], odd[0]["ticked"], odd[0]["parts"]) if odd else ("", 0, 0)))
 
     y_req = next(((w[1] + w[3]) / 2 for w in sorted(words, key=lambda w: w[1]) if w[4] == "Requirement:"), page.rect.height)
     full = []
@@ -240,9 +279,10 @@ def parse_page(page):
     d = re.search(r"Effective Date\s*:\s*(\d{1,2})\s*(?:st|nd|rd|th)?\s*([A-Za-z]+)\s*(\d{4})", " ".join(page.get_text().split()))
     need(d, "Effective Date tiada")
     packs = [{"key": k, "name": labels[i], "intervals": intervals[i], "parts": parts[i], "labour": labour[i], "tax": tax[i],
+              **({"ev": ev[i]} if y_ev else {}),
               "ala": ala[i], "price": pack[i] if pack else None, "full": [f["prices"][i] for f in full]} for i, k in enumerate(keys)]
     return {"effective": "%s %s %s" % d.groups(), "base": base, "packages": packs, "items": items,
-            "fullLabels": [f["label"] for f in full], "notes": notes, "extras": tables, "odd": odd}
+            "fullLabels": [f["label"] for f in full], "notes": notes, "extras": tables, "odd": odd, **({"over": over} if over else {})}
 
 
 def parse_extras(words):
@@ -362,14 +402,17 @@ def main():
                 blob = fetch(SITE + m["pdf"])
                 need(blob[:4] == b"%PDF", "bukan PDF")
                 doc = pymupdf.open(stream=blob, filetype="pdf")
-                before = {(v["code"], v["label"]) for v in old.get(sid, {}).get("variants", []) if v.get("ok", True) and not v.get("odd")}
+                before = {(v["code"], v["label"]) for v in old.get(sid, {}).get("variants", []) if v.get("ok", True) and not v.get("odd") and not v.get("over")}
+                stamp = hashlib.sha256(blob).hexdigest()[:12]
                 variants = []
                 for p in m["pages"]:  # hanya muka surat yang dipapar di /maxcheck/ (had generasi)
                     no = int(re.search(r"-(\d+)-[0-9a-f]{6}\.", p["img"]).group(1))
                     try:
-                        v = parse_page(doc[no - 1])
+                        v = parse_page(doc[no - 1], VERIFIED.get((stamp, no), frozenset()))
                         v["ok"] = True
                         text_ok += 1
+                        if v.get("over"):
+                            odd_list.append("%s muka %d (%s): Package Price > Ala Carte (%s)" % (m["id"], no, p["code"], ", ".join(o["name"] for o in v["over"])))
                         if v["odd"]:
                             line = "%s muka %d (%s): tanda tak sepadan Total Parts (%s)" % (m["id"], no, p["code"], ", ".join(o["name"] for o in v["odd"]))
                             odd_list.append(line)
