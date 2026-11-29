@@ -3,6 +3,7 @@
 //   senarai harga dalam index.html & en/index.html (antara penanda SEO-HARGA), llms.txt, sitemap.xml
 // Dipanggil oleh scripts/update.mjs selepas data.js ditulis. Boleh jalan sendiri: node scripts/seo.mjs
 import { careSection } from "./care.mjs";
+import { buildSearch } from "./search.mjs";
 import { rebatePage, rebateRows, rebateUrl, rebateText } from "./rebate-pages.mjs";
 import { servicePage, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText, serviceNote } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
@@ -139,6 +140,9 @@ const waBtn = (msg, label, cls = "") => `<a class="p-btn p-wa ${cls}" href="${es
 const urlOf = (lang, id) => `/${TXT[lang].dir}/${id ? id + "/" : ""}`;
 
 // Rangka halaman statik (satu gaya cerah yang kemas; tidak perlukan JavaScript)
+// carian dalam laman: butang di baris Kalkulator Loan + fail search.css / search.js (cap versi diisi dalam buildSeo)
+let SEARCH_HEAD = "";
+const searchBtn = label => `<button type="button" class="srch-btn" data-srch aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>${label}</span></button>`;
 function shell(lang, { id, title, desc, body, jsonld, date, waMsg, v, paths, head = "", scripts = "", bodyClass = "", cur = "pl", foot = "" }) {
   const T = TXT[lang], other = lang === "ms" ? "en" : "ms";
   const P = paths || { ms: urlOf("ms", id), en: urlOf("en", id) };
@@ -168,14 +172,14 @@ ${MARK}
 <link rel="manifest" href="/manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css?v=${v}">
-<script src="/analytics.js?v=1" defer></script>
+${SEARCH_HEAD}<script src="/analytics.js?v=1" defer></script>
 <script src="/open-app.js?v=1" defer></script>
 ${head}${jsonld.map(ld).join("\n")}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 <header class="p-top">
   <a class="p-brand" href="${T.home}"><img src="/img/toyota-emblem.svg" alt="Toyota" width="34" height="22"><span>Wan Jasni</span></a>
-  <nav class="p-nav"><img class="p-navlogo" src="/img/toyota-emblem.svg" alt="Toyota" width="40" height="26"><a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
+  <nav class="p-nav"><img class="p-navlogo" src="/img/toyota-emblem.svg" alt="Toyota" width="40" height="26"><a href="${T.home}#kalkulator">${T.navCalc}</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}</nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
   <a class="p-mx" href="/pricelist/"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
   <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Maxcheck</a>
@@ -408,7 +412,7 @@ ${oldLinks}<script>(function(){var l=new URLSearchParams(location.search).get("l
 <link rel="manifest" href="/manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css?v=${ctx.v}">
-<link rel="stylesheet" href="/maxcheck.css?v=${stamp("maxcheck.css")}">
+${SEARCH_HEAD}<link rel="stylesheet" href="/maxcheck.css?v=${stamp("maxcheck.css")}">
 ${kind === "mx" ? `<link rel="stylesheet" href="/service.css?v=${stamp("service.css")}">\n` : ""}<script src="/analytics.js?v=1" defer></script>
 <script src="/open-app.js?v=1" defer></script>
 ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
@@ -416,7 +420,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 <body class="mx-page">
 <header class="p-top">
   ${A("p-brand", "/en/", "/", '<span>Wan Jasni</span>', '<span>Wan Jasni</span>')}
-  <nav class="p-nav"><img class="p-navlogo" src="/img/toyota-emblem.svg" alt="Toyota" width="40" height="26">${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}</nav>
+  <nav class="p-nav"><img class="p-navlogo" src="/img/toyota-emblem.svg" alt="Toyota" width="40" height="26">${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}${searchBtn(L("Search", "Cari"))}</nav>
   <a class="p-mx p-home" href="/en/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.500v-6h3v6H19v-9.500h3L12 3Z"/></svg><span>Home</span></a>
   <a class="p-mx" href="/brochure/"${cur("br")}>Brochure</a>
   <a class="p-mx" href="/pricelist/"${cur("pl")}>Price</a>
@@ -569,6 +573,9 @@ export function buildSeo(root, data) {
   const cssFile = path.join(root, "pages.css");
   const v = existsSync(cssFile) ? [...readFileSync(cssFile, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
   const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("ms-MY"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v };
+  const verOf = f => [...readFileSync(path.join(root, f), "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36);
+  const srchCss = "search.css?v=" + verOf("search.css"), srchJs = "search.js?v=" + verOf("search.js");
+  SEARCH_HEAD = `<link rel="stylesheet" href="/${srchCss}">\n<script src="/${srchJs}" defer></script>\n`;
   const write = (rel, txt) => { const f = path.join(root, rel); mkdirSync(path.dirname(f), { recursive: true }); const old = existsSync(f) ? readFileSync(f, "utf8").replace(/\r\n/g, "\n") : null; if (old !== txt) writeFileSync(f, txt); };
 
   try { SERVICE = JSON.parse(readFileSync(path.join(root, "data", "service.json"), "utf8")).models || {}; } catch { SERVICE = {}; }
@@ -591,7 +598,7 @@ export function buildSeo(root, data) {
   for (const [lang, rel] of [["ms", "index.html"], ["en", "en/index.html"]]) {
     const f = path.join(root, rel), a = readFileSync(f, "utf8"), re = /<!-- SEO-HARGA:START[\s\S]*?<!-- SEO-HARGA:END -->/;
     if (!re.test(a)) throw new Error("Penanda SEO-HARGA tiada dalam " + rel);
-    const b = a.replace(re, () => homeBlock(lang, D, ctx));
+    const b = a.replace(re, () => homeBlock(lang, D, ctx)).replace(/search\.css\?v=[a-z0-9]+/g, srchCss).replace(/search\.js\?v=[a-z0-9]+/g, srchJs);
     if (b !== a) writeFileSync(f, b);
   }
   for (const [kind, C] of Object.entries(SHEETS)) {
@@ -642,9 +649,10 @@ export function buildSeo(root, data) {
       fmtDate: s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     })); pages++;
   }
+  const found = buildSearch(root, { models: D.models }); // selepas semua halaman siap ditulis
   write("llms.txt", llmsTxt(D, ctx));
   write("sitemap.xml", sitemap(D, D.updatedAt || D.checkedAt));
-  console.log(`SEO: ${pages} halaman harga, senarai harga halaman utama, llms.txt, sitemap.xml`);
+  console.log(`SEO: ${pages} halaman harga, senarai harga halaman utama, llms.txt, sitemap.xml, indeks carian ${found} entri`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) buildSeo(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));

@@ -1,0 +1,175 @@
+// Carian dalam laman: butang [data-srch] membuka panel carian. Indeks (search-index.json, dijana scripts/search.mjs)
+// hanya dimuat bila carian dibuka. Apa yang ditaip pelawat TIDAK dihantar ke mana-mana.
+(() => {
+  "use strict";
+  const isBm = () => /^(ms|bm)/i.test(document.documentElement.lang || "ms");
+  const TXT = {
+    bm: { title: "Cari dalam laman", ph: "Cari model, harga, service, rebate…", close: "Tutup", clear: "Padam", hint: "Contoh carian:", chips: ["Harga Vios", "Service Yaris", "Rebate", "Kalkulator loan", "Estima", "Showroom"], loading: "Sekejap, tengah sediakan carian…", fail: "Carian tak dapat dimuatkan. Cuba semula.", none: q => `Tak jumpa apa-apa untuk “${q}”. Cuba nama model, contohnya Vios atau Hilux.`, near: "Tak ada padanan tepat. Ini yang paling hampir:", count: n => `${n} hasil`, more: "Taip lagi untuk kecilkan carian." },
+    en: { title: "Search this site", ph: "Search model, price, service, rebate…", close: "Close", clear: "Clear", hint: "Try:", chips: ["Vios price", "Yaris service", "Rebate", "Loan calculator", "Estima", "Showroom"], loading: "Getting search ready…", fail: "Search could not load. Please try again.", none: q => `Nothing found for “${q}”. Try a model name, such as Vios or Hilux.`, near: "No exact match. Closest results:", count: n => `${n} results`, more: "Type more to narrow it down." }
+  };
+  // perkataan yang dikira sama
+  const SYN = [["service", "servis", "servicing"], ["harga", "price", "prices", "pricing"], ["rebate", "rebat", "promo", "promosi", "promotion", "diskaun", "discount"],
+    ["loan", "ansuran", "instalment", "installment", "pinjaman"], ["kalkulator", "calculator", "kira"], ["brochure", "brosur", "ebrochure", "katalog"], ["lokasi", "location", "alamat", "address", "showroom"],
+    ["warna", "colour", "color"], ["jadual", "schedule"], ["insurans", "insurance"], ["estima", "previa"], ["soalan", "question", "faq"], ["aircond", "aircon", "ac"], ["bulanan", "monthly", "sebulan"],
+    ["warranty", "waranti"], ["tayar", "tyre", "tire"], ["hybrid", "hev"], ["electric", "elektrik", "ev", "bev"]];
+  const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/(\d),(?=\d{3})/g, "$1").replace(/[^a-z0-9]+/g, " ").trim();
+  const preQuery = q => norm(q).replace(/\bair cond(itioner|itioning)?\b/g, "aircond").replace(/\be brochure\b/g, "ebrochure").replace(/\bprice list\b/g, "pricelist").replace(/\bbayaran bulanan\b/g, "ansuran").replace(/\b(toyota|di|the|untuk|for|of)\b/g, " ").replace(/\s+/g, " ").trim();
+
+  let data = null, loading = null, box, input, list, status, chips, lastFocus, active = -1, results = [];
+  const prep = items => items.map((e, i) => {
+    const tw = norm(e.t).split(" "), kw = norm(e.k.join(" ") + " " + (e.x || "")).split(" ");
+    // bentuk rapat supaya "yariscross", "chr", "rav4" turut dijumpai
+    return Object.assign(e, { i, tw, kw: [...new Set(kw)], tj: tw.join(""), dw: norm(e.d).split(" ") });
+  });
+  const load = () => data ? Promise.resolve(data) : (loading = loading || fetch("/search-index.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => (data = prep(j.items))).catch(e => { loading = null; throw e; }));
+
+  const alts = t => (SYN.find(g => g.includes(t)) || [t]);
+  const hit = (words, a) => words.includes(a) ? 2 : a.length >= 2 && !/^\d$/.test(a) && words.some(w => w.startsWith(a)) ? 1 : 0;
+  function scoreToken(e, t) {
+    let best = 0;
+    for (const a of alts(t)) {
+      const own = a === t ? 1 : 0.9;
+      let s = 0, h;
+      if ((h = hit(e.tw, a))) s = h === 2 ? 14 : 10;
+      else if (a.length >= 3 && e.tj.includes(a)) s = 8;
+      else if ((h = hit(e.kw, a))) s = h === 2 ? 5 : 3;
+      else if (hit(e.dw, a) === 2) s = 1;
+      best = Math.max(best, s * own);
+    }
+    return best;
+  }
+  function search(q) {
+    const tokens = preQuery(q).split(" ").filter(Boolean), lang = isBm() ? "bm" : "en";
+    if (!tokens.length) return { list: [], exact: true };
+    const wantsService = tokens.some(t => ["service", "servis", "maxcheck", "aircond", "aircon", "tayar", "tyre"].includes(t));
+    const joined = tokens.join("");
+    const scored = data.filter(e => e.l === lang).map(e => {
+      let sum = 0, matched = 0;
+      for (const t of tokens) { const s = scoreToken(e, t); if (s) { sum += s; matched++; } }
+      if (tokens.length > 1 && joined.length >= 5 && e.tj.includes(joined)) { sum += 12; matched = tokens.length; }
+      if (!matched) return null;
+      // halaman ringkas didahulukan (cth. "Vios" sebelum "Vios GR Sport"); harga service hanya diutamakan bila dicari
+      sum += ({ home: 3, price: 4, rebate: 3, mx: 2, sheet: 1, br: 1, care: 1, faq: 0, service: 0 })[e.c] || 0;
+      if (e.c === "service") sum += wantsService ? 4 : -2;
+      sum -= e.tw.length * 0.25;
+      return { e, sum, matched };
+    }).filter(Boolean);
+    const full = scored.filter(r => r.matched === tokens.length);
+    const pool = full.length ? full : scored;
+    pool.sort((a, b) => b.matched - a.matched || b.sum - a.sum || a.e.i - b.e.i);
+    return { list: pool.slice(0, 24).map(r => r.e), total: pool.length, exact: !!full.length, tokens };
+  }
+  // petikan: tunjuk frasa (varian/warna/tajuk) yang mengandungi perkataan dicari tetapi tiada dalam tajuk
+  function snippet(e, tokens) {
+    const left = tokens.filter(t => !alts(t).some(a => hit(e.tw, a)));
+    if (left.length) {
+      let best = null, n = 0;
+      for (const p of e.k) { const w = norm(p).split(" "), c = left.filter(t => alts(t).some(a => hit(w, a))).length; if (c > n) { best = p; n = c; } }
+      if (best) return best;
+    }
+    return e.d || e.k[0] || "";
+  }
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>';
+
+  function render() {
+    const q = input.value.trim(), T = TXT[isBm() ? "bm" : "en"];
+    list.textContent = ""; active = -1; results = [];
+    chips.hidden = !!q;
+    box.querySelector(".srch-clear").hidden = !q;
+    if (!q) { status.textContent = ""; return; }
+    if (!data) { status.textContent = T.loading; return; }
+    const r = search(q);
+    results = r.list;
+    status.textContent = !r.list.length ? T.none(q) : r.exact ? T.count(r.total) + (r.total > r.list.length ? ". " + T.more : "") : T.near;
+    r.list.forEach(e => {
+      const li = el("li"), a = el("a", "srch-hit");
+      a.href = e.u;
+      a.append(el("span", "srch-tag srch-" + e.c, e.g), el("b", "", e.t), el("span", "srch-snip", snippet(e, r.tokens)));
+      a.addEventListener("click", ev => go(ev, e));
+      li.append(a); list.append(li);
+    });
+  }
+  // soalan lazim: buka jawapan yang dipilih selepas sampai
+  function openFaq(q) {
+    const s = [...document.querySelectorAll("details > summary")].find(x => x.textContent.trim().replace(/\s+/g, " ") === q);
+    if (!s) return false;
+    s.parentElement.open = true;
+    setTimeout(() => s.scrollIntoView({ block: "center", behavior: "smooth" }), 450);
+    return true;
+  }
+  function go(ev, e) {
+    if (e.q) { try { sessionStorage.setItem("srchFaq", e.q); } catch (x) { /* simpanan disekat */ } }
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+    const to = new URL(e.u, location.href);
+    // pautan ke bahagian dalam halaman yang sama: tutup panel dulu supaya skrol berlaku
+    if (to.pathname === location.pathname && to.search === location.search && to.hash) {
+      ev.preventDefault(); close(false);
+      if (e.q && openFaq(e.q)) { try { sessionStorage.removeItem("srchFaq"); } catch (x) { /* abaikan */ } history.replaceState(null, "", to.hash); return; }
+      if (location.hash === to.hash) { const t = document.getElementById(to.hash.slice(1)); if (t) t.scrollIntoView({ behavior: "smooth" }); }
+      else location.hash = to.hash;
+    }
+  }
+  function move(d) {
+    const links = list.querySelectorAll("a");
+    if (!links.length) return;
+    active = (active + d + links.length) % links.length;
+    links.forEach((a, i) => a.classList.toggle("on", i === active));
+    links[active].scrollIntoView({ block: "nearest" });
+  }
+  function build() {
+    box = el("div", "srch"); box.hidden = true;
+    box.innerHTML = `<div class="srch-panel" role="dialog" aria-modal="true" aria-labelledby="srchTitle">
+      <div class="srch-head"><h2 id="srchTitle"></h2><button type="button" class="srch-x">✕</button></div>
+      <form class="srch-form" role="search" novalidate>${svg}<input type="search" id="srchInput" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="srch-clear" hidden>✕</button></form>
+      <div class="srch-chips"><span></span></div>
+      <p class="srch-status" aria-live="polite"></p>
+      <ul class="srch-list"></ul></div>`;
+    document.body.appendChild(box);
+    input = box.querySelector("input"); list = box.querySelector(".srch-list"); status = box.querySelector(".srch-status"); chips = box.querySelector(".srch-chips");
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest(".srch-x")) close(); });
+    box.querySelector(".srch-clear").addEventListener("click", () => { input.value = ""; render(); input.focus(); });
+    input.addEventListener("input", render);
+    box.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const links = list.querySelectorAll("a"); if (links.length) links[Math.max(active, 0)].click(); });
+    chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; input.value = b.textContent; render(); input.focus(); });
+    box.addEventListener("keydown", e => {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+      else if (e.key === "Tab") { // fokus kekal dalam panel
+        const f = [...box.querySelectorAll("button,input,a")].filter(x => x.offsetParent !== null);
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    box.addEventListener("wheel", e => e.stopPropagation(), { passive: true });
+  }
+  function label() {
+    const T = TXT[isBm() ? "bm" : "en"];
+    box.querySelector("h2").textContent = T.title; input.placeholder = T.ph; input.setAttribute("aria-label", T.ph);
+    box.querySelector(".srch-x").setAttribute("aria-label", T.close); box.querySelector(".srch-clear").setAttribute("aria-label", T.clear);
+    chips.textContent = ""; chips.append(el("span", "", T.hint));
+    T.chips.forEach(c => { const b = el("button", "", c); b.type = "button"; chips.append(b); });
+  }
+  function open() {
+    if (!box) build();
+    lastFocus = document.activeElement;
+    label(); box.hidden = false; document.documentElement.classList.add("srch-open");
+    input.focus(); input.select(); render();
+    load().then(() => { if (!box.hidden) render(); }).catch(() => { status.textContent = TXT[isBm() ? "bm" : "en"].fail; });
+  }
+  function close(restore = true) {
+    if (!box || box.hidden) return;
+    box.hidden = true; document.documentElement.classList.remove("srch-open");
+    if (restore && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  document.addEventListener("click", e => { if (e.target.closest("[data-srch]")) { e.preventDefault(); open(); } });
+  document.addEventListener("keydown", e => { // pintasan papan kekunci: "/" atau Ctrl+K
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) || e.target.isContentEditable;
+    if ((e.key === "/" && !typing && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) { e.preventDefault(); open(); }
+  });
+  addEventListener("pageshow", e => { if (e.persisted) close(false); });
+  try { const q = sessionStorage.getItem("srchFaq"); if (q && openFaq(q)) sessionStorage.removeItem("srchFaq"); } catch (x) { /* simpanan disekat */ }
+})();

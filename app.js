@@ -307,7 +307,7 @@ Insurans: masuk dalam loan (±${i})`,
     const jump = () => {
       // gaya asal: GSAP membalut seksyen yang dipin dalam .pin-spacer (kedudukannya tetap betul)
       const box = target.parentElement.classList.contains("pin-spacer") ? target.parentElement : target;
-      scrollTo({ top: box.getBoundingClientRect().top + scrollY - 72, behavior: "instant" });
+      scrollTo({ top: box.getBoundingClientRect().top + scrollY - (($("top") || {}).offsetHeight || 60) - 12, behavior: "instant" });
     };
     if (target) addEventListener("load", () => { setTimeout(jump, 250); setTimeout(jump, 900); });
   }
