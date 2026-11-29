@@ -8,6 +8,7 @@
   if (!M || !sec) return;
   // mod satu model: dipakai dalam tab "Jadual Maxcheck" di halaman /service/<model>/
   const ONE = (!PL && window.MX_SINGLE) || null;
+  const full = x => [x.name, ...(x.also || [])].join(" & "); // satu jadual dikongsi beberapa model
   const BASE = PL ? "/pricelist/" : "/maxcheck/", SITE = "https://wanjasni.my", root = document.documentElement;
   let EN = ONE ? root.lang === "en" : !root.classList.contains("bm");
   const day = (loc, iso) => new Date(iso + "T00:00:00Z").toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -60,14 +61,14 @@
     const m = cur, p = m.pages[page];
     const choice = (x, i) => `<button type="button" data-page="${i}" class="${i === page ? "on" : ""}">${esc(T.label(x))}${!PL && (x.code || x.note) ? `<small>${esc(x.code)}${x.note ? ` · ${T.noteFor} ${esc(T.month(x.note))}` : ""}</small>` : ""}</button>`;
     view.hidden = false;
-    view.innerHTML = `<div class="mx-head"><div><p class="mx-kicker">${T.kicker}${p.code ? ` · ${T.code} ${esc(p.code)}` : ""}</p><h3>Toyota ${esc(m.name)}</h3><p class="mx-eff">${effOf(p) ? esc(T.eff(T.month(effOf(p)))) : ""}</p></div>
+    view.innerHTML = `<div class="mx-head"><div><p class="mx-kicker">${T.kicker}${p.code ? ` · ${T.code} ${esc(p.code)}` : ""}</p><h3>Toyota ${esc(full(m))}</h3><p class="mx-eff">${effOf(p) ? esc(T.eff(T.month(effOf(p)))) : ""}</p></div>
         ${ONE ? "" : `<button type="button" class="mx-close" aria-label="${T.close}">✕</button>`}</div>
       ${PL && m.variants && m.variants.length ? `<p class="mx-covers">${T.covers} <b>${m.variants.map(esc).join(" · ")}</b></p>` : ""}
       ${m.pages.length > 1 ? `<p class="mx-pick">${T.variant}</p><div class="mx-variants">${m.pages.map(choice).join("")}</div>` : `<p class="mx-pick"><b>${esc(T.label(p))}</b></p>`}
       <div class="mx-share"><button type="button" class="mx-wa">${WAICO}<span>${T.share}</span></button><button type="button" class="mx-dl">${DLICO}<span>${T.download}</span></button></div>
       <p class="mx-sharemsg" role="status" hidden></p>
       <div class="mx-tools"><button type="button" class="mx-zoom">${zoom ? T.fit : T.zoom}</button><button type="button" class="mx-full">${T.full}</button></div>
-      <div class="mx-frame${zoom ? " zoomed" : ""}" tabindex="0"><img src="${BASE + p.img}" width="${p.w}" height="${p.h}"${PL ? ` style="--zw:${Math.round(p.w * 0.43)}px"` : ""} alt="${esc(T.alt(m.name, T.label(p)))}"></div>
+      <div class="mx-frame${zoom ? " zoomed" : ""}" tabindex="0"><img src="${BASE + p.img}" width="${p.w}" height="${p.h}"${PL ? ` style="--zw:${Math.round(p.w * 0.43)}px"` : ""} alt="${esc(T.alt(full(m), T.label(p)))}"></div>
       <p class="mx-hint">${T.swipe}</p>`;
     start();
   }
@@ -92,9 +93,9 @@
   const shareData = () => {
     const m = cur, p = m.pages[page], label = T.label(p), eff = effOf(p);
     const slug = s => s.replace(/&/g, "and").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90);
-    const name = slug(`Toyota ${m.name} ${PL ? "price list" : "Maxcheck"} ${label} ${PL ? eff : ""}`) + ".jpg";
+    const name = slug(`Toyota ${full(m)} ${PL ? "price list" : "Maxcheck"} ${label} ${PL ? eff : ""}`) + ".jpg";
     const link = ONE ? SITE + (EN ? ONE.en : ONE.bm) + "#jadual" : SITE + BASE + "?" + (EN ? "" : "lang=bm&") + "model=" + m.id;
-    return { url: BASE + p.img, name, text: T.caption(m.name, label, eff && T.month(eff)) + "\n" + link };
+    return { url: BASE + p.img, name, text: T.caption(full(m), label, eff && T.month(eff)) + "\n" + link };
   };
   async function toJpeg(url) {
     const r = await fetch(url);
@@ -162,7 +163,7 @@
     const p = cur.pages[page];
     const o = document.createElement("div"); o.className = "mx-overlay"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
     o.innerHTML = `<div class="mx-ov-bar"><button type="button" class="mx-ov-zoom">${T.zoom}</button><button type="button" class="mx-ov-rot" hidden>${T.rotate}</button><button type="button" class="mx-ov-close">✕ ${T.close}</button></div>
-      <div class="mx-ov-scroll"><div class="mx-ov-page"><img src="${BASE + p.img}" alt="${esc(T.alt(cur.name, T.label(p)))}"></div></div>`;
+      <div class="mx-ov-scroll"><div class="mx-ov-page"><img src="${BASE + p.img}" alt="${esc(T.alt(full(cur), T.label(p)))}"></div></div>`;
     const box = o.querySelector(".mx-ov-scroll"), sheet = o.querySelector(".mx-ov-page"), img = sheet.querySelector("img");
     const zb = o.querySelector(".mx-ov-zoom"), rb = o.querySelector(".mx-ov-rot");
     let big = false, turned = false;

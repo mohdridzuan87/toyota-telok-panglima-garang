@@ -383,7 +383,7 @@ def main():
                     v.update(label=p["label"], code=p["code"], page=no, note=p.get("note", ""), img="maxcheck/" + p["img"], w=p["w"], h=p["h"])
                     variants.append(v)
                 need(variants, "tiada muka surat")
-                out[sid] = {"mx": m["id"], "name": m["name"], "group": g["name"], "pdf": SITE + m["pdf"],
+                out[sid] = {"mx": m["id"], "name": m["name"], **({"also": m["also"]} if m.get("also") else {}), "group": g["name"], "pdf": SITE + m["pdf"],
                             "sha": hashlib.sha256(blob).hexdigest()[:12], "checkedAt": today, "variants": variants}
             except Exception as e:  # PDF tak dapat dibaca: kekalkan data lama (tarikh semakan lama kekal)
                 if sid in old:

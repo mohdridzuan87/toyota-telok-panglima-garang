@@ -103,3 +103,6 @@ main .sv-var{scroll-margin-top:0}
 .sv-sheetbtn button:hover{background:#0066cc;color:#fff}
 .mx-page .sv-note{margin-top:22px}
 @media (max-width:420px){.sv-tab{font-size:13px;padding:8px 8px}}
+/* model yang kongsi satu jadual (cth. Vios HEV & Vios HEV GR Sport) */
+.sv-shared{display:inline-block;max-width:640px;margin:12px auto 0;padding:9px 16px;border:1px solid #b9d4f5;border-radius:999px;background:#eef5ff;color:#0a3f87;font-size:14px;font-weight:700;line-height:1.45}
+@media (max-width:620px){.sv-shared{border-radius:14px}}

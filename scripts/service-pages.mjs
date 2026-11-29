@@ -56,6 +56,7 @@ const S = {
     qFirst: n => `Bila service pertama Toyota ${n}?`,
     aFirst: (code, mth, k, labour) => `Untuk kod ${code}, Compulsory 1st Service pada ${mth} bulan atau ${k}, mana yang sampai dulu.${labour ? "" : " Dalam jadual Toyota, Labour Amount untuk servis ini Free; alat ganti dan cecair tetap dikenakan bayaran."}`,
     foot: date => `*Harga boleh berubah bila-bila masa dari tarikh laman ini dikemas kini. Harga service ikut jadual Maxcheck di laman Toyota Malaysia (semakan ${date}), tertakluk pada perubahan oleh Toyota tanpa notis. Jumlah sebenar boleh berbeza ikut keadaan kereta, kuantiti cecair dan kerja tambahan; sahkan dengan Toyota Service Centre. Ini laman peribadi Wan Jasni, bukan laman rasmi UMW Toyota Motor.`,
+    shared: (a, b, code) => `${a} dan ${b} guna kod model yang sama (${code}), jadi jadual dan harga service Maxcheck dua-dua sama.`,
     link: n => `Harga Service ${n}`
   },
   en: {
@@ -101,6 +102,7 @@ const S = {
     qFirst: n => `When is the first Toyota ${n} service?`,
     aFirst: (code, mth, k, labour) => `For code ${code}, the Compulsory 1st Service is at ${mth} month${mth > 1 ? "s" : ""} or ${k}, whichever comes first.${labour ? "" : " Toyota's schedule shows the Labour Amount for it as Free; parts and fluids are still charged."}`,
     foot: date => `*Prices may change at any time after the date this site was updated. Service prices follow the Maxcheck schedule on the Toyota Malaysia website (checked ${date}), subject to change by Toyota without notice. The actual bill may differ with the car's condition, fluid quantity and extra work; confirm with a Toyota Service Centre. This site is run personally by a sales advisor and is not an official UMW Toyota Motor website.`,
+    shared: (a, b, code) => `The ${a} and ${b} use the same model code (${code}), so their Maxcheck service schedule and prices are the same.`,
     link: n => `${n} Service Price`
   }
 };
@@ -176,7 +178,7 @@ const noteBox = T => `<aside class="sv-note" role="note"><b>${T.noteH}</b><p>${T
 
 export function servicePage(lang, id, m, ctx, helpers) {
   const { shell, esc, crumbs, home, navHome, effective, fmtDate, stale, related, css, assets } = helpers;
-  const T = S[lang], n = m.name.replace(/^Toyota\s+/i, ""), date = fmtDate(m.checkedAt);
+  const T = S[lang], n = [m.name.replace(/^Toyota\s+/i, ""), ...(m.also || [])].join(" & "), date = fmtDate(m.checkedAt);
   const first = m.variants.find(v => v.ok);
   let lead = T.leadImg(esc(n)), desc = T.descImg(n, date), faq = [];
   if (first) {
@@ -219,7 +221,8 @@ export function servicePage(lang, id, m, ctx, helpers) {
   <p class="p-eye">${T.eye(date)}</p>
   <h1>${T.h1(esc(n), ctx.year)}</h1>
   <p class="p-lead">${lead}</p>
-  <div class="p-actions sv-center"><a class="p-btn p-ghost" href="${esc(m.pdf)}" target="_blank" rel="noopener">${T.pdf}</a></div>
+${(m.also || []).length ? `  <p class="sv-shared">${esc(T.shared(m.name.replace(/^Toyota\s+/i, ""), m.also.join(", "), [...new Set(m.variants.map(v => v.code).filter(Boolean))].join(", ")))}</p>
+` : ""}  <div class="p-actions sv-center"><a class="p-btn p-ghost" href="${esc(m.pdf)}" target="_blank" rel="noopener">${T.pdf}</a></div>
   ${rel}
   ${stale ? `<p class="sv-warn">${T.stale}</p>` : ""}
 </section>

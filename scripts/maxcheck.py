@@ -29,6 +29,21 @@ def fetch(url):
 DISPLAY_NAMES = {"previa": "Estima (Previa)"}
 
 
+# Model lain yang guna jadual Maxcheck yang SAMA (arahan Wan). Hanya dipakai selagi jadual masih ada kod model itu.
+SHARED_MODELS = {"vios-hev": ("NYC100", ["Vios HEV GR Sport"])}
+
+
+def add_shared(groups):
+    for g in groups:
+        for m in g["models"]:
+            code, names = SHARED_MODELS.get(m["id"], ("", []))
+            m.pop("also", None)
+            if code and any(code in p.get("code", "") for p in m["pages"]):
+                m["also"] = names
+            elif code:
+                print("::warning::Kod %s tiada lagi dalam jadual %s; model kongsi tidak dipapar" % (code, m["name"]))
+
+
 def read_models(html):
     """Setiap kad kategori: "header": "SEDAN", ... "desc": "<ul><li><a href=...pdf>Vios</a>..." """
     groups, seen = [], set()
@@ -195,6 +210,7 @@ def main():
                 failed.append("%s (%s)" % (m["name"], e))
         g["models"] = [m for m in g["models"] if m.get("pages")]
     groups = [g for g in groups if g["models"]]
+    add_shared(groups)
     total = sum(len(g["models"]) for g in groups)
     if total < MIN_MODELS:
         sys.exit("Terlalu banyak PDF gagal (%d berjaya); data lama dikekalkan." % total)

@@ -308,11 +308,13 @@ function sideFor(name) {
   return SIDES[k] || SIDES[f] || Object.entries(SIDES).find(([n]) => sideFam(n) === f)?.[1] || SIDES_EXTRA[k] || "";
 }
 // link(m) diberi = kad jadi pautan (halaman /service/), jika tidak = butang (maxcheck-ui.js)
+// model yang kongsi jadual Maxcheck (m.also) dapat kad sendiri dengan gambarnya, menuju halaman yang sama
+const modelCards = (m, link) => [m.name, ...(m.also || [])].map(name => modelBtn({ ...m, name }, link)).join("");
 const modelBtn = (m, link) => { const src = sideFor(m.name), to = link ? link(m) : ""; return `${to ? `<a class="mx-card" ${to}>` : `<button type="button" class="mx-card" data-id="${m.id}">`}<span class="mx-cimg${src ? "" : " none"}">${src ? `<img src="/${src}"${src.startsWith("img/side/") ? ' class="faces-left"' : ""} alt="" loading="lazy">` : '<img src="/img/toyota-emblem.svg" alt="" loading="lazy">'}</span><b>${esc(m.name)}</b>${to ? "</a>" : "</button>"}`; };
 // kumpulan ikut jenis badan (Sedan, SUV, …)
 function bodyGrid(groups, L, link) {
   const NAMES = { "SEDAN": "Sedan", "SUV": "SUV", "MPV": "MPV", "PICKUP & VAN": "Pickup &amp; Van", "HATCHBACK": "Hatchback", "GR LINEUP": "GR lineup", "OTHERS": L("Others", "Lain-lain") };
-  return `<div class="mx-list">${groups.filter(gr => gr.models.length).map(gr => `<div class="mx-group"><h3>${NAMES[gr.name] || esc(gr.name)}</h3><div class="mx-models">${gr.models.map(m => modelBtn(m, link)).join("")}</div></div>`).join("")}</div>`;
+  return `<div class="mx-list">${groups.filter(gr => gr.models.length).map(gr => `<div class="mx-group"><h3>${NAMES[gr.name] || esc(gr.name)}</h3><div class="mx-models">${gr.models.map(m => modelCards(m, link)).join("")}</div></div>`).join("")}</div>`;
 }
 function powerSections(MXD, L, link) {
   const all = MXD.groups.flatMap(gr => gr.models.map(m => ({ m, group: gr.name, p: powerOf(m, gr.name) })));
@@ -326,7 +328,7 @@ function powerSections(MXD, L, link) {
     if (!list.length) return "";
     const inner = p === "ice"
       ? bodyGrid(MXD.groups.map(gr => ({ name: gr.name, models: list.filter(x => x.group === gr.name).map(x => x.m) })), L, link)
-      : `<div class="mx-models">${list.map(x => modelBtn(x.m, link)).join("")}</div>`;
+      : `<div class="mx-models">${list.map(x => modelCards(x.m, link)).join("")}</div>`;
     return `<div class="mx-power mx-${p}"><div class="mx-power-h"><h2>${HEAD[p][0]}</h2><span>${HEAD[p][1]}</span></div>${inner}</div>`;
   }).join("");
 }
@@ -539,7 +541,7 @@ Price facts (data checked ${ctx.date.en}):
 
 ## Toyota service prices (text tables by kilometre, from Toyota Malaysia Maxcheck)
 - [All models, pick your car](${HOME}/maxcheck/) (Bahasa Malaysia: ${HOME}/maxcheck/?lang=bm)
-${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${m.name.replace(/^Toyota\s+/i, "")} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
+${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${[m.name.replace(/^Toyota\s+/i, ""), ...(m.also || [])].join(" & ")} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
 
 ## Toyota models
 ${lines.join("\n")}
