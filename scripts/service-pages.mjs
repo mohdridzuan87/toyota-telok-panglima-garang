@@ -47,14 +47,14 @@ const S = {
     extra: "Keperluan service lain (kos tambahan)", extraHint: "Nota di bawah ialah ayat asal Toyota.",
     total: "TOTAL AMOUNT", pkg: "Package Price", tblNote: "Nota Toyota",
     gap: (pk, price, ala) => `Dalam PDF Toyota, ${pk} bagi jadual ini ialah Package Price ${price} sedangkan Total Ala Carte Price ${ala}. Angka di sini ikut PDF; sahkan dengan Toyota Service Centre.`,
-    sheet: "Tengok jadual gambar (Maxcheck)", pdf: "PDF asal Toyota", price: n => `Harga beli Toyota ${n}`,
+    sheet: "Tengok Jadual Gambar (Maxcheck)", pdf: "PDF Asal Toyota", price: n => `Harga Service Toyota ${n}`,
     faqH: n => `Soalan pasal service Toyota ${n}`,
     qAt: (n, k) => `Berapa harga service Toyota ${n} ${k}?`,
     aAt: (n, code, k, pack, price, fulls, mth, eff) => `Untuk Toyota ${n} kod ${code}, service ${k} (atau ${mth} bulan, mana yang sampai dulu) ialah pakej ${pack}: Package Price ${price} (Synthetic Formulation); ${fulls}. Ikut jadual Maxcheck berkuat kuasa ${eff}. Tak termasuk keperluan service lain, dan harga boleh berubah.`,
     qFirst: n => `Bila service pertama Toyota ${n}?`,
     aFirst: (code, mth, k, labour) => `Untuk kod ${code}, Compulsory 1st Service pada ${mth} bulan atau ${k}, mana yang sampai dulu.${labour ? "" : " Dalam jadual Toyota, Labour Amount untuk servis ini Free; alat ganti dan cecair tetap dikenakan bayaran."}`,
     foot: date => `*Harga boleh berubah bila-bila masa dari tarikh laman ini dikemas kini. Harga service ikut jadual Maxcheck di laman Toyota Malaysia (semakan ${date}), tertakluk pada perubahan oleh Toyota tanpa notis. Jumlah sebenar boleh berbeza ikut keadaan kereta, kuantiti cecair dan kerja tambahan; sahkan dengan Toyota Service Centre. Ini laman peribadi Wan Jasni, bukan laman rasmi UMW Toyota Motor.`,
-    link: n => `Harga service ${n}`
+    link: n => `Harga Service ${n}`
   },
   en: {
     crumb: n => `${n} service price`,
@@ -91,14 +91,14 @@ const S = {
     extra: "Other service requirements (extra cost)", extraHint: "The notes below are Toyota's own wording.",
     total: "TOTAL AMOUNT", pkg: "Package Price", tblNote: "Toyota's note",
     gap: (pk, price, ala) => `In Toyota's PDF, ${pk} on this sheet has a Package Price of ${price} while the Total Ala Carte Price is ${ala}. The figure here follows the PDF; please confirm it with your Toyota Service Centre.`,
-    sheet: "See the sheet image (Maxcheck)", pdf: "Toyota's original PDF", price: n => `Toyota ${n} car prices`,
+    sheet: "See The Sheet Image (Maxcheck)", pdf: "Toyota's Original PDF", price: n => `Toyota ${n} Service Prices`,
     faqH: n => `Toyota ${n} service questions`,
     qAt: (n, k) => `How much is the Toyota ${n} ${k} service?`,
     aAt: (n, code, k, pack, price, fulls, mth, eff) => `For the Toyota ${n} code ${code}, the ${k} service (or ${mth} months, whichever comes first) is the ${pack} package: Package Price ${price} (Synthetic Formulation); ${fulls}. Based on the Maxcheck schedule effective ${eff}. Other service requirements are not included, and prices may change.`,
     qFirst: n => `When is the first Toyota ${n} service?`,
     aFirst: (code, mth, k, labour) => `For code ${code}, the Compulsory 1st Service is at ${mth} month${mth > 1 ? "s" : ""} or ${k}, whichever comes first.${labour ? "" : " Toyota's schedule shows the Labour Amount for it as Free; parts and fluids are still charged."}`,
     foot: date => `*Prices may change at any time after the date this site was updated. Service prices follow the Maxcheck schedule on the Toyota Malaysia website (checked ${date}), subject to change by Toyota without notice. The actual bill may differ with the car's condition, fluid quantity and extra work; confirm with a Toyota Service Centre. This site is run personally by a sales advisor and is not an official UMW Toyota Motor website.`,
-    link: n => `${n} service price`
+    link: n => `${n} Service Price`
   }
 };
 export const serviceLinkText = (lang, n) => S[lang].link(n);
