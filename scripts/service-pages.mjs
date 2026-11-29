@@ -24,6 +24,7 @@ const S = {
     pick: "Pilih kod model kereta awak",
     unsure: "Tak pasti kod model? Tanya Toyota Service Centre awak sebelum ikut harga di bawah.",
     stale: "Toyota dah keluarkan jadual yang lebih baru dan harga teks di bawah belum disemak semula. Sila rujuk jadual gambar Maxcheck terkini.",
+    final: "Tak termasuk keperluan service lain, dan harga boleh berubah. Sila sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre.",
     byKm: "Harga ikut jarak",
     hubCrumb: "Harga service",
     hubTitle: y => `Harga Service Toyota ${y}: Semua Model Ikut Jarak | Wan Jasni`,
@@ -50,7 +51,7 @@ const S = {
     sheet: "Tengok Jadual Gambar (Maxcheck)", pdf: "PDF Asal Toyota", price: n => `Harga Service Toyota ${n}`,
     faqH: n => `Soalan pasal service Toyota ${n}`,
     qAt: (n, k) => `Berapa harga service Toyota ${n} ${k}?`,
-    aAt: (n, code, k, pack, price, fulls, mth, eff) => `Untuk Toyota ${n} kod ${code}, service ${k} (atau ${mth} bulan, mana yang sampai dulu) ialah pakej ${pack}: Package Price ${price} (Synthetic Formulation); ${fulls}. Ikut jadual Maxcheck berkuat kuasa ${eff}. Tak termasuk keperluan service lain, dan harga boleh berubah.`,
+    aAt: (n, code, k, pack, price, fulls, mth, eff) => `Untuk Toyota ${n} kod ${code}, service ${k} (atau ${mth} bulan, mana yang sampai dulu) ialah pakej ${pack}: Package Price ${price} (Synthetic Formulation); ${fulls}. Ikut jadual Maxcheck berkuat kuasa ${eff}. Tak termasuk keperluan service lain, dan harga boleh berubah. Sila sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre.`,
     qFirst: n => `Bila service pertama Toyota ${n}?`,
     aFirst: (code, mth, k, labour) => `Untuk kod ${code}, Compulsory 1st Service pada ${mth} bulan atau ${k}, mana yang sampai dulu.${labour ? "" : " Dalam jadual Toyota, Labour Amount untuk servis ini Free; alat ganti dan cecair tetap dikenakan bayaran."}`,
     foot: date => `*Harga boleh berubah bila-bila masa dari tarikh laman ini dikemas kini. Harga service ikut jadual Maxcheck di laman Toyota Malaysia (semakan ${date}), tertakluk pada perubahan oleh Toyota tanpa notis. Jumlah sebenar boleh berbeza ikut keadaan kereta, kuantiti cecair dan kerja tambahan; sahkan dengan Toyota Service Centre. Ini laman peribadi Wan Jasni, bukan laman rasmi UMW Toyota Motor.`,
@@ -68,6 +69,7 @@ const S = {
     pick: "Choose your model code",
     unsure: "Not sure of your model code? Ask your Toyota Service Centre before relying on the prices below.",
     stale: "Toyota has released a newer schedule and the text prices below have not been re-checked yet. Please see the latest Maxcheck sheet images.",
+    final: "Other service requirements are not included, and prices may change. Please confirm the final amount with your Service Advisor at a Toyota Service Centre.",
     byKm: "Price by mileage",
     hubCrumb: "Service price",
     hubTitle: y => `Toyota Service Price ${y} Malaysia: Every Model by Mileage | Wan Jasni`,
@@ -94,7 +96,7 @@ const S = {
     sheet: "See The Sheet Image (Maxcheck)", pdf: "Toyota's Original PDF", price: n => `Toyota ${n} Service Prices`,
     faqH: n => `Toyota ${n} service questions`,
     qAt: (n, k) => `How much is the Toyota ${n} ${k} service?`,
-    aAt: (n, code, k, pack, price, fulls, mth, eff) => `For the Toyota ${n} code ${code}, the ${k} service (or ${mth} months, whichever comes first) is the ${pack} package: Package Price ${price} (Synthetic Formulation); ${fulls}. Based on the Maxcheck schedule effective ${eff}. Other service requirements are not included, and prices may change.`,
+    aAt: (n, code, k, pack, price, fulls, mth, eff) => `For the Toyota ${n} code ${code}, the ${k} service (or ${mth} months, whichever comes first) is the ${pack} package: Package Price ${price} (Synthetic Formulation); ${fulls}. Based on the Maxcheck schedule effective ${eff}. Other service requirements are not included, and prices may change. Please confirm the final amount with your Service Advisor at a Toyota Service Centre.`,
     qFirst: n => `When is the first Toyota ${n} service?`,
     aFirst: (code, mth, k, labour) => `For code ${code}, the Compulsory 1st Service is at ${mth} month${mth > 1 ? "s" : ""} or ${k}, whichever comes first.${labour ? "" : " Toyota's schedule shows the Labour Amount for it as Free; parts and fluids are still charged."}`,
     foot: date => `*Prices may change at any time after the date this site was updated. Service prices follow the Maxcheck schedule on the Toyota Malaysia website (checked ${date}), subject to change by Toyota without notice. The actual bill may differ with the car's condition, fluid quantity and extra work; confirm with a Toyota Service Centre. This site is run personally by a sales advisor and is not an official UMW Toyota Motor website.`,
@@ -128,7 +130,7 @@ ${v.notes.length ? `<ul class="sv-notes" lang="en">${v.notes.map(n => `<li>${esc
 function variantBlock(lang, name, v, esc) {
   const T = S[lang];
   const applies = v.note ? `<p class="sv-applies">${T.applies} <span lang="en">${esc(v.note)}</span></p>` : "";
-  if (!v.ok) return `${applies}<p class="sv-warn">${T.imgOnly}</p>\n${sheetImg(T, name, v, esc)}`;
+  if (!v.ok) return `${applies}<p class="sv-warn">${T.imgOnly}</p>\n${sheetImg(T, name, v, esc)}\n<p class="sv-final">${T.final}</p>`;
   const hasPk = v.packages[0].price != null, odd = v.odd || [];
   const fullHeads = v.fullLabels.map(l => `<th scope="col">${esc(l)}</th>`).join("");
   const byKm = mileageRows(v).map(({ m, k, p }) => `<tr><th scope="row">${km(k)}<small>${T.mths(m)}</small></th><td><span class="sv-tag sv-${p.key}">${esc(p.name)}</span></td><td><b>${money(priceOf(p))}</b></td>${p.full.map(f => `<td>${money(f)}</td>`).join("")}</tr>`).join("\n");
@@ -155,6 +157,7 @@ function variantBlock(lang, name, v, esc) {
 <div class="p-table sv-km"><table><thead><tr><th scope="col">${T.thKm}</th><th scope="col">${T.thPack}</th><th scope="col">${esc(priceHead(v))}</th>${fullHeads}</tr></thead><tbody>
 ${byKm}
 </tbody></table></div>
+<p class="sv-final">${T.final}</p>
 ${gaps}${odds}
 <h3>${T.inside}</h3>
 <p class="p-note sv-swipe">${T.swipe}</p>
