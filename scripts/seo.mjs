@@ -433,7 +433,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
     <p class="p-eye">${C.eye}${MXD ? ` · ${L(E.updated(dEn), M.updated(dBm))}` : '<span id="brChecked"></span>'}</p>
     <h1>${L(C.h1[0], C.h1[1])}</h1>
     <p class="p-lead">${L(lead[0], lead[1])}</p>
-    ${kind === "mx" ? `<a class="vc-jump" href="#vehicle-care">${L("Vehicle Care &amp; Aircond", "Penjagaan Kereta &amp; Aircond")} ↓</a>` : ""}
+    ${kind === "mx" ? `<a class="vc-jump" href="#vehicle-care">${L("Vehicle Care &amp; Aircond Service", "Penjagaan Kereta &amp; Service Aircond")} ↓</a>` : ""}
   </div>
   ${kind === "mx" ? `<aside class="sv-note" role="note"><b>${L(serviceNote("en").h, serviceNote("ms").h)}</b><p>${L(serviceNote("en").p, serviceNote("ms").p)}</p></aside>` : ""}
   ${kind === "br" ? `<div class="br-grid" id="brList"><p class="p-note">${L("Loading brochures…", "Sedang memuatkan e-brochure…")}</p></div>
