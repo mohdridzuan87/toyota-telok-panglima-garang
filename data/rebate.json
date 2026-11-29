@@ -1,0 +1,167 @@
+{
+ "month": "November 2026",
+ "checkedAt": "2026-11-29",
+ "source": "https://www.toyota.com.my/en/promotions/monthly-promo.html",
+ "tiles": [
+  {
+   "title": "ALL-NEW VIOS HYBRID ELECTRIC",
+   "amount": 14000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "ALL-NEW VIOS HEV GR SPORT",
+   "amount": 12000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "VIOS",
+   "amount": 12000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "COROLLA CROSS",
+   "amount": 13000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "COROLLA CROSS HYBRID ELECTRIC",
+   "amount": 13000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "COROLLA CROSS HEV GR SPORT",
+   "amount": 13000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "HILUX",
+   "amount": 14000,
+   "kind": "from",
+   "label": "Promo from",
+   "extra": "",
+   "note": "Contact your nearest Toyota dealer for details."
+  },
+  {
+   "title": "HILUX SINGLE CAB",
+   "amount": 9000,
+   "kind": "from",
+   "label": "Promo from",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "HILUX GR SPORT",
+   "amount": 14000,
+   "kind": "from",
+   "label": "Promo from",
+   "extra": "",
+   "note": "Contact your nearest Toyota dealer for details."
+  },
+  {
+   "title": "ALL-NEW YARIS CROSS HYBRID ELECTRIC",
+   "amount": 4000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": "Choose from RM2,000 rebate + RM2,000 service voucher, or RM3,500 rebate."
+  },
+  {
+   "title": "ALL-NEW YARIS CROSS",
+   "amount": 4000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": "Choose from RM2,000 rebate + RM2,000 service voucher, or RM3,500 rebate."
+  },
+  {
+   "title": "COROLLA",
+   "amount": 18000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "NEW COROLLA GR SPORT",
+   "amount": 18000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "VELOZ",
+   "amount": 3000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "FORTUNER",
+   "amount": 11000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "INNOVA ZENIX",
+   "amount": 10000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "INNOVA ZENIX HEV",
+   "amount": 11000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "CAMRY",
+   "amount": 20000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "CAMRY HEV",
+   "amount": 12000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "HIACE",
+   "amount": 3100,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "Service Voucher",
+   "note": ""
+  }
+ ]
+}

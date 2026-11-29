@@ -40,7 +40,7 @@ jobs:
       - name: Commit jika berubah
         id: commit
         run: |
-          git add -A img/side maxcheck pricelist brochure en harga service data/service.json llms.txt sitemap.xml index.html
+          git add -A img/side maxcheck pricelist brochure en harga rebate service data/service.json llms.txt sitemap.xml index.html
           if git diff --cached --quiet; then echo "Tiada perubahan"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

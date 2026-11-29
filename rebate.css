@@ -1,0 +1,27 @@
+/* Halaman /rebate/ (dijana scripts/rebate-pages.mjs) */
+.rb-info{margin-top:28px;padding:14px 18px;border:1px solid #b9d4f5;border-left:5px solid #0a4ea8;border-radius:14px;background:#eef5ff;color:#12233d}
+.rb-info b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#0a4ea8}
+.rb-info p{margin:5px 0 0;font-size:14.5px;line-height:1.55}
+.rb-stale{margin:16px auto 0;max-width:720px;padding:12px 14px;border:1px solid #e3b341;border-radius:12px;background:#fff7e0;color:#5c4300;font-size:14px}
+.rb-page .p-table{margin-top:10px}
+.rb-page td small{display:block;font-weight:600;color:#55555d;font-size:12px}
+.rb-page tbody th a{color:#0a4ea8;font-weight:700}
+.rb-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.rb-card{min-width:0;padding:16px;border:1px solid var(--line);border-top:4px solid #d6001c;border-radius:18px;background:#fff}
+.rb-head{display:flex;align-items:center;gap:12px}
+.rb-head img{width:42%;max-width:180px;height:auto;object-fit:contain}
+.rb-head h3{margin:0;font-size:18px;line-height:1.25}
+.rb-worth{margin:8px 0 0}
+.rb-worth small{display:block;font-size:12px;color:#66666e}
+.rb-worth b{font-size:26px;line-height:1.15;color:#c4001a}
+.rb-worth b small{display:inline;font-size:13px;color:#55555d}
+.rb-note{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#fff7e0;color:#5c4300;font-size:13px;line-height:1.45}
+.rb-card .p-table td,.rb-card .p-table th{padding:9px 10px;font-size:13px}
+.rb-card tbody th{white-space:normal}
+.rb-card .p-actions{margin-top:12px}
+.rb-card .p-actions .p-btn{flex:1 1 auto;font-size:13.5px;padding:10px 14px}
+.rb-none{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.rb-none a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--ink)}
+.rb-src{margin-top:14px;font-size:13.5px}
+@media (max-width:760px){.rb-cards{grid-template-columns:1fr}}
+@media (max-width:380px){.rb-card{padding:12px}.rb-worth b{font-size:22px}}

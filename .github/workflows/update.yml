@@ -2,7 +2,7 @@ name: Kemas kini data Toyota (model, harga, rebate, warna)
 
 on:
   schedule:
-    - cron: "0 1 1,7,15,28 * *"   # 1hb, 7hb, 15hb & 28hb setiap bulan, 9:00 pagi waktu Malaysia
+    - cron: "0 1 1,2,3,4,7,15,22,28 * *"   # 1-4hb (promosi bulan baharu), 7, 15, 22 & 28hb, 9:00 pagi waktu Malaysia
   workflow_dispatch:
 
 permissions:
@@ -22,12 +22,16 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Promosi bulanan untuk halaman /rebate/
+        id: rebate
+        continue-on-error: true   # gagal = promosi lama dikekalkan; job digagalkan di hujung supaya GitHub hantar emel
+        run: node scripts/rebate.mjs
       - name: Ambil data terkini dari toyota.com.my (+ gambar warna Toyota Thailand)
         run: node scripts/update.mjs
       - name: Commit jika berubah
         id: commit
         run: |
-          git add -A data.js data img/col img/cut sitemap.xml llms.txt harga en service maxcheck pricelist brochure index.html
+          git add -A data.js data img/col img/cut sitemap.xml llms.txt harga rebate en service maxcheck pricelist brochure index.html
           if git diff --cached --quiet; then echo "Tiada perubahan"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -44,4 +48,9 @@ jobs:
             sleep 30
           done
           echo "::error::Laman wanjasni.my belum guna data baru selepas 10 minit (dijangka $want, dapat '$got'). Semak GitHub Pages."
+          exit 1
+      - name: Lapor jika promosi gagal disemak
+        if: always() && steps.rebate.outcome == 'failure'
+        run: |
+          echo "::error::Promosi bulanan tak dapat disemak; halaman /rebate/ masih guna data lama."
           exit 1
