@@ -297,7 +297,7 @@ const BEV_IDS = new Set(["bz4x-hev", "urban-cruiser", "hilux-bev"]); // slug bZ4
 const powerOf = (m, group) => BEV_IDS.has(m.id) || /\bBEV\b/i.test(m.name) ? "bev" : /\bHEV\b|hybrid/i.test(m.name) || /-hev$/.test(m.id) || m.id === "prius" || /HYBRID/i.test(group) ? "hev" : "ice";
 // gambar sisi kereta (img/side, dijana scripts/sides.py dari menu Models Toyota Malaysia)
 let SIDES = {}, SIDES_EXTRA = {};
-const sideKey = s => String(s).toUpperCase().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().replace(/^(ALL-NEW|NEW)\s+/, "").replace("HYBRID ELECTRIC", "HEV").replace(/^GR 86$/, "GR86").replace(/^COROLLA ALTIS$/, "COROLLA");
+const sideKey = s => String(s).toUpperCase().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().replace(/^(ALL-NEW|NEW)\s+/, "").replace("HYBRID ELECTRIC", "HEV").replace(/^GR 86$/, "GR86").replace(/^COROLLA ALTIS$/, "COROLLA").replace(/^ESTIMA \(PREVIA\)$/, "PREVIA");
 const sideFam = k => k.replace(/\s+(HEV GR SPORT|GR SPORT|HEV|BEV|SLWB)$/, "");
 function sideFor(name) {
   const k = sideKey(name), f = sideFam(k);

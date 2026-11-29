@@ -25,6 +25,10 @@ def fetch(url):
         return r.read()
 
 
+# Nama paparan untuk pasaran Malaysia (arahan Wan); kunci = id model. Jadual rasmi Toyota masih tulis "Previa".
+DISPLAY_NAMES = {"previa": "Estima (Previa)"}
+
+
 def read_models(html):
     """Setiap kad kategori: "header": "SEDAN", ... "desc": "<ul><li><a href=...pdf>Vios</a>..." """
     groups, seen = [], set()
@@ -42,7 +46,7 @@ def read_models(html):
             name = " ".join(name.replace("&amp;", "&").split())
             slug = re.sub(r"-(january|february|march|april|may|june|july|august|september|october|november|december)-\d{4}.*$", "",
                           href.rsplit("/", 1)[-1][:-4])
-            models.append({"id": slug, "name": name, "pdf": href})
+            models.append({"id": slug, "name": DISPLAY_NAMES.get(slug, name), "pdf": href})
         if models:
             groups.append({"name": header, "models": models})
     return groups
