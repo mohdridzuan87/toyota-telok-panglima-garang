@@ -2,6 +2,7 @@
 //   /harga/ + /harga/<model>/  (BM)   ·   /en/price/ + /en/price/<model>/  (EN)
 //   senarai harga dalam index.html & en/index.html (antara penanda SEO-HARGA), llms.txt, sitemap.xml
 // Dipanggil oleh scripts/update.mjs selepas data.js ditulis. Boleh jalan sendiri: node scripts/seo.mjs
+import { careSection } from "./care.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -418,6 +419,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
     <p class="p-eye">${C.eye}${MXD ? ` · ${L(E.updated(dEn), M.updated(dBm))}` : '<span id="brChecked"></span>'}</p>
     <h1>${L(C.h1[0], C.h1[1])}</h1>
     <p class="p-lead">${L(lead[0], lead[1])}</p>
+    ${kind === "mx" ? `<a class="vc-jump" href="#vehicle-care">${L("Vehicle Care &amp; Aircond", "Penjagaan Kereta &amp; Aircond")} ↓</a>` : ""}
   </div>
   ${kind === "br" ? `<div class="br-grid" id="brList"><p class="p-note">${L("Loading brochures…", "Sedang memuatkan e-brochure…")}</p></div>
   <div class="mx-view br-view" id="brView" hidden></div>` : `<div class="mx-powers" id="mxList">${kind === "pl" ? `<div class="mx-power mx-ice">${bodyGrid(MXD.groups, L)}</div>` : powerSections(MXD, L)}</div>
@@ -425,6 +427,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
   <noscript><p class="p-note">${C.noscript}</p></noscript>
   <p class="mx-src"><a href="${esc(MXD ? MXD.source : C.source)}" target="_blank" rel="noopener">${L(C.src[0], C.src[1])}</a></p>
 </section>
+${kind === "mx" ? careSection(L) : ""}
 </main>
 <footer class="p-foot">
   <div class="p-wrap">
