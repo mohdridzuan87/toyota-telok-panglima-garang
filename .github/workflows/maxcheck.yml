@@ -26,6 +26,10 @@ jobs:
         run: pip install -q "pymupdf>=1.24" "pillow>=10"
       - name: Ambil jadual Maxcheck terkini
         run: python scripts/maxcheck.py
+      - name: Harga service dalam teks (/service/<model>/), disemak dengan kiraan PDF
+        id: service
+        continue-on-error: true   # gagal = harga teks lama dikekalkan; job digagalkan di hujung supaya GitHub hantar emel
+        run: python scripts/service.py
       - name: Gambar sisi kereta (menu Models Toyota) untuk kad model
         run: python scripts/sides.py || echo "::warning::gambar sisi gagal, guna yang lama"
       - uses: actions/setup-node@v5
@@ -36,7 +40,7 @@ jobs:
       - name: Commit jika berubah
         id: commit
         run: |
-          git add -A img/side maxcheck pricelist en harga llms.txt sitemap.xml index.html
+          git add -A img/side maxcheck pricelist brochure en harga service data/service.json llms.txt sitemap.xml index.html
           if git diff --cached --quiet; then echo "Tiada perubahan"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,4 +58,9 @@ jobs:
             sleep 30
           done
           echo "::error::Laman wanjasni.my belum guna data Maxcheck baru selepas 10 minit (dijangka $want, dapat '$got')."
+          exit 1
+      - name: Lapor jika harga service gagal disemak
+        if: always() && steps.service.outcome == 'failure'
+        run: |
+          echo "::error::Harga service dalam teks tidak lulus semakan; halaman /service/ masih guna data lama. Semak langkah 'Harga service dalam teks'."
           exit 1

@@ -3,6 +3,7 @@
 //   senarai harga dalam index.html & en/index.html (antara penanda SEO-HARGA), llms.txt, sitemap.xml
 // Dipanggil oleh scripts/update.mjs selepas data.js ditulis. Boleh jalan sendiri: node scripts/seo.mjs
 import { careSection } from "./care.mjs";
+import { servicePage, serviceUrl, serviceLinkText } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -17,6 +18,8 @@ const DEP = 10, YEARS = 9, RATE = 2.3; // Wan: kekal 10%. Mesti sama dengan app.
 
 // id model laman -> id jadual Maxcheck (scripts/maxcheck.py)
 const MX = { vios: "vios", yaris: "yaris", "yaris-cross": "yaris-cross-bsuv", corolla: "corolla-altis", "corolla-cross": "corolla-cross", camry: "camry", veloz: "veloz", zenix: "innova-zenix-hev", fortuner: "fortuner", hilux: "hilux", hiace: "hiace", "hiace-slwb": "hiace", harrier: "harrier", bz4x: "bz4x-hev", "urban-cruiser": "urban-cruiser", alphard: "alphard", vellfire: "vellfire", gr86: "gr-86", "gr-yaris": "gr-yaris", "gr-corolla": "gr-corolla" };
+// harga service dalam teks (data/service.json, scripts/service.py)
+let SERVICE = {};
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const rm = n => "RM" + Math.round(n).toLocaleString("en-MY");
 const minColour = g => g.cols && g.cols.length ? Math.min(...g.cols.map(c => c.p || 0)) : 0; // >0 = semua warna berbayar
@@ -131,7 +134,7 @@ const waBtn = (msg, label, cls = "") => `<a class="p-btn p-wa ${cls}" href="${es
 const urlOf = (lang, id) => `/${TXT[lang].dir}/${id ? id + "/" : ""}`;
 
 // Rangka halaman statik (satu gaya cerah yang kemas; tidak perlukan JavaScript)
-function shell(lang, { id, title, desc, body, jsonld, date, waMsg, v, paths, head = "", scripts = "", bodyClass = "" }) {
+function shell(lang, { id, title, desc, body, jsonld, date, waMsg, v, paths, head = "", scripts = "", bodyClass = "", cur = "pl", foot = "" }) {
   const T = TXT[lang], other = lang === "ms" ? "en" : "ms";
   const P = paths || { ms: urlOf("ms", id), en: urlOf("en", id) };
   const self = HOME + P[lang];
@@ -169,8 +172,8 @@ ${head}${jsonld.map(ld).join("\n")}
   <a class="p-brand" href="${T.home}"><img src="/img/toyota-emblem.svg" alt="Toyota" width="34" height="22"><span>Wan Jasni</span></a>
   <nav class="p-nav"><img class="p-navlogo" src="/img/toyota-emblem.svg" alt="Toyota" width="40" height="26"><a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
-  <a class="p-mx" href="/pricelist/" aria-current="true">Price</a>
-  <a class="p-mx" href="/maxcheck/">Maxcheck</a>
+  <a class="p-mx" href="/pricelist/"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
+  <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Maxcheck</a>
   <div class="p-lang"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
   ${waBtn(waMsg, `<span class="p-hide">${T.wa}</span>`, "p-top-wa")}
@@ -183,7 +186,7 @@ ${body}
     <div class="p-me"><img src="/img/wan-card.webp?v=1" alt="Wan Jasni, Toyota Sales Advisor" width="64" height="84" loading="lazy">
       <div><b>Wan Jasni</b><span>Toyota Sales Advisor · Panglima City Motor Sdn Bhd</span><span>Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor</span></div></div>
     ${waBtn(waMsg, "WhatsApp 016-331 3607")}
-    <p>${T.foot(date)}</p>
+    <p>${foot || T.foot(date)}</p>
     <p>${T.privacy}</p>
   </div>
 </footer>
@@ -252,7 +255,7 @@ ${switchBar(lang)}
     ${calcNote(lang, m, ctx)}</div>
   ${priceTable(lang, m, `Toyota ${n}: ${T.h2Price(van)}`)}
   ${van ? "" : `<p class="p-note">${T.assume(ctx.month[lang])}</p>`}
-  <div class="p-actions">${van ? "" : `<a class="p-btn p-blue" href="${T.home}?model=${m.id}#kalkulator">${T.calcFull}</a>`}<a class="p-btn p-ghost" href="${T.home}?model=${m.id}#model">${T.seePhotos}</a>${MX[m.id] ? `<a class="p-btn p-ghost" href="/maxcheck/?model=${MX[m.id]}">${T.mxLink}</a>` : ""}${waBtn(T.waMsg(n), T.wa)}</div>
+  <div class="p-actions">${van ? "" : `<a class="p-btn p-blue" href="${T.home}?model=${m.id}#kalkulator">${T.calcFull}</a>`}<a class="p-btn p-ghost" href="${T.home}?model=${m.id}#model">${T.seePhotos}</a>${SERVICE[m.id] ? `<a class="p-btn p-ghost" href="${serviceUrl(lang, m.id)}">${serviceLinkText(lang, esc(m.name))}</a>` : ""}${MX[m.id] ? `<a class="p-btn p-ghost" href="/maxcheck/?model=${MX[m.id]}">${T.mxLink}</a>` : ""}${waBtn(T.waMsg(n), T.wa)}</div>
 </section>
 ${colourBlocks ? `<section>
   <h2>${T.h2Colour(esc(n))}</h2>
@@ -420,6 +423,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
     <h1>${L(C.h1[0], C.h1[1])}</h1>
     <p class="p-lead">${L(lead[0], lead[1])}</p>
     ${kind === "mx" ? `<a class="vc-jump" href="#vehicle-care">${L("Vehicle Care &amp; Aircond", "Penjagaan Kereta &amp; Aircond")} ↓</a>` : ""}
+    ${kind === "mx" ? Object.entries(SERVICE).map(([id, m]) => `<a class="vc-jump l-en" href="${serviceUrl("en", id)}">${serviceLinkText("en", esc(m.name))} →</a><a class="vc-jump l-bm" lang="ms" href="${serviceUrl("ms", id)}">${serviceLinkText("ms", esc(m.name))} →</a>`).join("") : ""}
   </div>
   ${kind === "br" ? `<div class="br-grid" id="brList"><p class="p-note">${L("Loading brochures…", "Sedang memuatkan e-brochure…")}</p></div>
   <div class="mx-view br-view" id="brView" hidden></div>` : `<div class="mx-powers" id="mxList">${kind === "pl" ? `<div class="mx-power mx-ice">${bodyGrid(MXD.groups, L)}</div>` : powerSections(MXD, L)}</div>
@@ -515,6 +519,9 @@ Price facts (data checked ${ctx.date.en}):
 - [Official Toyota price lists by model, Peninsular Malaysia](${HOME}/pricelist/) (English; Bahasa Malaysia: ${HOME}/pricelist/?lang=bm)
 - [Toyota Maxcheck periodic service schedules by model](${HOME}/maxcheck/) (English; Bahasa Malaysia: ${HOME}/maxcheck/?lang=bm)
 
+## Toyota service prices (text tables by mileage, from Toyota Malaysia Maxcheck)
+${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${m.name} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
+
 ## Toyota models
 ${lines.join("\n")}
 `;
@@ -525,6 +532,7 @@ function sitemap(D, lastmod) {
     <xhtml:link rel="alternate" hreflang="ms" href="${HOME}${ms}"/><xhtml:link rel="alternate" hreflang="en" href="${HOME}${en}"/></url>`).join("\n");
   const rows = [pair("/", "/en/"), pair(urlOf("ms"), urlOf("en")), ...D.models.map(m => pair(urlOf("ms", m.id), urlOf("en", m.id)))];
   rows.splice(1, 0, ...["pricelist", "maxcheck", "brochure"].map(p => `  <url><loc>${HOME}/${p}/</loc><lastmod>${lastmod}</lastmod></url>`));
+  for (const [id, m] of Object.entries(SERVICE)) rows.push(pair(serviceUrl("ms", id), serviceUrl("en", id)).replace(/<lastmod>[^<]*/g, "<lastmod>" + m.checkedAt));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${rows.join("\n")}
@@ -547,6 +555,9 @@ export function buildSeo(root, data) {
   const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("ms-MY"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v };
   const write = (rel, txt) => { const f = path.join(root, rel); mkdirSync(path.dirname(f), { recursive: true }); const old = existsSync(f) ? readFileSync(f, "utf8").replace(/\r\n/g, "\n") : null; if (old !== txt) writeFileSync(f, txt); };
 
+  try { SERVICE = JSON.parse(readFileSync(path.join(root, "data", "service.json"), "utf8")).models || {}; } catch { SERVICE = {}; }
+  const MXNOW = {};
+  try { const c = { window: {} }; vm.runInNewContext(readFileSync(path.join(root, "maxcheck", "data.js"), "utf8"), c); for (const g of c.window.MAXCHECK.groups) for (const x of g.models) MXNOW[x.id] = x; } catch { }
   let pages = 0;
   for (const lang of ["ms", "en"]) {
     const dir = TXT[lang].dir;
@@ -572,6 +583,16 @@ export function buildSeo(root, data) {
     if (!existsSync(file)) continue;
     const c = { window: {} }; vm.runInNewContext(readFileSync(file, "utf8"), c);
     write(C.dir + "/index.html", sheetPage(kind, c.window[C.global], ctx, root)); pages += 1;
+  }
+  const svFile = path.join(root, "service.css");
+  const svCss = existsSync(svFile) ? [...readFileSync(svFile, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
+  for (const [id, m] of Object.entries(SERVICE)) for (const lang of ["ms", "en"]) {
+    const T = TXT[lang];
+    write(serviceUrl(lang, id).slice(1) + "index.html", servicePage(lang, id, m, ctx, {
+      shell, esc, waBtn, crumbs, ld, home: T.home, navHome: T.navHome, css: svCss, effective: s => T.month(s),
+      fmtDate: s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+      stale: !!(MXNOW[m.mx] && MXNOW[m.mx].sha !== m.sha), priceUrl: D.models.some(x => x.id === id) ? urlOf(lang, id) : ""
+    })); pages++;
   }
   write("llms.txt", llmsTxt(D, ctx));
   write("sitemap.xml", sitemap(D, D.updatedAt || D.checkedAt));

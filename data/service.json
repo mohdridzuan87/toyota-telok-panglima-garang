@@ -1,0 +1,2741 @@
+{
+ "models": {
+  "vios": {
+   "mx": "vios",
+   "name": "Vios",
+   "pdf": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/vios-july-2026.pdf",
+   "sha": "83a2cf0d7034",
+   "checkedAt": "2026-11-29",
+   "variants": [
+    {
+     "effective": "1 July 2026",
+     "packages": [
+      {
+       "key": "c1",
+       "name": "Compulsory 1st Service",
+       "intervals": [
+        [
+         1,
+         1000
+        ]
+       ],
+       "parts": 241.25,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 241.25,
+       "price": 238.0,
+       "full": [
+        268.0
+       ]
+      },
+      {
+       "key": "adv",
+       "name": "Advance",
+       "intervals": [
+        [
+         6,
+         10000
+        ],
+        [
+         12,
+         20000
+        ],
+        [
+         18,
+         30000
+        ],
+        [
+         30,
+         50000
+        ],
+        [
+         36,
+         60000
+        ],
+        [
+         42,
+         70000
+        ],
+        [
+         54,
+         90000
+        ],
+        [
+         60,
+         100000
+        ],
+        [
+         66,
+         110000
+        ]
+       ],
+       "parts": 250.15,
+       "labour": 112.5,
+       "tax": 9.0,
+       "ala": 371.65,
+       "price": 368.0,
+       "full": [
+        398.0
+       ]
+      },
+      {
+       "key": "advplus",
+       "name": "Advance Plus",
+       "intervals": [
+        [
+         24,
+         40000
+        ],
+        [
+         48,
+         80000
+        ],
+        [
+         72,
+         120000
+        ],
+        [
+         96,
+         160000
+        ],
+        [
+         120,
+         200000
+        ]
+       ],
+       "parts": 408.5,
+       "labour": 150.0,
+       "tax": 12.0,
+       "ala": 570.5,
+       "price": 568.0,
+       "full": [
+        598.0
+       ]
+      },
+      {
+       "key": "basic",
+       "name": "Basic",
+       "intervals": [
+        [
+         9,
+         15000
+        ],
+        [
+         15,
+         25000
+        ],
+        [
+         21,
+         35000
+        ],
+        [
+         27,
+         45000
+        ],
+        [
+         33,
+         55000
+        ],
+        [
+         39,
+         65000
+        ],
+        [
+         45,
+         75000
+        ],
+        [
+         51,
+         85000
+        ],
+        [
+         57,
+         95000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 75.0,
+       "tax": 6.0,
+       "ala": 283.65,
+       "price": 278.0,
+       "full": [
+        308.0
+       ]
+      }
+     ],
+     "items": [
+      {
+       "name": "Synthetic Formulation Motor Oil (4L)",
+       "unit": 186.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Fluid",
+       "unit": 20.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Windshield Washer Fluid",
+       "unit": 3.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Grease",
+       "unit": 8.9,
+       "qty": 1,
+       "on": [
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Disinfection (Noviruclean 3471)",
+       "unit": 10.85,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Oil Filter",
+       "unit": 38.6,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Drain Plug Gasket",
+       "unit": 2.8,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Air Cleaner Filter Element",
+       "unit": 118.35,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "fullLabels": [
+      "Full Synthetic"
+     ],
+     "notes": [
+      "Prices are subject to change without prior notice."
+     ],
+     "extras": [
+      {
+       "rows": [
+        {
+         "name": "SLLC (4L)",
+         "qty": 1,
+         "unit": 106.5,
+         "total": 106.5
+        },
+        {
+         "name": "Radiator Drain Plug O-Ring",
+         "qty": 1,
+         "unit": 23.0,
+         "total": 23.0
+        }
+       ],
+       "total": 129.5,
+       "package": null,
+       "note": "Super Long Life Coolant first replacement is at 160,000 km. Subsequent replacement is at every 80,000km."
+      },
+      {
+       "rows": [
+        {
+         "name": "Filter, Fuel Pump",
+         "qty": 1,
+         "unit": 171.0,
+         "total": 171.0
+        },
+        {
+         "name": "Gaslet, Fuel Suction",
+         "qty": 1,
+         "unit": 143.0,
+         "total": 143.0
+        },
+        {
+         "name": "Ring, O (For Fuel Pump)",
+         "qty": 1,
+         "unit": 12.6,
+         "total": 12.6
+        }
+       ],
+       "total": 326.6,
+       "package": null,
+       "note": "Fuel Filter replacement is at 80,000km."
+      },
+      {
+       "rows": [
+        {
+         "name": "CVT Fluid FE",
+         "qty": 1,
+         "unit": 240.0,
+         "total": 240.0
+        },
+        {
+         "name": "Gasket, Overflow Drain Plug (CVT)",
+         "qty": 1,
+         "unit": 2.8,
+         "total": 2.8
+        },
+        {
+         "name": "Labour",
+         "total": 75.0
+        },
+        {
+         "name": "Serv.Tax (8%)",
+         "total": 6.0
+        }
+       ],
+       "total": 323.8,
+       "package": 320.0,
+       "note": "Continuously Variable Transmission (CVT) Fluid replacement is at every 100,000km"
+      },
+      {
+       "rows": [
+        {
+         "name": "Iridium Spark Plug",
+         "qty": 4,
+         "unit": 69.1,
+         "total": 276.4
+        }
+       ],
+       "total": 276.4,
+       "package": 270.0,
+       "note": "Iridium Spark Plugs are replaced at every 100,000 km."
+      }
+     ],
+     "label": "VIOS 1.5G / 1.5E (Auto)",
+     "code": "NGC102",
+     "page": 1
+    },
+    {
+     "effective": "1 July 2026",
+     "packages": [
+      {
+       "key": "c1",
+       "name": "Compulsory 1st Service",
+       "intervals": [
+        [
+         1,
+         1000
+        ]
+       ],
+       "parts": 241.25,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 241.25,
+       "price": 238.0,
+       "full": [
+        358.0
+       ]
+      },
+      {
+       "key": "c2",
+       "name": "Compulsory 2nd Service",
+       "intervals": [
+        [
+         3,
+         5000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 202.65,
+       "price": 198.0,
+       "full": [
+        318.0
+       ]
+      },
+      {
+       "key": "adv",
+       "name": "Advance",
+       "intervals": [
+        [
+         6,
+         10000
+        ],
+        [
+         12,
+         20000
+        ],
+        [
+         18,
+         30000
+        ],
+        [
+         30,
+         50000
+        ],
+        [
+         36,
+         60000
+        ],
+        [
+         42,
+         70000
+        ],
+        [
+         54,
+         90000
+        ],
+        [
+         60,
+         100000
+        ],
+        [
+         66,
+         110000
+        ]
+       ],
+       "parts": 250.15,
+       "labour": 135.0,
+       "tax": 10.8,
+       "ala": 395.95,
+       "price": 388.0,
+       "full": [
+        508.0
+       ]
+      },
+      {
+       "key": "advplus",
+       "name": "Advance Plus",
+       "intervals": [
+        [
+         24,
+         40000
+        ],
+        [
+         48,
+         80000
+        ],
+        [
+         72,
+         120000
+        ],
+        [
+         96,
+         160000
+        ],
+        [
+         120,
+         200000
+        ]
+       ],
+       "parts": 416.75,
+       "labour": 187.5,
+       "tax": 15.0,
+       "ala": 619.25,
+       "price": 618.0,
+       "full": [
+        738.0
+       ]
+      },
+      {
+       "key": "basic",
+       "name": "Basic",
+       "intervals": [
+        [
+         9,
+         15000
+        ],
+        [
+         15,
+         25000
+        ],
+        [
+         21,
+         35000
+        ],
+        [
+         27,
+         45000
+        ],
+        [
+         33,
+         55000
+        ],
+        [
+         39,
+         65000
+        ],
+        [
+         45,
+         75000
+        ],
+        [
+         51,
+         85000
+        ],
+        [
+         57,
+         95000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 52.5,
+       "tax": 4.2,
+       "ala": 259.35,
+       "price": 258.0,
+       "full": [
+        378.0
+       ]
+      }
+     ],
+     "items": [
+      {
+       "name": "Synthetic Formulation Motor Oil (4L)",
+       "unit": 186.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Fluid",
+       "unit": 20.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Windshield Washer Fluid",
+       "unit": 3.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Grease",
+       "unit": 8.9,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Disinfection (Noviruclean 3471)",
+       "unit": 10.85,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Oil Filter",
+       "unit": 38.6,
+       "qty": 1,
+       "on": [
+        true,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Drain Plug Gasket",
+       "unit": 2.8,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Air Cleaner Filter Element",
+       "unit": 91.4,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Spark Plug",
+       "unit": 8.8,
+       "qty": 4,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "fullLabels": [
+      "Full Synthetic"
+     ],
+     "notes": [
+      "Price may vary due to difference in literage of fluids such as engine oil, coolant, brake fluids, etc.",
+      "Fuel Filter replaced at 80,000km",
+      "Prices are subject to change without prior notice."
+     ],
+     "extras": [
+      {
+       "rows": [
+        {
+         "name": "SLLC (4L)",
+         "qty": 1,
+         "unit": 106.5,
+         "total": 106.5
+        },
+        {
+         "name": "Radiator Drain Plug O-Ring",
+         "qty": 1,
+         "unit": 11.0,
+         "total": 11.0
+        }
+       ],
+       "total": 117.5,
+       "package": null,
+       "note": "Super Long Life Coolant first replacement is at 160,000 km. Subsequent replacement is at every 80,000km."
+      }
+     ],
+     "label": "VIOS 1.5J/1.5E/1.5G/1.5 TRD Sportivo (Auto)",
+     "code": "NCP150",
+     "page": 2
+    },
+    {
+     "effective": "1 July 2026",
+     "packages": [
+      {
+       "key": "c1",
+       "name": "Compulsory 1st Service",
+       "intervals": [
+        [
+         1,
+         1000
+        ]
+       ],
+       "parts": 241.25,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 241.25,
+       "price": 238.0,
+       "full": [
+        358.0
+       ]
+      },
+      {
+       "key": "c2",
+       "name": "Compulsory 2nd Service",
+       "intervals": [
+        [
+         3,
+         5000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 202.65,
+       "price": 198.0,
+       "full": [
+        318.0
+       ]
+      },
+      {
+       "key": "adv",
+       "name": "Advance",
+       "intervals": [
+        [
+         6,
+         10000
+        ],
+        [
+         12,
+         20000
+        ],
+        [
+         18,
+         30000
+        ],
+        [
+         30,
+         50000
+        ],
+        [
+         36,
+         60000
+        ],
+        [
+         42,
+         70000
+        ],
+        [
+         54,
+         90000
+        ],
+        [
+         60,
+         100000
+        ],
+        [
+         66,
+         110000
+        ]
+       ],
+       "parts": 250.15,
+       "labour": 135.0,
+       "tax": 10.8,
+       "ala": 395.95,
+       "price": 388.0,
+       "full": [
+        508.0
+       ]
+      },
+      {
+       "key": "advplus",
+       "name": "Advance Plus",
+       "intervals": [
+        [
+         24,
+         40000
+        ],
+        [
+         48,
+         80000
+        ],
+        [
+         72,
+         120000
+        ],
+        [
+         96,
+         160000
+        ],
+        [
+         120,
+         200000
+        ]
+       ],
+       "parts": 490.75,
+       "labour": 187.5,
+       "tax": 15.0,
+       "ala": 693.25,
+       "price": 618.0,
+       "full": [
+        808.0
+       ]
+      },
+      {
+       "key": "basic",
+       "name": "Basic",
+       "intervals": [
+        [
+         9,
+         15000
+        ],
+        [
+         15,
+         25000
+        ],
+        [
+         21,
+         35000
+        ],
+        [
+         27,
+         45000
+        ],
+        [
+         33,
+         55000
+        ],
+        [
+         39,
+         65000
+        ],
+        [
+         45,
+         75000
+        ],
+        [
+         51,
+         85000
+        ],
+        [
+         57,
+         95000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 52.5,
+       "tax": 4.2,
+       "ala": 259.35,
+       "price": 258.0,
+       "full": [
+        378.0
+       ]
+      }
+     ],
+     "items": [
+      {
+       "name": "Synthetic Formulation Motor Oil (4L)",
+       "unit": 186.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Fluid",
+       "unit": 20.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Manual Transmission Gear Oil",
+       "unit": 32.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Windshield Washer Fluid",
+       "unit": 3.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Grease",
+       "unit": 8.9,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Disinfection (Noviruclean 3471)",
+       "unit": 10.85,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Oil Filter",
+       "unit": 38.6,
+       "qty": 1,
+       "on": [
+        true,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Drain Plug Gasket",
+       "unit": 2.8,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Gasket, Drain Plug (Manual Transmission)",
+       "unit": 5.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Air Cleaner Filter Element",
+       "unit": 91.4,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Spark Plug",
+       "unit": 8.8,
+       "qty": 4,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "fullLabels": [
+      "Full Synthetic"
+     ],
+     "notes": [
+      "Price may vary due to difference in literage of fluids such as engine oil, coolant, brake fluids, etc.",
+      "Fuel Filter replaced at 80,000km",
+      "Prices are subject to change without prior notice."
+     ],
+     "extras": [
+      {
+       "rows": [
+        {
+         "name": "SLLC (4L)",
+         "qty": 1,
+         "unit": 106.5,
+         "total": 106.5
+        },
+        {
+         "name": "Radiator Drain Plug O-Ring",
+         "qty": 1,
+         "unit": 11.0,
+         "total": 11.0
+        }
+       ],
+       "total": 117.5,
+       "package": null,
+       "note": "Super Long Life Coolant first replacement is at 160,000 km. Subsequent replacement is at every 80,000km."
+      }
+     ],
+     "label": "VIOS 1.5J (Manual)",
+     "code": "NCP150",
+     "page": 3
+    },
+    {
+     "effective": "1 July 2026",
+     "packages": [
+      {
+       "key": "c1",
+       "name": "Compulsory 1st Service",
+       "intervals": [
+        [
+         1,
+         1000
+        ]
+       ],
+       "parts": 241.25,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 241.25,
+       "price": 238.0,
+       "full": [
+        358.0
+       ]
+      },
+      {
+       "key": "c2",
+       "name": "Compulsory 2nd Service",
+       "intervals": [
+        [
+         3,
+         5000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 202.65,
+       "price": 198.0,
+       "full": [
+        318.0
+       ]
+      },
+      {
+       "key": "adv",
+       "name": "Advance",
+       "intervals": [
+        [
+         6,
+         10000
+        ],
+        [
+         12,
+         20000
+        ],
+        [
+         18,
+         30000
+        ],
+        [
+         30,
+         50000
+        ],
+        [
+         36,
+         60000
+        ],
+        [
+         42,
+         70000
+        ],
+        [
+         54,
+         90000
+        ],
+        [
+         60,
+         100000
+        ],
+        [
+         66,
+         110000
+        ]
+       ],
+       "parts": 250.15,
+       "labour": 135.0,
+       "tax": 10.8,
+       "ala": 395.95,
+       "price": 388.0,
+       "full": [
+        508.0
+       ]
+      },
+      {
+       "key": "advplus",
+       "name": "Advance Plus",
+       "intervals": [
+        [
+         24,
+         40000
+        ],
+        [
+         48,
+         80000
+        ],
+        [
+         72,
+         120000
+        ],
+        [
+         96,
+         160000
+        ],
+        [
+         120,
+         200000
+        ]
+       ],
+       "parts": 425.05,
+       "labour": 180.0,
+       "tax": 14.4,
+       "ala": 619.45,
+       "price": 618.0,
+       "full": [
+        738.0
+       ]
+      },
+      {
+       "key": "basic",
+       "name": "Basic",
+       "intervals": [
+        [
+         9,
+         15000
+        ],
+        [
+         15,
+         25000
+        ],
+        [
+         21,
+         35000
+        ],
+        [
+         27,
+         45000
+        ],
+        [
+         33,
+         55000
+        ],
+        [
+         39,
+         65000
+        ],
+        [
+         45,
+         75000
+        ],
+        [
+         51,
+         85000
+        ],
+        [
+         57,
+         95000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 52.5,
+       "tax": 4.2,
+       "ala": 259.35,
+       "price": 258.0,
+       "full": [
+        378.0
+       ]
+      }
+     ],
+     "items": [
+      {
+       "name": "Synthetic Formulation Motor Oil (4L)",
+       "unit": 186.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Fluid",
+       "unit": 20.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Windshield Washer Fluid",
+       "unit": 3.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Grease",
+       "unit": 8.9,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Disinfection (Noviruclean 3471)",
+       "unit": 10.85,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Oil Filter",
+       "unit": 38.6,
+       "qty": 1,
+       "on": [
+        true,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Drain Plug Gasket",
+       "unit": 2.8,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Air Cleaner Filter Element",
+       "unit": 99.7,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Spark Plug",
+       "unit": 8.8,
+       "qty": 4,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "fullLabels": [
+      "Full Synthetic"
+     ],
+     "notes": [
+      "Price may vary due to difference in literage of fluids such as engine oil, coolant, brake fluids, etc.",
+      "Fuel Filter replaced at 80,000km",
+      "Prices are subject to change without prior notice."
+     ],
+     "extras": [
+      {
+       "rows": [
+        {
+         "name": "SLLC (4L)",
+         "qty": 1,
+         "unit": 106.5,
+         "total": 106.5
+        },
+        {
+         "name": "Radiator Drain Plug O-Ring",
+         "qty": 1,
+         "unit": 11.0,
+         "total": 11.0
+        }
+       ],
+       "total": 117.5,
+       "package": null,
+       "note": "Super Long Life Coolant first replacement is at 160,000 km. Subsequent replacement is at every 80,000km."
+      }
+     ],
+     "label": "VIOS 1.5J/1.5E/1.5G/1.5G-Limited/ 1.5S/1.5 TRD Sportivo (Auto)",
+     "code": "NCP93",
+     "page": 4
+    },
+    {
+     "effective": "1 July 2026",
+     "packages": [
+      {
+       "key": "c1",
+       "name": "Compulsory 1st Service",
+       "intervals": [
+        [
+         1,
+         1000
+        ]
+       ],
+       "parts": 241.25,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 241.25,
+       "price": 238.0,
+       "full": [
+        358.0
+       ]
+      },
+      {
+       "key": "c2",
+       "name": "Compulsory 2nd Service",
+       "intervals": [
+        [
+         3,
+         5000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 202.65,
+       "price": 198.0,
+       "full": [
+        318.0
+       ]
+      },
+      {
+       "key": "adv",
+       "name": "Advance",
+       "intervals": [
+        [
+         6,
+         10000
+        ],
+        [
+         12,
+         20000
+        ],
+        [
+         18,
+         30000
+        ],
+        [
+         30,
+         50000
+        ],
+        [
+         36,
+         60000
+        ],
+        [
+         42,
+         70000
+        ],
+        [
+         54,
+         90000
+        ],
+        [
+         60,
+         100000
+        ],
+        [
+         66,
+         110000
+        ]
+       ],
+       "parts": 250.15,
+       "labour": 135.0,
+       "tax": 10.8,
+       "ala": 395.95,
+       "price": 388.0,
+       "full": [
+        508.0
+       ]
+      },
+      {
+       "key": "advplus",
+       "name": "Advance Plus",
+       "intervals": [
+        [
+         24,
+         40000
+        ],
+        [
+         48,
+         80000
+        ],
+        [
+         72,
+         120000
+        ],
+        [
+         96,
+         160000
+        ],
+        [
+         120,
+         200000
+        ]
+       ],
+       "parts": 499.05,
+       "labour": 180.0,
+       "tax": 14.4,
+       "ala": 693.45,
+       "price": 688.0,
+       "full": [
+        808.0
+       ]
+      },
+      {
+       "key": "basic",
+       "name": "Basic",
+       "intervals": [
+        [
+         9,
+         15000
+        ],
+        [
+         15,
+         25000
+        ],
+        [
+         21,
+         35000
+        ],
+        [
+         27,
+         45000
+        ],
+        [
+         33,
+         55000
+        ],
+        [
+         39,
+         65000
+        ],
+        [
+         45,
+         75000
+        ],
+        [
+         51,
+         85000
+        ],
+        [
+         57,
+         95000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 52.5,
+       "tax": 4.2,
+       "ala": 259.35,
+       "price": 258.0,
+       "full": [
+        378.0
+       ]
+      }
+     ],
+     "items": [
+      {
+       "name": "Synthetic Formulation Motor Oil (4L)",
+       "unit": 186.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Manual Transmission Gear Oil",
+       "unit": 32.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Brake Fluid",
+       "unit": 20.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Windshield Washer Fluid",
+       "unit": 3.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Grease",
+       "unit": 8.9,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Disinfection (Noviruclean 3471)",
+       "unit": 10.85,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Oil Filter",
+       "unit": 38.6,
+       "qty": 1,
+       "on": [
+        true,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Drain Plug Gasket",
+       "unit": 2.8,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Gasket, Drain Plug (Manual Transmission)",
+       "unit": 5.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Air Cleaner Filter Element",
+       "unit": 99.7,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Spark Plug",
+       "unit": 8.8,
+       "qty": 4,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "fullLabels": [
+      "Full Synthetic"
+     ],
+     "notes": [
+      "Price may vary due to difference in literage of fluids such as engine oil, coolant, brake fluids, etc.",
+      "Fuel Filter replaced at 80,000km",
+      "Prices are subject to change without prior notice."
+     ],
+     "extras": [
+      {
+       "rows": [
+        {
+         "name": "SLLC (4L)",
+         "qty": 1,
+         "unit": 106.5,
+         "total": 106.5
+        },
+        {
+         "name": "Radiator Drain Plug O-Ring",
+         "qty": 1,
+         "unit": 11.0,
+         "total": 11.0
+        }
+       ],
+       "total": 117.5,
+       "package": null,
+       "note": "Super Long Life Coolant first replacement is at 160,000 km. Subsequent replacement is at every 80,000km."
+      }
+     ],
+     "label": "VIOS 1.5J (Manual)",
+     "code": "NCP93",
+     "page": 5
+    },
+    {
+     "effective": "1 July 2026",
+     "packages": [
+      {
+       "key": "c1",
+       "name": "Compulsory 1st Service",
+       "intervals": [
+        [
+         1,
+         1000
+        ]
+       ],
+       "parts": 241.25,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 241.25,
+       "price": 238.0,
+       "full": [
+        358.0
+       ]
+      },
+      {
+       "key": "c2",
+       "name": "Compulsory 2nd Service",
+       "intervals": [
+        [
+         3,
+         5000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 202.65,
+       "price": 198.0,
+       "full": [
+        318.0
+       ]
+      },
+      {
+       "key": "adv",
+       "name": "Advance",
+       "intervals": [
+        [
+         6,
+         10000
+        ],
+        [
+         12,
+         20000
+        ],
+        [
+         18,
+         30000
+        ],
+        [
+         30,
+         50000
+        ],
+        [
+         36,
+         60000
+        ],
+        [
+         42,
+         70000
+        ],
+        [
+         54,
+         90000
+        ],
+        [
+         60,
+         100000
+        ],
+        [
+         66,
+         110000
+        ]
+       ],
+       "parts": 250.15,
+       "labour": 135.0,
+       "tax": 10.8,
+       "ala": 395.95,
+       "price": 388.0,
+       "full": [
+        508.0
+       ]
+      },
+      {
+       "key": "advplus",
+       "name": "Advance Plus",
+       "intervals": [
+        [
+         24,
+         40000
+        ],
+        [
+         48,
+         80000
+        ],
+        [
+         72,
+         120000
+        ],
+        [
+         96,
+         160000
+        ],
+        [
+         120,
+         200000
+        ]
+       ],
+       "parts": 675.05,
+       "labour": 180.0,
+       "tax": 14.4,
+       "ala": 869.45,
+       "price": 868.0,
+       "full": [
+        988.0
+       ]
+      },
+      {
+       "key": "basic",
+       "name": "Basic",
+       "intervals": [
+        [
+         9,
+         15000
+        ],
+        [
+         15,
+         25000
+        ],
+        [
+         21,
+         35000
+        ],
+        [
+         27,
+         45000
+        ],
+        [
+         33,
+         55000
+        ],
+        [
+         39,
+         65000
+        ],
+        [
+         45,
+         75000
+        ],
+        [
+         51,
+         85000
+        ],
+        [
+         57,
+         95000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 52.5,
+       "tax": 4.2,
+       "ala": 259.35,
+       "price": 258.0,
+       "full": [
+        378.0
+       ]
+      }
+     ],
+     "items": [
+      {
+       "name": "Synthetic Formulation Motor Oil (4L)",
+       "unit": 186.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Automatic Transmission Fluid (T-IV)",
+       "unit": 170.0,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Power Steering Fluid",
+       "unit": 32.0,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Long Life Coolant**",
+       "unit": 31.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Brake Fluid",
+       "unit": 20.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Windshield Washer Fluid",
+       "unit": 3.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Grease",
+       "unit": 8.9,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Disinfection (Noviruclean 3471)",
+       "unit": 10.85,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Oil Filter",
+       "unit": 38.6,
+       "qty": 1,
+       "on": [
+        true,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Drain Plug Gasket",
+       "unit": 2.8,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Gasket, Drain Plug (ATF)",
+       "unit": 5.0,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Air Cleaner Filter Element",
+       "unit": 80.7,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Spark Plug",
+       "unit": 8.8,
+       "qty": 4,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "fullLabels": [
+      "Full Synthetic"
+     ],
+     "notes": [
+      "Price may vary due to difference in literage of fluids such as engine oil, coolant, brake fluids, etc.",
+      "Fuel Filter replaced at 80,000km",
+      "Prices are subject to change without prior notice."
+     ],
+     "extras": [
+      {
+       "rows": [
+        {
+         "name": "SLLC (4L)",
+         "qty": 1,
+         "unit": 106.5,
+         "total": 106.5
+        },
+        {
+         "name": "Radiator Drain Plug O-Ring",
+         "qty": 1,
+         "unit": 11.0,
+         "total": 11.0
+        }
+       ],
+       "total": 117.5,
+       "package": null,
+       "note": "Super Long Life Coolant first replacement is at 160,000 km. Subsequent replacement is at every 80,000km."
+      }
+     ],
+     "label": "VIOS 1.5E / 1.5G (Auto)",
+     "code": "NCP42",
+     "page": 6
+    },
+    {
+     "effective": "1 July 2026",
+     "packages": [
+      {
+       "key": "c1",
+       "name": "Compulsory 1st Service",
+       "intervals": [
+        [
+         1,
+         1000
+        ]
+       ],
+       "parts": 241.25,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 241.25,
+       "price": 238.0,
+       "full": [
+        358.0,
+        268.0
+       ]
+      },
+      {
+       "key": "c2",
+       "name": "Compulsory 2nd Service",
+       "intervals": [
+        [
+         3,
+         5000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 202.65,
+       "price": 198.0,
+       "full": [
+        318.0,
+        228.0
+       ]
+      },
+      {
+       "key": "adv",
+       "name": "Advance",
+       "intervals": [
+        [
+         6,
+         10000
+        ],
+        [
+         12,
+         20000
+        ],
+        [
+         18,
+         30000
+        ],
+        [
+         30,
+         50000
+        ],
+        [
+         36,
+         60000
+        ],
+        [
+         42,
+         70000
+        ],
+        [
+         54,
+         90000
+        ],
+        [
+         60,
+         100000
+        ],
+        [
+         66,
+         110000
+        ]
+       ],
+       "parts": 250.15,
+       "labour": 135.0,
+       "tax": 10.8,
+       "ala": 395.95,
+       "price": 388.0,
+       "full": [
+        508.0,
+        418.0
+       ]
+      },
+      {
+       "key": "advplus",
+       "name": "Advance Plus",
+       "intervals": [
+        [
+         24,
+         40000
+        ],
+        [
+         48,
+         80000
+        ],
+        [
+         72,
+         120000
+        ],
+        [
+         96,
+         160000
+        ],
+        [
+         120,
+         200000
+        ]
+       ],
+       "parts": 381.55,
+       "labour": 187.5,
+       "tax": 15.0,
+       "ala": 584.05,
+       "price": 578.0,
+       "full": [
+        698.0,
+        608.0
+       ]
+      },
+      {
+       "key": "basic",
+       "name": "Basic",
+       "intervals": [
+        [
+         9,
+         15000
+        ],
+        [
+         15,
+         25000
+        ],
+        [
+         21,
+         35000
+        ],
+        [
+         27,
+         45000
+        ],
+        [
+         33,
+         55000
+        ],
+        [
+         39,
+         65000
+        ],
+        [
+         45,
+         75000
+        ],
+        [
+         51,
+         85000
+        ],
+        [
+         57,
+         95000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 52.5,
+       "tax": 4.2,
+       "ala": 259.35,
+       "price": 258.0,
+       "full": [
+        378.0,
+        288.0
+       ]
+      }
+     ],
+     "items": [
+      {
+       "name": "Synthetic Formulation Motor Oil (4L)",
+       "unit": 186.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Fluid",
+       "unit": 20.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Windshield Washer Fluid",
+       "unit": 3.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Grease",
+       "unit": 8.9,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Disinfection (Noviruclean 3471)",
+       "unit": 10.85,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Oil Filter",
+       "unit": 38.6,
+       "qty": 1,
+       "on": [
+        true,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Drain Plug Gasket",
+       "unit": 2.8,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Air Cleaner Filter Element",
+       "unit": 91.4,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "fullLabels": [
+      "Full Synthetic 5W-40",
+      "Full Synthetic 0W-20"
+     ],
+     "notes": [
+      "Price may vary due to difference in literage of fluids such as engine oil, coolant, brake fluids, etc.",
+      "Fuel Filter replaced at 80,000km",
+      "Prices are subject to change without prior notice."
+     ],
+     "extras": [
+      {
+       "rows": [
+        {
+         "name": "SLLC (4L)",
+         "qty": 1,
+         "unit": 106.5,
+         "total": 106.5
+        },
+        {
+         "name": "Radiator Drain Plug O-Ring",
+         "qty": 1,
+         "unit": 11.0,
+         "total": 11.0
+        }
+       ],
+       "total": 117.5,
+       "package": null,
+       "note": "Super Long Life Coolant first replacement is at 160,000 km. Subsequent replacement is at every 80,000km."
+      },
+      {
+       "rows": [
+        {
+         "name": "CVT Fluid FE",
+         "qty": 1,
+         "unit": 240.0,
+         "total": 240.0
+        },
+        {
+         "name": "Gasket, Drain Plug (ATF)",
+         "qty": 1,
+         "unit": 3.0,
+         "total": 3.0
+        },
+        {
+         "name": "Gasket, Filler Plug (ATF)",
+         "qty": 1,
+         "unit": 5.0,
+         "total": 5.0
+        },
+        {
+         "name": "Labour",
+         "total": 75.0
+        },
+        {
+         "name": "Serv.Tax (8%)",
+         "total": 6.0
+        }
+       ],
+       "total": 329.0,
+       "package": 320.0,
+       "note": "Continuously Variable Transmission (CVT) Fluid recommended replacement is at every 80,000km"
+      },
+      {
+       "rows": [
+        {
+         "name": "Iridium Spark Plug",
+         "qty": 4,
+         "unit": 89.3,
+         "total": 357.2
+        }
+       ],
+       "total": 357.2,
+       "package": 350.0,
+       "note": "Iridium Spark Plugs are replaced at every 100,000 km."
+      }
+     ],
+     "label": "VIOS / YARIS 1.5S / 1.5GX / 1.5G / 1.5E / 1.5J (Auto)",
+     "code": "NSP151",
+     "page": 7
+    },
+    {
+     "effective": "1 July 2026",
+     "packages": [
+      {
+       "key": "c1",
+       "name": "Compulsory 1st Service",
+       "intervals": [
+        [
+         1,
+         1000
+        ]
+       ],
+       "parts": 241.25,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 241.25,
+       "price": 238.0,
+       "full": [
+        358.0,
+        268.0
+       ]
+      },
+      {
+       "key": "c2",
+       "name": "Compulsory 2nd Service",
+       "intervals": [
+        [
+         3,
+         5000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 0.0,
+       "tax": 0.0,
+       "ala": 202.65,
+       "price": 198.0,
+       "full": [
+        318.0,
+        228.0
+       ]
+      },
+      {
+       "key": "adv",
+       "name": "Advance",
+       "intervals": [
+        [
+         6,
+         10000
+        ],
+        [
+         12,
+         20000
+        ],
+        [
+         18,
+         30000
+        ],
+        [
+         30,
+         50000
+        ],
+        [
+         36,
+         60000
+        ],
+        [
+         42,
+         70000
+        ],
+        [
+         54,
+         90000
+        ],
+        [
+         60,
+         100000
+        ],
+        [
+         66,
+         110000
+        ]
+       ],
+       "parts": 250.15,
+       "labour": 135.0,
+       "tax": 10.8,
+       "ala": 395.95,
+       "price": 388.0,
+       "full": [
+        508.0,
+        418.0
+       ]
+      },
+      {
+       "key": "advplus",
+       "name": "Advance Plus",
+       "intervals": [
+        [
+         24,
+         40000
+        ],
+        [
+         48,
+         80000
+        ],
+        [
+         72,
+         120000
+        ],
+        [
+         96,
+         160000
+        ],
+        [
+         120,
+         200000
+        ]
+       ],
+       "parts": 455.55,
+       "labour": 187.5,
+       "tax": 15.0,
+       "ala": 658.05,
+       "price": 658.0,
+       "full": [
+        778.0,
+        688.0
+       ]
+      },
+      {
+       "key": "basic",
+       "name": "Basic",
+       "intervals": [
+        [
+         9,
+         15000
+        ],
+        [
+         15,
+         25000
+        ],
+        [
+         21,
+         35000
+        ],
+        [
+         27,
+         45000
+        ],
+        [
+         33,
+         55000
+        ],
+        [
+         39,
+         65000
+        ],
+        [
+         45,
+         75000
+        ],
+        [
+         51,
+         85000
+        ],
+        [
+         57,
+         95000
+        ]
+       ],
+       "parts": 202.65,
+       "labour": 52.5,
+       "tax": 4.2,
+       "ala": 259.35,
+       "price": 258.0,
+       "full": [
+        378.0,
+        288.0
+       ]
+      }
+     ],
+     "items": [
+      {
+       "name": "Synthetic Formulation Motor Oil (4L)",
+       "unit": 186.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Manual Transmission Gear Oil",
+       "unit": 32.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Brake Fluid",
+       "unit": 20.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Windshield Washer Fluid",
+       "unit": 3.0,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Brake Grease",
+       "unit": 8.9,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Disinfection (Noviruclean 3471)",
+       "unit": 10.85,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Oil Filter",
+       "unit": 38.6,
+       "qty": 1,
+       "on": [
+        true,
+        false,
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Drain Plug Gasket",
+       "unit": 2.8,
+       "qty": 1,
+       "on": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      },
+      {
+       "name": "Gasket, Drain and Filler Plug (Manual Transmission)",
+       "unit": 5.0,
+       "qty": 2,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "name": "Air Cleaner Filter Element",
+       "unit": 91.4,
+       "qty": 1,
+       "on": [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "fullLabels": [
+      "Full Synthetic 5W-40",
+      "Full Synthetic 0W-20"
+     ],
+     "notes": [
+      "Price may vary due to difference in literage of fluids such as engine oil, coolant, brake fluids, etc.",
+      "Fuel Filter replaced at 80,000km",
+      "Prices are subject to change without prior notice."
+     ],
+     "extras": [
+      {
+       "rows": [
+        {
+         "name": "SLLC (4L)",
+         "qty": 1,
+         "unit": 106.5,
+         "total": 106.5
+        },
+        {
+         "name": "Radiator Drain Plug O-Ring",
+         "qty": 1,
+         "unit": 11.0,
+         "total": 11.0
+        }
+       ],
+       "total": 117.5,
+       "package": null,
+       "note": "Super Long Life Coolant first replacement is at 160,000 km. Subsequent replacement is at every 80,000km."
+      },
+      {
+       "rows": [
+        {
+         "name": "Iridium Spark Plug",
+         "qty": 4,
+         "unit": 89.3,
+         "total": 357.2
+        }
+       ],
+       "total": 357.2,
+       "package": 350.0,
+       "note": "Iridium Spark Plugs are replaced at every 100,000 km."
+      }
+     ],
+     "label": "VIOS 1.5J (Manual)",
+     "code": "NSP151",
+     "page": 8
+    }
+   ]
+  }
+ }
+}
