@@ -154,7 +154,12 @@ Insurans: masuk dalam loan (±${i})`,
 
   /* ---------- MODEL ---------- */
   let cur = { m: M[0], g: 0, c: 0 };
-  $("modelTabs").innerHTML = M.map(m => `<button type="button" role="tab" data-id="${m.id}"><b>${m.name}</b><span>${L.from} ${rm(minPrice(m))}</span></button>`).join("");
+  // gambar sisi (hadap kanan) sama dengan kad "Senarai harga" di bawah (dijana scripts/seo.mjs); kalau tiada, guna gambar potong model
+  const tabCar = m => {
+    const i = document.querySelector(`.price-index a[href$="/${m.id}/"] img`), src = i ? i.getAttribute("src") : m.cut ? "/" + m.cut : "";
+    return `<span class="tab-car">${src ? `<img src="${src}"${i && i.classList.contains("faces-left") ? ' class="faces-left"' : ""} alt="" loading="lazy" width="220" height="80">` : ""}</span>`;
+  };
+  $("modelTabs").innerHTML = M.map(m => `<button type="button" role="tab" data-id="${m.id}">${tabCar(m)}<b>${m.name}</b><span>${L.from} ${rm(minPrice(m))}</span></button>`).join("");
   $("modelTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showModel(b.dataset.id); });
   function showModel(id, gi = 0) {
     cur = { m: byId(id), g: gi, c: 0 };

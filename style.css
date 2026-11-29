@@ -554,3 +554,14 @@ html.theme-apple .top .nav a[href="#kalkulator"],html.theme-stripe .top .nav a[h
 .area-links a{padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,#0a4ea8,#6d28d9);color:#fff;font-size:14px;font-weight:700}
 .area-links a:hover{filter:brightness(1.12);text-decoration:none}
 @media (max-width:420px){.area-links a{flex:1 1 100%;text-align:center}}
+/* gambar kereta di atas setiap model dalam pemilih model */
+.tabs button{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px 12px;margin-right:6px}
+.tabs .tab-car{display:flex;align-items:flex-end;justify-content:center;width:150px;height:64px;margin-bottom:10px;background:radial-gradient(ellipse 50% 17% at 50% 83%,rgba(255,255,255,.2),rgba(255,255,255,0) 100%)}
+.tabs .tab-car img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .2s,opacity .2s;opacity:.82}
+.tabs .tab-car img.faces-left{transform:scaleX(-1)}
+.tabs button.on .tab-car img,.tabs button:hover .tab-car img{opacity:1;transform:scale(1.06)}
+.tabs button.on .tab-car img.faces-left,.tabs button:hover .tab-car img.faces-left{transform:scale(-1.06,1.06)}
+html.theme-apple .tabs .tab-car,html.theme-stripe .tabs .tab-car,html.theme-racing .tabs .tab-car{background:none}
+html.theme-apple .tabs .tab-car img,html.theme-stripe .tabs .tab-car img,html.theme-racing .tabs .tab-car img{opacity:1}
+@media (max-width:620px){.tabs .tab-car{width:124px;height:52px;margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.tabs .tab-car img{transition:none}}
