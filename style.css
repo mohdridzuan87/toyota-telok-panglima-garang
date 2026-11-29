@@ -576,3 +576,17 @@ html.theme-apple .tabs .tab-car img,html.theme-stripe .tabs .tab-car img,html.th
   #lokasi .hero-cta .btn-gmaps{grid-column:1/-1}
   #lokasi .hero-cta .btn .ico{width:20px;height:20px}
 }
+/* warna dengan bayaran tambahan: gradient neon oren -> neon merah, tulisan gelap supaya jelas (kontras >=5:1) */
+:root{--paid-grad:linear-gradient(90deg,#ff8a00 0%,#ff4d00 50%,#ff1033 100%);--paid-ink:#140000;--paid-glow:0 0 14px rgba(255,64,0,.5)}
+html .stage-colour>#mColName.paid,html #mColNote.paid{display:inline-block;width:fit-content;max-width:100%;padding:7px 14px;border-radius:18px;background:var(--paid-grad);color:var(--paid-ink);-webkit-text-fill-color:var(--paid-ink);font-weight:800;line-height:1.35;box-shadow:var(--paid-glow)}
+html #mColNote.paid{display:block;margin-top:10px}
+html #mSwatches button.paid::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--paid-grad);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));pointer-events:none}
+html #mSwatches button.paid::after{content:"+";position:absolute;top:-9px;right:-9px;width:15px;height:15px;border-radius:50%;background:var(--paid-grad);color:var(--paid-ink);font:900 13px/14px Arial,sans-serif;text-align:center;box-shadow:var(--paid-glow);pointer-events:none}
+html #mSwatches button.paid.on{outline-offset:6px}
+html #mSwatches{row-gap:15px;column-gap:13px;padding:6px 4px}
+html #cColours button.paid,html #cColours button.paid:hover,html #cColours button.paid.on{background:var(--paid-grad);border-color:transparent;color:var(--paid-ink);font-weight:700;box-shadow:var(--paid-glow)}
+html #cColours button.paid em,html #cColours button.paid.on em{color:var(--paid-ink);font-weight:900}
+html #cColours button.paid i,html #cColours button.paid.on i{width:16px;height:16px;border:2px solid #fff}
+html #cColours button.paid.on{outline:3px solid var(--ink);outline-offset:2px}
+html #rColRow{padding:9px 12px;border-radius:12px;background:var(--paid-grad);box-shadow:var(--paid-glow)}
+html #rColRow dt,html #rColRow dd{color:var(--paid-ink);-webkit-text-fill-color:var(--paid-ink);font-weight:800;opacity:1}

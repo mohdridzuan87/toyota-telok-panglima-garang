@@ -242,7 +242,7 @@ function modelPage(lang, D, m, ctx) {
     const key = g.cols.map(c => c.n + "|" + (c.p || 0)).sort().join(";");
     (groups.get(key) || groups.set(key, { names: [], cols: g.cols }).get(key)).names.push(g.name);
   }
-  const colourBlocks = [...groups.values()].map(gr => `<div class="p-colgroup"><h3>${gr.names.map(esc).join(" · ")}</h3><ul class="p-chips">${gr.cols.map(c => `<li><i style="background:${esc(c.hex || "#999")}"></i>${esc(c.n)}${c.p ? ` <em>+${rm(c.p)}</em>` : ""}</li>`).join("")}</ul></div>`).join("\n");
+  const colourBlocks = [...groups.values()].map(gr => `<div class="p-colgroup"><h3>${gr.names.map(esc).join(" · ")}</h3><ul class="p-chips">${gr.cols.map(c => `<li${c.p ? ' class="paid"' : ""}><i style="background:${esc(c.hex || "#999")}"></i>${esc(c.n)}${c.p ? ` <em>+${rm(c.p)}</em>` : ""}</li>`).join("")}</ul></div>`).join("\n");
   const gallery = [...shots.values()].slice(0, 8).map(c => `<figure><img src="/${esc(c.img)}" alt="${esc(T.photoAlt(n, c.n))}" loading="lazy" width="900" height="450"><figcaption>${esc(c.n)}</figcaption></figure>`).join("");
 
   const others = D.models.filter(x => x.id !== m.id).map(x => `<a href="${urlOf(lang, x.id)}"><img src="/${esc(x.cut)}" alt="" loading="lazy" width="150" height="60"><b>${esc(x.name)}</b><span>${T.fromW} ${rm(Math.min(...x.grades.map(g => g.price)))}*</span></a>`).join("");
