@@ -23,18 +23,6 @@ NAMES = {"COMPULSORY1STSERVICE": ("c1", "Compulsory 1st Service"), "COMPULSORY2N
          "SERVICEC": ("sc", "Service C"), "SERVICED": ("sd", "Service D"), "SERVICEE": ("se", "Service E")}
 
 
-# Jadual yang angka dalam PDF TOYOTA SENDIRI tak sepadan. Setiap satu dibaca dengan mata (30 Nov 2026) dan bacaan teks betul;
-# harga dipapar tepat seperti Toyota tulis, dengan amaran automatik. Kunci = (cap PDF, muka surat): bila Toyota tukar PDF,
-# pengecualian ini terbatal sendiri dan semakan penuh terpakai semula. Jangan tambah tanpa semak helaian itu dengan mata.
-VERIFIED = {
-    ("118381d01f2a", 1): {"ticks"},  # Toyota 86 ZN6: jumlah alat ganti bertanda beza RM0.30 daripada Total Parts
-    ("0dbf57f014f0", 1): {"pack"},   # Rush F850: Package Price Compulsory 1st RM268 > Ala Carte RM227.25
-    ("7df6591344c3", 5): {"ticks"},  # Hilux GUN135: harga unit minyak tak sepadan Total Parts (beza RM70 / RM50)
-    ("c2e5b646c369", 2): {"ticks"},  # GR Yaris AT: Air Cleaner bertanda tapi tak dikira dalam Total Parts (RM199.20)
-    ("3b8ab3507382", 1): {"pack"},   # Corolla Cross HEV ZVG10: Package Price Advance & Advance Plus > Ala Carte
-}
-
-
 class Bad(Exception):
     pass
 
@@ -104,7 +92,7 @@ def covered_words(page, draws, words):
     return hidden
 
 
-def parse_page(page, allow=frozenset()):
+def parse_page(page):
     words = page.get_text("words")
     draws = page.get_drawings()
     rows = group_rows(words)
@@ -235,7 +223,7 @@ def parse_page(page, allow=frozenset()):
     if y_pack and not amounts([w for w in row_at(y_pack) if w[0] >= left]):
         y_pack = None
     pack = line_values(y_pack) if y_pack else None  # sesetengah jadual (EV, GR) tiada Package Price
-    odd, over = [], []
+    odd = []
     for i, k in enumerate(keys):
         s = sum(it["unit"] * (it["per"][i] or it["qty"]) for it in items if it["on"][i])
         if not close(s, parts[i]):
@@ -243,14 +231,10 @@ def parse_page(page, allow=frozenset()):
         need(close(parts[i] + labour[i] + ev[i] + tax[i], ala[i]), "%s: parts+labour+tax != ala carte" % labels[i])
         need(abs(tax[i] - (labour[i] + ev[i]) * 0.08) < 0.02, "%s: service tax bukan 8%% labour" % labels[i])
         if pack:
-            fine = 0 < pack[i] <= ala[i] + 0.01 and pack[i] > ala[i] * 0.85
-            if not fine and "pack" in allow and ala[i] * 0.85 < pack[i] < ala[i] * 1.5:  # disahkan dengan mata, lihat VERIFIED
-                over.append({"name": labels[i], "price": pack[i], "ala": ala[i]})
-                continue
-            need(fine, "%s: package price %.2f pelik (ala carte %.2f)" % (labels[i], pack[i], ala[i]))
+            need(0 < pack[i] <= ala[i] + 0.01 and pack[i] > ala[i] * 0.85, "%s: package price %.2f pelik (ala carte %.2f)" % (labels[i], pack[i], ala[i]))
 
     # kalau lebih separuh pakej tak sepadan, bacaan tak boleh dipercayai
-    need("ticks" in allow or len(odd) <= len(keys) // 2, "%s: jumlah alat ganti bertanda %.2f != Total Parts %.2f" % ((odd[0]["name"], odd[0]["ticked"], odd[0]["parts"]) if odd else ("", 0, 0)))
+    need(len(odd) <= len(keys) // 2, "%s: jumlah alat ganti bertanda %.2f != Total Parts %.2f" % ((odd[0]["name"], odd[0]["ticked"], odd[0]["parts"]) if odd else ("", 0, 0)))
 
     y_req = next(((w[1] + w[3]) / 2 for w in sorted(words, key=lambda w: w[1]) if w[4] == "Requirement:"), page.rect.height)
     full = []
@@ -282,7 +266,7 @@ def parse_page(page, allow=frozenset()):
               **({"ev": ev[i]} if y_ev else {}),
               "ala": ala[i], "price": pack[i] if pack else None, "full": [f["prices"][i] for f in full]} for i, k in enumerate(keys)]
     return {"effective": "%s %s %s" % d.groups(), "base": base, "packages": packs, "items": items,
-            "fullLabels": [f["label"] for f in full], "notes": notes, "extras": tables, "odd": odd, **({"over": over} if over else {})}
+            "fullLabels": [f["label"] for f in full], "notes": notes, "extras": tables, "odd": odd}
 
 
 def parse_extras(words):
@@ -402,17 +386,14 @@ def main():
                 blob = fetch(SITE + m["pdf"])
                 need(blob[:4] == b"%PDF", "bukan PDF")
                 doc = pymupdf.open(stream=blob, filetype="pdf")
-                before = {(v["code"], v["label"]) for v in old.get(sid, {}).get("variants", []) if v.get("ok", True) and not v.get("odd") and not v.get("over")}
-                stamp = hashlib.sha256(blob).hexdigest()[:12]
+                before = {(v["code"], v["label"]) for v in old.get(sid, {}).get("variants", []) if v.get("ok", True) and not v.get("odd")}
                 variants = []
                 for p in m["pages"]:  # hanya muka surat yang dipapar di /maxcheck/ (had generasi)
                     no = int(re.search(r"-(\d+)-[0-9a-f]{6}\.", p["img"]).group(1))
                     try:
-                        v = parse_page(doc[no - 1], VERIFIED.get((stamp, no), frozenset()))
+                        v = parse_page(doc[no - 1])
                         v["ok"] = True
                         text_ok += 1
-                        if v.get("over"):
-                            odd_list.append("%s muka %d (%s): Package Price > Ala Carte (%s)" % (m["id"], no, p["code"], ", ".join(o["name"] for o in v["over"])))
                         if v["odd"]:
                             line = "%s muka %d (%s): tanda tak sepadan Total Parts (%s)" % (m["id"], no, p["code"], ", ".join(o["name"] for o in v["odd"]))
                             odd_list.append(line)
