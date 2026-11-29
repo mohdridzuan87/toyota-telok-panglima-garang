@@ -30,7 +30,8 @@ DISPLAY_NAMES = {"previa": "Estima (Previa)"}
 
 
 # Model lain yang guna jadual Maxcheck yang SAMA (arahan Wan). Hanya dipakai selagi jadual masih ada kod model itu.
-SHARED_MODELS = {"vios-hev": ("NYC100", ["Vios HEV GR Sport"])}
+SHARED_MODELS = {"vios-hev": ("NYC100", ["Vios HEV GR Sport"]),
+                 "corolla-cross-hev": ("ZVG10", ["Corolla Cross HEV GR Sport"])}
 
 
 def add_shared(groups):
