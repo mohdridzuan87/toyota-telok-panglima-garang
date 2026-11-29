@@ -1,5 +1,5 @@
 {
- "__v": 3,
+ "__v": 4,
  "/content/dam/malaysia/price-list-maintenance-packages/gr-86/august-2026/1.0-pm(ip)-gr86-26.pdf": {
   "cols": [
    "2.4 M/T",
@@ -744,40 +744,58 @@
  "/content/dam/malaysia/price-list-maintenance-packages/fortuner/july-2026/v4/1.0-pm-(ipte)-fortuner-price-list.pdf": {
   "cols": [
    "2.4 A/T 4x4",
-   "2.8 VRZ A/T 4x4 2.7 SRZ A/T 4x4"
+   "2.8 VRZ A/T 4x4",
+   "2.7 SRZ A/T 4x4"
   ],
   "rows": [
    {
     "name": "Bronze Mica Metallic with Black Roof",
     "code": "2VM",
     "price": 1500,
-    "avail": null,
+    "avail": [
+     false,
+     true,
+     false
+    ],
     "star": true
    },
    {
     "name": "Super White 2 with Black Roof",
     "code": "2UE",
     "price": 1500,
-    "avail": null,
+    "avail": [
+     false,
+     true,
+     false
+    ],
     "star": true
    },
    {
     "name": "Bronze Mica Metallic",
     "code": "4T3",
     "price": 0,
-    "avail": null
+    "avail": [
+     true,
+     false,
+     true
+    ]
    },
    {
     "name": "Super White 2",
     "code": "040",
     "price": 0,
-    "avail": null
+    "avail": [
+     true,
+     false,
+     true
+    ]
    },
    {
     "name": "Silver Metallic",
     "code": "1D4",
     "price": 0,
     "avail": [
+     true,
      true,
      true
     ]
@@ -788,6 +806,7 @@
     "price": 0,
     "avail": [
      true,
+     true,
      true
     ]
    },
@@ -797,6 +816,7 @@
     "price": 0,
     "avail": [
      true,
+     true,
      true
     ]
    },
@@ -805,6 +825,7 @@
     "code": "4W9",
     "price": 0,
     "avail": [
+     true,
      true,
      true
     ]
