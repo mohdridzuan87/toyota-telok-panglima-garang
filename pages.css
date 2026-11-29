@@ -155,3 +155,19 @@ main section:nth-of-type(7n+6) h2{background-image:var(--tl-f)}
 main section:nth-of-type(7n+7) h2{background-image:var(--tl-g)}
 main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
 @media (forced-colors:active){main section h1,main section h2{background:none;-webkit-text-fill-color:currentColor}}
+
+/* butang header & suis harga bergradien (Wan 29 Nov 2026); semua warna >=4.5:1 dengan putih */
+:root{--hb-home:linear-gradient(90deg,#c4007e,#7d12ff);--hb-br:linear-gradient(90deg,#0068e0,#7d12ff);--hb-pr:linear-gradient(90deg,#e0003c,#c43c00);--hb-mx:linear-gradient(90deg,#00803f,#0070c4);--hb-ca:linear-gradient(90deg,#9a0ae0,#e0006c);--hb-sw1:linear-gradient(90deg,#d90046,#9a0ae0);--hb-sw2:linear-gradient(90deg,#0068e0,#00787e);--hb-sw1s:linear-gradient(90deg,#ffd9e6,#ecdcff);--hb-sw2s:linear-gradient(90deg,#d6eaff,#d3f5ea)}
+.p-top .p-mx,.p-top .p-nav a{--hin:#fff;--hb:var(--hb-home);border-color:transparent;background:var(--hb),linear-gradient(var(--hin),var(--hin)) padding-box,var(--hb) border-box;-webkit-background-clip:text,padding-box,border-box;background-clip:text,padding-box,border-box;-webkit-text-fill-color:transparent}
+.p-top .p-mx[href*="/brochure"]{--hb:var(--hb-br)}
+.p-top .p-mx[href*="/pricelist"]{--hb:var(--hb-pr)}
+.p-top .p-mx[href*="/maxcheck"]{--hb:var(--hb-mx)}
+.p-top .p-nav a{--hb:var(--hb-ca)}
+.p-top .p-home{color:#a3098f}
+.p-top .p-mx[aria-current],.p-top .p-nav a[aria-current]{background:var(--hb) border-box;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff}
+@media (hover:hover){.p-top .p-mx:hover,.p-top .p-nav a:hover{background:var(--hb) border-box;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff}}
+.p-switch a[href*="/pricelist"]{--sw:var(--hb-sw1);--sws:var(--hb-sw1s)}
+.p-switch a:not([href*="/pricelist"]){--sw:var(--hb-sw2);--sws:var(--hb-sw2s)}
+.p-switch a,.p-switch a:hover{background:var(--sws);color:#1d1d1f}
+.p-switch a[aria-current],.p-switch a[aria-current]:hover{background:var(--sw);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+@media (forced-colors:active){.p-top .p-mx,.p-top .p-nav a{background:none;-webkit-text-fill-color:currentColor;border-color:currentColor}}
