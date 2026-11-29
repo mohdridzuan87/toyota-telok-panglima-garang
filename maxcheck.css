@@ -185,3 +185,14 @@ html.bm .p-switch a.l-bm{display:flex!important}
 @media (max-width:620px){.vc-top{grid-template-columns:1fr;gap:14px}}
 @media (max-width:420px){.vc-ac{padding:14px}.vc-packs{gap:8px}.vc-pack{padding:11px}.vc-checks{gap:6px}.vc-checks li{padding:9px 10px}}
 @media (max-width:340px){.vc-packs,.vc-checks{grid-template-columns:1fr}}
+
+/* Tajuk seksyen Maxcheck: gradient hijau-biru-ungu-merah jambu (Wan 29 Nov 2026, gaya apple.com) */
+#maxcheck .p-hero h1,#maxcheck .mx-power-h h2,.p-wrap>.vc>h2,.vc .vc-card h3{
+  width:fit-content;max-width:100%;padding-bottom:.08em;
+  font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;
+  background:linear-gradient(90deg,#00a690 0%,#00a2c5 11%,#0097ff 25%,#4187ff 41%,#6a64ff 69%,#9d51f2 84%,#d522df 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#maxcheck .mx-power-h h2,.p-wrap>.vc>h2{font-size:clamp(32px,5vw,48px)}
+.vc .vc-ac h3{font-size:clamp(27px,3.6vw,36px)}
+.vc .vc-grid .vc-card h3{font-size:24px}
+@media (forced-colors:active){#maxcheck .p-hero h1,#maxcheck .mx-power-h h2,.p-wrap>.vc>h2,.vc .vc-card h3{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}}
