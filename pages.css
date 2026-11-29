@@ -141,3 +141,17 @@ main section.p-cta{background:var(--soft);border-radius:22px;padding:28px 20px;t
 /* header dengan 4 pil (Home, Brochure, Price, Maxcheck): saiz padat supaya satu baris (diukur 28 Nov 2026) */
 @media (max-width:429px){.p-top{gap:3px;padding-left:5px;padding-right:5px}.p-top .p-mx{height:30px;padding:0 6px;font-size:10.5px}.p-top .p-home{width:30px}.p-lang a{padding:5px 5px;font-size:10.5px}.p-tt,.p-top .p-top-wa{width:32px;height:32px;min-height:32px}.p-tt svg,.p-top .p-top-wa svg{width:17px;height:17px}}
 @media (max-width:359px){.p-top{gap:2px;padding-left:3px;padding-right:3px}.p-top .p-mx{height:28px;padding:0 4px;font-size:9.5px;border-width:1px}.p-top .p-home{width:28px}.p-home svg{width:14px;height:14px}.p-lang a{padding:5px 4px;font-size:9.5px}.p-tt,.p-top .p-top-wa{width:28px;height:28px;min-height:28px}.p-tt svg,.p-top .p-top-wa svg{width:15px;height:15px}}
+
+/* tajuk seksyen bergradien, warna berlainan setiap seksyen (Wan 29 Nov 2026) */
+:root{--tl-bev:linear-gradient(90deg,#0094e0,#1f5cff 45%,#9a00ff);--tl-hev:linear-gradient(90deg,#00957c,#009e3f 45%,#3f9b00);--tl-ice:linear-gradient(90deg,#ff0040,#ff2a1a 45%,#e86400);--tl-a:linear-gradient(90deg,#008cff,#7a2bff 50%,#f500b8);--tl-b:linear-gradient(90deg,#ff0066,#ff2b2b 45%,#ea5e00);--tl-c:linear-gradient(90deg,#009e4f,#0091c8 50%,#0062ff);--tl-d:linear-gradient(90deg,#8a00ff,#f0008c 55%,#f43b00);--tl-e:linear-gradient(90deg,#0084ff,#0094a0 45%,#00a03c);--tl-f:linear-gradient(90deg,#f000a0,#a200ff 50%,#3540ff);--tl-g:linear-gradient(90deg,#f23c00,#ff0059 45%,#b000ff)}
+main section h1,main section h2{width:fit-content;max-width:100%;padding-bottom:.08em;font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;font-weight:600;background-image:var(--tl-a);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+main .p-hero h1{margin-left:auto;margin-right:auto}
+main section.p-cta h2{margin-left:auto;margin-right:auto}
+main section:nth-of-type(7n+2) h2{background-image:var(--tl-b)}
+main section:nth-of-type(7n+3) h2{background-image:var(--tl-c)}
+main section:nth-of-type(7n+4) h2{background-image:var(--tl-d)}
+main section:nth-of-type(7n+5) h2{background-image:var(--tl-e)}
+main section:nth-of-type(7n+6) h2{background-image:var(--tl-f)}
+main section:nth-of-type(7n+7) h2{background-image:var(--tl-g)}
+main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
+@media (forced-colors:active){main section h1,main section h2{background:none;-webkit-text-fill-color:currentColor}}

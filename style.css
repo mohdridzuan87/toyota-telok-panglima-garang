@@ -517,3 +517,18 @@ html:not(.theme-apple):not(.theme-stripe) .hero .hero-logo{filter:brightness(0) 
 .price-index .pi-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .price-index .pi-img img.faces-left{transform:scaleX(-1)}
 @media (max-width:620px){.price-index .pi-img{height:88px;margin:-12px -12px 9px;padding:8px}}
+
+/* tajuk seksyen: gradien berlainan setiap seksyen (Wan 29 Nov 2026) */
+:root{--tl-a:linear-gradient(90deg,#008cff,#7a2bff 50%,#f500b8);--tl-b:linear-gradient(90deg,#ff0066,#ff2b2b 45%,#ea5e00);--tl-c:linear-gradient(90deg,#009e4f,#0091c8 50%,#0062ff);--tl-d:linear-gradient(90deg,#8a00ff,#f0008c 55%,#f43b00);--tl-e:linear-gradient(90deg,#0084ff,#0094a0 45%,#00a03c);--tl-f:linear-gradient(90deg,#f000a0,#a200ff 50%,#3540ff);--tl-g:linear-gradient(90deg,#f23c00,#ff0059 45%,#b000ff);--td-a:linear-gradient(90deg,#22d3ff,#9b6bff 50%,#ff4fe0);--td-b:linear-gradient(90deg,#ff4f93,#ff6a4d 45%,#ffb020);--td-c:linear-gradient(90deg,#2bff9a,#22dfff 50%,#5aa0ff);--td-d:linear-gradient(90deg,#b86bff,#ff4fb8 55%,#ff8a3d);--td-e:linear-gradient(90deg,#38b6ff,#22f0e0 45%,#4dff88);--td-f:linear-gradient(90deg,#ff5fd0,#c86bff 50%,#8a94ff);--td-g:linear-gradient(90deg,#ff8038,#ff4f86 45%,#d66bff)}
+html .sec#model{--gl:var(--tl-a);--gd:var(--td-a)}
+html .sec#kalkulator{--gl:var(--tl-b);--gd:var(--td-b)}
+html .sec#pilih{--gl:var(--tl-e);--gd:var(--td-e)}
+html .sec#penyerahan{--gl:var(--tl-c);--gd:var(--td-c)}
+html .sec#proses{--gl:var(--tl-g);--gd:var(--td-g)}
+html .sec#soalan{--gl:var(--tl-f);--gd:var(--td-f)}
+html .sec#lokasi{--gl:var(--tl-d);--gd:var(--td-d)}
+html .sec#harga{--gl:var(--tl-a);--gd:var(--td-a)}
+html:not(.theme-racing) .sec[id] h2 b{--g:var(--gl)}
+html:not(.theme-racing):not(.theme-apple):not(.theme-stripe) .sec.dark[id] h2 b{--g:var(--gd)}
+html.theme-apple .ap-head h2{width:fit-content;max-width:100%;padding-bottom:.08em;background:var(--tl-d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important}
+html:not(.theme-racing) .ap-head h2 b{background:none;-webkit-text-fill-color:inherit}

@@ -190,14 +190,32 @@ html.bm .p-switch a.l-bm{display:flex!important}
 #maxcheck .p-hero h1,#maxcheck .mx-power-h h2,.p-wrap>.vc>h2,.vc .vc-card h3{
   width:fit-content;max-width:100%;padding-bottom:.08em;
   font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;
-  background:linear-gradient(90deg,#00a690 0%,#00a2c5 11%,#0097ff 25%,#4187ff 41%,#6a64ff 69%,#9d51f2 84%,#d522df 100%);
+  background:var(--tl-a);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 #maxcheck .mx-power-h h2,.p-wrap>.vc>h2{font-size:clamp(32px,5vw,48px)}
 .vc .vc-ac h3{font-size:clamp(27px,3.6vw,36px)}
 .vc .vc-grid .vc-card h3{font-size:24px}
 @media (forced-colors:active){#maxcheck .p-hero h1,#maxcheck .mx-power-h h2,.p-wrap>.vc>h2,.vc .vc-card h3{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}}
 /* gradient berlainan ikut jenis kuasa (Wan) */
-#maxcheck .mx-bev .mx-power-h h2{background-image:linear-gradient(90deg,#00a2c5,#0077ff 45%,#6a3dff)}
-#maxcheck .mx-hev .mx-power-h h2{background-image:linear-gradient(90deg,#00896b,#13a538 50%,#86b800)}
-#maxcheck .mx-ice .mx-power-h h2{background-image:linear-gradient(90deg,#d6001c,#f03a17 45%,#ff9500)}
+#maxcheck .mx-bev .mx-power-h h2{background-image:var(--tl-bev)}
+#maxcheck .mx-hev .mx-power-h h2{background-image:var(--tl-hev)}
+#maxcheck .mx-ice .mx-power-h h2{background-image:var(--tl-ice)}
 #maxcheck .p-hero h1{margin-left:auto;margin-right:auto}
+
+/* tajuk kumpulan (Sedan, SUV, ...) & kad Vehicle Care: gradien sendiri */
+main .mx-group h3{width:fit-content;padding-bottom:.08em;font:600 21px/1.15 "SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;letter-spacing:-.015em;text-transform:none;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+main .mx-group:nth-child(7n+1) h3{background-image:var(--tl-b)}
+main .mx-group:nth-child(7n+2) h3{background-image:var(--tl-c)}
+main .mx-group:nth-child(7n+3) h3{background-image:var(--tl-d)}
+main .mx-group:nth-child(7n+4) h3{background-image:var(--tl-e)}
+main .mx-group:nth-child(7n+5) h3{background-image:var(--tl-g)}
+main .mx-group:nth-child(7n+6) h3{background-image:var(--tl-f)}
+main .mx-group:nth-child(7n+7) h3{background-image:var(--tl-a)}
+.p-wrap>.vc>h2{background-image:var(--tl-f)}
+.vc .vc-ac h3{background-image:var(--tl-e)}
+.vc .vc-grid .vc-card:nth-child(1) h3{background-image:var(--tl-d)}
+.vc .vc-grid .vc-card:nth-child(2) h3{background-image:var(--tl-c)}
+.vc .vc-grid .vc-card:nth-child(3) h3{background-image:var(--tl-g)}
+#maxcheck .mx-hev .mx-power-h h2{background-image:var(--tl-hev)}
+#maxcheck .mx-ice .mx-power-h h2{background-image:var(--tl-ice)}
+@media (forced-colors:active){main .mx-group h3{background:none;-webkit-text-fill-color:currentColor}}
