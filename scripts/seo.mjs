@@ -4,7 +4,7 @@
 // Dipanggil oleh scripts/update.mjs selepas data.js ditulis. Boleh jalan sendiri: node scripts/seo.mjs
 import { careSection } from "./care.mjs";
 import { rebatePage, rebateRows, rebateUrl, rebateText } from "./rebate-pages.mjs";
-import { servicePage, serviceHub, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText } from "./service-pages.mjs";
+import { servicePage, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText, serviceNote } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -304,7 +304,7 @@ function sideFor(name) {
   return SIDES[k] || SIDES[f] || Object.entries(SIDES).find(([n]) => sideFam(n) === f)?.[1] || SIDES_EXTRA[k] || "";
 }
 // link(m) diberi = kad jadi pautan (halaman /service/), jika tidak = butang (maxcheck-ui.js)
-const modelBtn = (m, link) => { const src = sideFor(m.name); return `${link ? `<a class="mx-card" href="${link(m)}">` : `<button type="button" class="mx-card" data-id="${m.id}">`}<span class="mx-cimg${src ? "" : " none"}">${src ? `<img src="/${src}"${src.startsWith("img/side/") ? ' class="faces-left"' : ""} alt="" loading="lazy">` : '<img src="/img/toyota-emblem.svg" alt="" loading="lazy">'}</span><b>${esc(m.name)}</b>${link ? "</a>" : "</button>"}`; };
+const modelBtn = (m, link) => { const src = sideFor(m.name), to = link ? link(m) : ""; return `${to ? `<a class="mx-card" ${to}>` : `<button type="button" class="mx-card" data-id="${m.id}">`}<span class="mx-cimg${src ? "" : " none"}">${src ? `<img src="/${src}"${src.startsWith("img/side/") ? ' class="faces-left"' : ""} alt="" loading="lazy">` : '<img src="/img/toyota-emblem.svg" alt="" loading="lazy">'}</span><b>${esc(m.name)}</b>${to ? "</a>" : "</button>"}`; };
 // kumpulan ikut jenis badan (Sedan, SUV, …)
 function bodyGrid(groups, L, link) {
   const NAMES = { "SEDAN": "Sedan", "SUV": "SUV", "MPV": "MPV", "PICKUP & VAN": "Pickup &amp; Van", "HATCHBACK": "Hatchback", "GR LINEUP": "GR lineup", "OTHERS": L("Others", "Lain-lain") };
@@ -332,11 +332,11 @@ const BR_BASE = "https://mohdridzuan87.github.io/wanjasni-brochure/"; // repo be
 const SHEETS = {
   mx: {
     dir: "maxcheck", section: "maxcheck", crumb: "Maxcheck", global: "MAXCHECK",
-    title: y => `Toyota Maxcheck Service Schedule ${y} for Every Model | Wan Jasni`,
-    titleBm: y => `Jadual Service Maxcheck Toyota ${y} Setiap Model | Wan Jasni`,
-    desc: n => `Toyota Maxcheck periodic service schedules for ${n} models by model code: intervals, parts, labour and package prices. View instantly, no download. Jadual service Maxcheck setiap model.`,
-    eye: "Service", h1: ["Toyota Maxcheck service schedule", "Jadual service Maxcheck Toyota"],
-    lead: (dEn, dBm) => [`Choose your model to see its Maxcheck periodic service schedule straight away, then share it on WhatsApp or save the image. Based on Maxcheck on the Toyota Malaysia website (checked ${dEn}), subject to change by Toyota without notice.`, `Tekan model kereta awak, terus keluar jadual service berkala Maxcheck, boleh kongsi ke WhatsApp atau simpan gambarnya. Rujukan Maxcheck di laman Toyota Malaysia (semakan ${dBm}), tertakluk pada perubahan oleh Toyota tanpa notis.`],
+    title: y => `Toyota Service Price & Maxcheck Schedule ${y}, Every Model | Wan Jasni`,
+    titleBm: y => `Harga Service & Jadual Maxcheck Toyota ${y} Setiap Model | Wan Jasni`,
+    desc: n => `Toyota periodic service price by kilometre and Maxcheck schedules for ${n} models by model code. Tap your car. Harga service dan jadual Maxcheck setiap model.`,
+    eye: "Service", h1: ["Toyota Service Price &amp; Maxcheck Schedule", "Harga Service &amp; Jadual Maxcheck Toyota"],
+    lead: (dEn, dBm) => [`Tap your car to see its service price by kilometre (km) and the Maxcheck schedule image, which you can share on WhatsApp or save. Based on Maxcheck on the Toyota Malaysia website (checked ${dEn}), subject to change by Toyota without notice.`, `Tekan gambar kereta awak untuk tengok harga service ikut kilometer (km) dan jadual gambar Maxcheck, boleh kongsi ke WhatsApp atau simpan. Rujukan Maxcheck di laman Toyota Malaysia (semakan ${dBm}), tertakluk pada perubahan oleh Toyota tanpa notis.`],
     noscript: "Enable JavaScript to view the schedules, or open the Maxcheck page on the Toyota Malaysia website.",
     src: ["Source: Maxcheck on the Toyota Malaysia website ›", "Sumber: Maxcheck di laman Toyota Malaysia ›"]
   },
@@ -375,6 +375,11 @@ function sheetPage(kind, MXD, ctx, root) {
   const ext = ' target="_blank" rel="noopener"';
   const waTop = A("p-btn p-wa p-top-wa", esc(waLink(E.waGeneral)), esc(waLink(M.waGeneral)), `${WAICO}<span class="p-hide">${E.wa}</span>`, `${WAICO}<span class="p-hide">${M.wa}</span>`, ext);
   const waFoot = A("p-btn p-wa", esc(waLink(E.waGeneral)), esc(waLink(M.waGeneral)), `${WAICO}<span>WhatsApp 016-331 3607</span>`, `${WAICO}<span>WhatsApp 016-331 3607</span>`, ext);
+  // kad kereta -> halaman model (teks harga + jadual gambar); model tanpa data harga kekal butang pemapar lama
+  const svcSlug = Object.fromEntries(Object.entries(SERVICE).map(([k, m]) => [m.mx, k]));
+  const mxLink = m => svcSlug[m.id] ? `href="${serviceUrl("en", svcSlug[m.id])}" data-en="${serviceUrl("en", svcSlug[m.id])}" data-bm="${serviceUrl("ms", svcSlug[m.id])}"` : "";
+  // pautan lama /maxcheck/?model=<id> (cth. yang pelanggan kongsi) -> tab jadual gambar di halaman model
+  const oldLinks = kind === "mx" ? `<script>(function(){var q=new URLSearchParams(location.search),m=q.get("model")||q.get("maxcheck"),S=${JSON.stringify(svcSlug)};if(m&&Object.prototype.hasOwnProperty.call(S,m))location.replace((/^(bm|ms)$/.test(q.get("lang")||"")?"":"/en")+"/service/"+S[m]+"/#jadual");})();</script>\n` : "";
   const title = C.title(ctx.year);
   const titleBm = C.titleBm(ctx.year);
   const desc = C.desc(n);
@@ -386,7 +391,7 @@ ${MARK}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-<script>(function(){var l=new URLSearchParams(location.search).get("lang");if(l==="bm"||l==="ms"){var h=document.documentElement;h.className="bm";h.lang="ms";document.title=${JSON.stringify(titleBm)};}})();</script>
+${oldLinks}<script>(function(){var l=new URLSearchParams(location.search).get("lang");if(l==="bm"||l==="ms"){var h=document.documentElement;h.className="bm";h.lang="ms";document.title=${JSON.stringify(titleBm)};}})();</script>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
@@ -404,7 +409,7 @@ ${MARK}
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css?v=${ctx.v}">
 <link rel="stylesheet" href="/maxcheck.css?v=${stamp("maxcheck.css")}">
-<script src="/analytics.js?v=1" defer></script>
+${kind === "mx" ? `<link rel="stylesheet" href="/service.css?v=${stamp("service.css")}">\n` : ""}<script src="/analytics.js?v=1" defer></script>
 <script src="/open-app.js?v=1" defer></script>
 ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 </head>
@@ -429,10 +434,10 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
     <h1>${L(C.h1[0], C.h1[1])}</h1>
     <p class="p-lead">${L(lead[0], lead[1])}</p>
     ${kind === "mx" ? `<a class="vc-jump" href="#vehicle-care">${L("Vehicle Care &amp; Aircond", "Penjagaan Kereta &amp; Aircond")} ↓</a>` : ""}
-    ${kind === "mx" && Object.keys(SERVICE).length ? `<a class="vc-jump vc-svc l-en" href="${serviceHubUrl("en")}">${serviceHubText("en")} →</a><a class="vc-jump vc-svc l-bm" lang="ms" href="${serviceHubUrl("ms")}">${serviceHubText("ms")} →</a>` : ""}
   </div>
+  ${kind === "mx" ? `<aside class="sv-note" role="note"><b>${L(serviceNote("en").h, serviceNote("ms").h)}</b><p>${L(serviceNote("en").p, serviceNote("ms").p)}</p></aside>` : ""}
   ${kind === "br" ? `<div class="br-grid" id="brList"><p class="p-note">${L("Loading brochures…", "Sedang memuatkan e-brochure…")}</p></div>
-  <div class="mx-view br-view" id="brView" hidden></div>` : `<div class="mx-powers" id="mxList">${kind === "pl" ? `<div class="mx-power mx-ice">${bodyGrid(MXD.groups, L)}</div>` : powerSections(MXD, L)}</div>
+  <div class="mx-view br-view" id="brView" hidden></div>` : `<div class="mx-powers" id="mxList">${kind === "pl" ? `<div class="mx-power mx-ice">${bodyGrid(MXD.groups, L)}</div>` : powerSections(MXD, L, mxLink)}</div>
   <div class="mx-view" id="mxView" hidden></div>`}
   <noscript><p class="p-note">${C.noscript}</p></noscript>
   <p class="mx-src"><a href="${esc(MXD ? MXD.source : C.source)}" target="_blank" rel="noopener">${L(C.src[0], C.src[1])}</a></p>
@@ -494,7 +499,7 @@ function homeBlock(lang, D, ctx) {
     <ul class="price-index">
 ${D.models.map(m => `      <li><a href="${urlOf(lang, m.id).slice(lang === "en" ? 4 : 1)}">${homeSide(m)}<b>Toyota ${esc(m.name)}</b><span>${T.fromW} ${rm(Math.min(...m.grades.map(g => g.price)))}*</span></a></li>`).join("\n")}
     </ul>
-    <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>${Object.keys(SERVICE).length ? `\n    <p class="price-all"><a href="${serviceHubUrl(lang).slice(lang === "en" ? 4 : 1)}">${serviceHubText(lang)} →</a></p>` : ""}${REBATE ? `\n    <p class="price-all"><a href="${rebateUrl(lang).slice(lang === "en" ? 4 : 1)}">${rebateText(lang, T.month(REBATE.month))} →</a></p>` : ""}
+    <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>${Object.keys(SERVICE).length ? `\n    <p class="price-all"><a href="${lang === "en" ? "../maxcheck/" : "maxcheck/?lang=bm"}">${serviceHubText(lang)} →</a></p>` : ""}${REBATE ? `\n    <p class="price-all"><a href="${rebateUrl(lang).slice(lang === "en" ? 4 : 1)}">${rebateText(lang, T.month(REBATE.month))} →</a></p>` : ""}
   </div>
 </section>
 <!-- SEO-HARGA:END -->`;
@@ -529,7 +534,7 @@ Price facts (data checked ${ctx.date.en}):
 - [Toyota monthly rebate and promotions by model](${HOME}/en/rebate/) (Bahasa Malaysia: ${HOME}/rebate/)
 
 ## Toyota service prices (text tables by kilometre, from Toyota Malaysia Maxcheck)
-- [All models, pick your car](${HOME}/en/service/) (Bahasa Malaysia: ${HOME}/service/)
+- [All models, pick your car](${HOME}/maxcheck/) (Bahasa Malaysia: ${HOME}/maxcheck/?lang=bm)
 ${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${m.name.replace(/^Toyota\s+/i, "")} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
 
 ## Toyota models
@@ -542,7 +547,6 @@ function sitemap(D, lastmod) {
     <xhtml:link rel="alternate" hreflang="ms" href="${HOME}${ms}"/><xhtml:link rel="alternate" hreflang="en" href="${HOME}${en}"/></url>`).join("\n");
   const rows = [pair("/", "/en/"), pair(urlOf("ms"), urlOf("en")), ...D.models.map(m => pair(urlOf("ms", m.id), urlOf("en", m.id)))];
   rows.splice(1, 0, ...["pricelist", "maxcheck", "brochure"].map(p => `  <url><loc>${HOME}/${p}/</loc><lastmod>${lastmod}</lastmod></url>`));
-  if (Object.keys(SERVICE).length) rows.push(pair(serviceHubUrl("ms"), serviceHubUrl("en")));
   if (REBATE) rows.push(pair(rebateUrl("ms"), rebateUrl("en")).replace(/<lastmod>[^<]*/g, "<lastmod>" + REBATE.checkedAt));
   for (const [id, m] of Object.entries(SERVICE)) rows.push(pair(serviceUrl("ms", id), serviceUrl("en", id)).replace(/<lastmod>[^<]*/g, "<lastmod>" + m.checkedAt));
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -609,7 +613,8 @@ export function buildSeo(root, data) {
   const family = n => n.toUpperCase().replace(/\b(HEV|BEV|HYBRID|GR[- ]?SPORT|GR[- ]?S|ALL[- ]NEW)\b/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
   for (const lang of ["ms", "en"]) {
     const T = TXT[lang], fmtDate = s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-    const common = { shell, esc, crumbs, waMsg: T.waGeneral, home: T.home, navHome: T.navHome, css: stampOf("service.css"), fmtDate };
+    const common = { shell, esc, crumbs, waMsg: T.waGeneral, home: T.home, navHome: T.navHome, css: stampOf("service.css"), fmtDate,
+      assets: { mxCss: stampOf("maxcheck.css"), ui: stampOf("maxcheck-ui.js"), data: stampOf("maxcheck/data.js") } };
     for (const [id, m] of Object.entries(SERVICE)) {
       write(serviceUrl(lang, id).slice(1) + "index.html", servicePage(lang, id, m, ctx, {
         ...common, effective: s => T.month(s), stale: !!(MXNOW[m.mx] && MXNOW[m.mx].sha !== m.sha),
@@ -618,12 +623,11 @@ export function buildSeo(root, data) {
     }
     const svc = Object.entries(SERVICE);
     if (!svc.length) continue;
-    const bySvc = new Map(svc.map(([k, m]) => [m.mx, k]));
-    const groups = [...new Set(svc.map(([, m]) => m.group))].map(name => ({ name, models: svc.filter(([, m]) => m.group === name).map(([, m]) => ({ id: m.mx, name: m.name })) }));
-    const L = (en, bm) => (lang === "ms" ? bm : en);
-    write(serviceHubUrl(lang).slice(1) + "index.html", serviceHub(lang, SERVICE, ctx, { ...common, grid: powerSections({ groups }, L, x => serviceUrl(lang, bySvc.get(x.id))), mxCss: stampOf("maxcheck.css"), homeUrl: HOME })); pages++;
+    // /service/ (halaman gambar kereta lama) dialihkan ke /maxcheck/; GitHub Pages tiada 301, jadi meta refresh + canonical
+    const to = serviceHubUrl(lang);
+    write(`${lang === "ms" ? "service" : "en/service"}/index.html`, `<!doctype html>\n${MARK}\n<html lang="${lang}"><head><meta charset="utf-8"><title>Maxcheck | Wan Jasni</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${HOME}/maxcheck/"><script>location.replace(${JSON.stringify(to)});</script></head><body><p><a href="${to}">${serviceHubText(lang)}</a></p></body></html>\n`);
     // buang halaman model yang sudah tiada (hanya folder yang dijana skrip ini)
-    const base = path.join(root, serviceHubUrl(lang).slice(1));
+    const base = path.join(root, lang === "ms" ? "service" : "en/service");
     for (const e of readdirSync(base, { withFileTypes: true })) {
       if (!e.isDirectory() || SERVICE[e.name]) continue;
       const sub = path.join(base, e.name), files = readdirSync(sub);

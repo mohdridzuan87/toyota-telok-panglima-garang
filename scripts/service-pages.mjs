@@ -9,7 +9,8 @@ const km = n => n.toLocaleString("en-MY") + "km";
 // beza besar antara Total Ala Carte dan Package Price: dipapar ikut PDF, tetapi pembaca diminta sahkan
 const GAP = 20;
 const ORDER = { c1: 0, c2: 1, adv: 2, advplus: 3, basic: 4, s1: 0, sa: 5, sb: 6, sc: 7, sd: 8, se: 9 };
-export const serviceHubUrl = lang => `${lang === "ms" ? "" : "/en"}/service/`;
+// halaman gambar kereta ialah /maxcheck/ (satu halaman, dua bahasa)
+export const serviceHubUrl = lang => (lang === "ms" ? "/maxcheck/?lang=bm" : "/maxcheck/");
 
 const S = {
   ms: {
@@ -26,7 +27,7 @@ const S = {
     stale: "Toyota dah keluarkan jadual yang lebih baru dan harga teks di bawah belum disemak semula. Sila rujuk jadual gambar Maxcheck terkini.",
     final: "Tak termasuk keperluan service lain, dan harga boleh berubah. Sila sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre.",
     byKm: "Harga Ikut Kilometer (km)",
-    hubCrumb: "Harga Service",
+    hubCrumb: "Maxcheck", sheetThis: "Tengok Jadual Gambar Kod Ini", tabs: "Pilih paparan",
     hubTitle: y => `Harga Service Toyota ${y}: Semua Model Ikut Kilometer (km) | Wan Jasni`,
     hubDesc: (n, date) => `Harga service berkala ${n} model Toyota ikut kilometer (km) dan kod model: Vios, Yaris, Corolla, Camry, Hilux, Fortuner, HEV, EV dan lain-lain. Rujukan Toyota Maxcheck, semakan ${date}.`,
     hubH1: y => `Harga Service Toyota ${y}`,
@@ -71,7 +72,7 @@ const S = {
     stale: "Toyota has released a newer schedule and the text prices below have not been re-checked yet. Please see the latest Maxcheck sheet images.",
     final: "Other service requirements are not included, and prices may change. Please confirm the final amount with your Service Advisor at a Toyota Service Centre.",
     byKm: "Price By Kilometre (km)",
-    hubCrumb: "Service Price",
+    hubCrumb: "Maxcheck", sheetThis: "See This Code's Sheet Image", tabs: "Choose a view",
     hubTitle: y => `Toyota Service Price ${y} Malaysia: Every Model by Kilometre (km) | Wan Jasni`,
     hubDesc: (n, date) => `Periodic service prices for ${n} Toyota models by kilometre (km) and model code: Vios, Yaris, Corolla, Camry, Hilux, Fortuner, HEV, EV and more. Based on Toyota Maxcheck, checked ${date}.`,
     hubH1: y => `Toyota Service Price ${y}`,
@@ -152,7 +153,8 @@ function variantBlock(lang, name, v, esc) {
   ].join("\n");
   const gaps = hasPk ? v.packages.filter(p => p.ala - p.price > GAP).map(p => `<p class="sv-warn">${T.gap(esc(p.name), money(p.price), cents(p.ala))}</p>`).join("") : "";
   const odds = odd.map(o => `<p class="sv-warn">${T.odd(esc(o.name), cents(o.ticked), cents(o.parts))}</p>`).join("");
-  return `${applies}<h3>${T.byKm}</h3>
+  return `${applies}<p class="sv-sheetbtn"><button type="button" data-sheet="${esc(v.img)}">${T.sheetThis}</button></p>
+<h3>${T.byKm}</h3>
 <p class="p-note">${T.byKmHint}</p>
 <div class="p-table sv-km"><table><thead><tr><th scope="col">${T.thKm}</th><th scope="col">${T.thPack}</th><th scope="col">${esc(priceHead(v))}</th>${fullHeads}</tr></thead><tbody>
 ${byKm}
@@ -169,13 +171,13 @@ ${odd.length ? sheetImg(T, name, v, esc) : ""}
 ${extrasBlock(T, name, v, esc, odd.length > 0)}`;
 }
 
+export const serviceNote = lang => ({ h: S[lang].noteH, p: S[lang].note });
 const noteBox = T => `<aside class="sv-note" role="note"><b>${T.noteH}</b><p>${T.note}</p></aside>`;
 
 export function servicePage(lang, id, m, ctx, helpers) {
-  const { shell, esc, crumbs, home, navHome, effective, fmtDate, stale, related, css } = helpers;
+  const { shell, esc, crumbs, home, navHome, effective, fmtDate, stale, related, css, assets } = helpers;
   const T = S[lang], n = m.name.replace(/^Toyota\s+/i, ""), date = fmtDate(m.checkedAt);
   const first = m.variants.find(v => v.ok);
-  const sheetUrl = `/maxcheck/${lang === "ms" ? "?lang=bm&" : "?"}model=${m.mx}`;
   let lead = T.leadImg(esc(n)), desc = T.descImg(n, date), faq = [];
   if (first) {
     const prices = first.packages.map(priceOf), lo = money(Math.min(...prices)), hi = money(Math.max(...prices));
@@ -217,49 +219,47 @@ export function servicePage(lang, id, m, ctx, helpers) {
   <p class="p-eye">${T.eye(date)}</p>
   <h1>${T.h1(esc(n), ctx.year)}</h1>
   <p class="p-lead">${lead}</p>
-  <div class="p-actions sv-center"><a class="p-btn p-ghost" href="${sheetUrl}">${T.sheet}</a><a class="p-btn p-ghost" href="${esc(m.pdf)}" target="_blank" rel="noopener">${T.pdf}</a><a class="p-btn p-blue" href="#${slug(first || m.variants[0])}">${T.price(esc(n))}</a></div>
+  <div class="p-actions sv-center"><a class="p-btn p-ghost" href="${esc(m.pdf)}" target="_blank" rel="noopener">${T.pdf}</a></div>
   ${rel}
   ${stale ? `<p class="sv-warn">${T.stale}</p>` : ""}
 </section>
 ${noteBox(T)}
+<div class="sv-tabs" id="paparan" role="tablist" aria-label="${T.tabs}"><a class="sv-tab" role="tab" data-tab="harga" aria-controls="harga" aria-selected="true" href="#${slug(first || m.variants[0])}">${T.price(esc(n))}</a><a class="sv-tab" role="tab" data-tab="jadual" aria-controls="jadual" aria-selected="false" href="#jadual">${T.sheet}</a></div>
+<div id="harga" class="sv-panel" role="tabpanel">
 ${many ? `<nav class="sv-pick" aria-label="${T.pick}"><h2>${T.pick}</h2><div>${jump}</div><p class="p-note">${T.unsure}</p></nav>` : ""}
 ${blocks}
+</div>
+<div id="jadual" class="sv-panel" role="tabpanel">
+<div id="maxcheck" class="sv-viewer"><div id="mxList" hidden></div><div class="mx-view" id="mxView" hidden></div>
+<noscript><ul>${m.variants.map(v => `<li><a href="/${esc(v.img)}">${esc(v.label)}${v.code ? ` (${esc(v.code)})` : ""}</a></li>`).join("")}</ul></noscript></div>
+</div>
 ${faq.length ? `<section>
   <h2>${T.faqH(esc(n))}</h2>
   ${faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n  ")}
 </section>` : ""}
 <p class="sv-find"><a href="${serviceHubUrl(lang)}">${T.hubLink} ›</a></p>`;
 
-  // pautan "pilih kod" buka kad generasi lama yang tertutup
-  const scripts = `<script>(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==="DETAILS"){e.open=true;e.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>\n`;
+  // pemapar gambar Maxcheck (maxcheck-ui.js, mod satu model) dan tab; tanpa JavaScript kedua-dua bahagian kekal kelihatan
+  const one = JSON.stringify({ id: m.mx, en: serviceUrl("en", id), bm: serviceUrl("ms", id) });
+  const scripts = `<script>window.MX_SINGLE=${one};</script>
+<script src="/maxcheck/data.js?v=${assets.data}"></script>
+<script src="/maxcheck-ui.js?v=${assets.ui}"></script>
+<script>(function(){var H=document.getElementById("harga"),J=document.getElementById("jadual"),B=document.getElementById("paparan"),tabs=[].slice.call(B.querySelectorAll(".sv-tab"));
+function show(n){var j=n==="jadual";H.hidden=j;J.hidden=!j;tabs.forEach(function(t){t.setAttribute("aria-selected",String(t.dataset.tab===n));});}
+function sheet(img){show("jadual");if(window.mxShow)window.mxShow(img);}
+function go(e){e.scrollIntoView();}
+function route(){var h=location.hash.slice(1),e=h&&document.getElementById(h);if(h==="jadual"){sheet();go(B);return;}if(e&&H.contains(e)){show("harga");if(e.tagName==="DETAILS")e.open=true;go(e);}}
+tabs.forEach(function(t){t.addEventListener("click",function(ev){ev.preventDefault();var j=t.dataset.tab==="jadual",target=j?B:document.getElementById(t.getAttribute("href").slice(1));if(j)sheet();else show("harga");history.replaceState(null,"",t.getAttribute("href"));if(target.tagName==="DETAILS")target.open=true;go(target);});});
+document.addEventListener("click",function(ev){var b=ev.target.closest("[data-sheet]");if(!b)return;sheet(b.dataset.sheet);history.replaceState(null,"","#jadual");go(B);});
+show("harga");addEventListener("hashchange",route);route();
+if(location.hash==="#jadual")addEventListener("load",function(){setTimeout(function(){go(B);},150);});})();</script>
+`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return shell(lang, {
     title: T.title(n, ctx.year), desc, body, scripts, bodyClass: "sv-page", cur: "mx", foot: T.foot(date),
-    paths: { ms: serviceUrl("ms", id), en: serviceUrl("en", id) }, head: `<link rel="stylesheet" href="/service.css?v=${css}">\n`,
+    paths: { ms: serviceUrl("ms", id), en: serviceUrl("en", id) }, head: `<link rel="stylesheet" href="/maxcheck.css?v=${assets.mxCss}">\n<link rel="stylesheet" href="/service.css?v=${css}">\n`,
     jsonld: [crumbs([[navHome, home], [T.hubCrumb, serviceHubUrl(lang)], [n, serviceUrl(lang, id)]]), ...(faq.length ? [faqLd] : [])], date, waMsg: helpers.waMsg, v: ctx.v
   });
 }
 
-// halaman gambar kereta: tekan gambar -> harga service model itu
-export function serviceHub(lang, models, ctx, helpers) {
-  const { shell, crumbs, home, navHome, fmtDate, grid, css, mxCss, homeUrl } = helpers;
-  const T = S[lang], ids = Object.keys(models);
-  const date = fmtDate(ids.map(i => models[i].checkedAt).sort().pop());
-  const body = `<nav class="p-crumb" aria-label="Breadcrumb"><a href="${home}">${navHome}</a> › <span>${T.hubCrumb}</span></nav>
-<section id="maxcheck">
-  <div class="p-hero">
-    <p class="p-eye">${T.eye(date)}</p>
-    <h1>${T.hubH1(ctx.year)}</h1>
-    <p class="p-lead">${T.hubLead}</p>
-  </div>
-  ${noteBox(T)}
-  <div class="mx-powers">${grid}</div>
-</section>`;
-  const list = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: ids.map((id, i) => ({ "@type": "ListItem", position: i + 1, name: `Toyota ${models[id].name.replace(/^Toyota\s+/i, "")}`, url: homeUrl + serviceUrl(lang, id) })) };
-  return shell(lang, {
-    title: T.hubTitle(ctx.year), desc: T.hubDesc(ids.length, date), body, bodyClass: "sv-page mx-page", cur: "mx", foot: T.foot(date),
-    paths: { ms: serviceHubUrl("ms"), en: serviceHubUrl("en") }, head: `<link rel="stylesheet" href="/maxcheck.css?v=${mxCss}">\n<link rel="stylesheet" href="/service.css?v=${css}">\n`,
-    jsonld: [crumbs([[navHome, home], [T.hubCrumb, serviceHubUrl(lang)]]), list], date, waMsg: helpers.waMsg, v: ctx.v
-  });
-}
 export const serviceHubText = lang => S[lang].hubLink;

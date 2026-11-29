@@ -6,8 +6,10 @@
   const PL = !!window.PRICELIST; // halaman senarai harga
   const M = window.PRICELIST || window.MAXCHECK, sec = document.getElementById(PL ? "pricelist" : "maxcheck");
   if (!M || !sec) return;
+  // mod satu model: dipakai dalam tab "Jadual Maxcheck" di halaman /service/<model>/
+  const ONE = (!PL && window.MX_SINGLE) || null;
   const BASE = PL ? "/pricelist/" : "/maxcheck/", SITE = "https://wanjasni.my", root = document.documentElement;
-  let EN = !root.classList.contains("bm");
+  let EN = ONE ? root.lang === "en" : !root.classList.contains("bm");
   const day = (loc, iso) => new Date(iso + "T00:00:00Z").toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const bmMonth = d => d.replace(/January|February|March|May|June|July|August|October|December/, x => ({ January: "Januari", February: "Februari", March: "Mac", May: "Mei", June: "Jun", July: "Julai", August: "Ogos", October: "Oktober", December: "Disember" })[x]);
   const texts = () => {
@@ -59,7 +61,7 @@
     const choice = (x, i) => `<button type="button" data-page="${i}" class="${i === page ? "on" : ""}">${esc(T.label(x))}${!PL && (x.code || x.note) ? `<small>${esc(x.code)}${x.note ? ` · ${T.noteFor} ${esc(T.month(x.note))}` : ""}</small>` : ""}</button>`;
     view.hidden = false;
     view.innerHTML = `<div class="mx-head"><div><p class="mx-kicker">${T.kicker}${p.code ? ` · ${T.code} ${esc(p.code)}` : ""}</p><h3>Toyota ${esc(m.name)}</h3><p class="mx-eff">${effOf(p) ? esc(T.eff(T.month(effOf(p)))) : ""}</p></div>
-        <button type="button" class="mx-close" aria-label="${T.close}">✕</button></div>
+        ${ONE ? "" : `<button type="button" class="mx-close" aria-label="${T.close}">✕</button>`}</div>
       ${PL && m.variants && m.variants.length ? `<p class="mx-covers">${T.covers} <b>${m.variants.map(esc).join(" · ")}</b></p>` : ""}
       ${m.pages.length > 1 ? `<p class="mx-pick">${T.variant}</p><div class="mx-variants">${m.pages.map(choice).join("")}</div>` : `<p class="mx-pick"><b>${esc(T.label(p))}</b></p>`}
       <div class="mx-share"><button type="button" class="mx-wa">${WAICO}<span>${T.share}</span></button><button type="button" class="mx-dl">${DLICO}<span>${T.download}</span></button></div>
@@ -75,7 +77,7 @@
     // senarai harga: satu butang setiap model, jadi pautan lama ?model=vios-hev buka "vios"
     const m = all.find(x => x.id === id) || (PL && all.find(x => x.id === id.replace(/-hev$/, ""))); if (!m) return;
     cur = m; page = 0; render();
-    history.replaceState(null, "", location.pathname + "?" + (EN ? "" : "lang=bm&") + "model=" + m.id);
+    if (!ONE) history.replaceState(null, "", location.pathname + "?" + (EN ? "" : "lang=bm&") + "model=" + m.id);
     list.querySelectorAll("button").forEach(b => { const on = b.dataset.id === m.id; b.classList.toggle("on", on); b.setAttribute("aria-expanded", on ? "true" : "false"); });
     if (scroll) {
       // tunggu gambar siap dahulu, supaya skrol tidak terhenti separuh jalan
@@ -91,7 +93,7 @@
     const m = cur, p = m.pages[page], label = T.label(p), eff = effOf(p);
     const slug = s => s.replace(/&/g, "and").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90);
     const name = slug(`Toyota ${m.name} ${PL ? "price list" : "Maxcheck"} ${label} ${PL ? eff : ""}`) + ".jpg";
-    const link = SITE + BASE + "?" + (EN ? "" : "lang=bm&") + "model=" + m.id;
+    const link = ONE ? SITE + (EN ? ONE.en : ONE.bm) + "#jadual" : SITE + BASE + "?" + (EN ? "" : "lang=bm&") + "model=" + m.id;
     return { url: BASE + p.img, name, text: T.caption(m.name, label, eff && T.month(eff)) + "\n" + link };
   };
   async function toJpeg(url) {
@@ -202,12 +204,14 @@
   // butang BM | EN: tukar bahasa di halaman yang sama
   const year = new Date(M.checkedAt).getFullYear();
   const titles = PL ? { en: `Toyota Price List ${year} Peninsular Malaysia, All Models | Wan Jasni`, bm: `Senarai Harga Toyota ${year} Semenanjung, Semua Model | Wan Jasni` }
-    : { en: `Toyota Maxcheck Service Schedule ${year} for Every Model | Wan Jasni`, bm: `Jadual Service Maxcheck Toyota ${year} Setiap Model | Wan Jasni` };
+    : { en: `Toyota Service Price & Maxcheck Schedule ${year}, Every Model | Wan Jasni`, bm: `Harga Service & Jadual Maxcheck Toyota ${year} Setiap Model | Wan Jasni` };
   const langBtns = [...document.querySelectorAll(".p-lang a[data-lang]")];
   const markLang = () => {
     langBtns.forEach(a => { if (a.dataset.lang === (EN ? "en" : "bm")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     // butang Price & Maxcheck kekalkan bahasa pilihan
     document.querySelectorAll(".p-top a.p-mx:not(.p-home)").forEach(a => a.setAttribute("href", a.getAttribute("href").split("?")[0] + (EN ? "" : "?lang=bm")));
+    // kad kereta di /maxcheck/ menuju halaman model ikut bahasa dipilih
+    if (!ONE) list.querySelectorAll("a.mx-card[data-en]").forEach(a => a.setAttribute("href", EN ? a.dataset.en : a.dataset.bm));
     const home = document.querySelector(".p-top a.p-home"); if (home) home.setAttribute("href", EN ? "/en/" : "/");
   };
   const urlFor = () => { const q = new URLSearchParams(); if (!EN) q.set("lang", "bm"); if (cur && !view.hidden) q.set("model", cur.id); const s = q.toString(); return location.pathname + (s ? "?" + s : ""); };
@@ -223,7 +227,15 @@
 
   // pautan terus: /maxcheck/?model=vios atau /pricelist/?model=vios (boleh tambah &lang=bm)
   const q = new URLSearchParams(location.search), want = q.get("model") || q.get("maxcheck");
-  if (want) {
+  if (ONE) {
+    // dipanggil tab di halaman model; "img" = jadual kod tertentu
+    window.mxShow = img => {
+      if (!cur) open(ONE.id, false);
+      if (!cur) return;
+      const i = img ? cur.pages.findIndex(p => "maxcheck/" + p.img === img) : -1;
+      if (i >= 0 && i !== page) { page = i; render(); } else start();
+    };
+  } else if (want) {
     open(want, false);
     if (!view.hidden) {
       // skrol terus (tanpa animasi) selepas gambar & laman siap dimuat; dua kali kerana gambar boleh lewat
