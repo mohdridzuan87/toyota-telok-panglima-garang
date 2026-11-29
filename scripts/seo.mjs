@@ -522,7 +522,7 @@ Price facts (data checked ${ctx.date.en}):
 - [Official Toyota price lists by model, Peninsular Malaysia](${HOME}/pricelist/) (English; Bahasa Malaysia: ${HOME}/pricelist/?lang=bm)
 - [Toyota Maxcheck periodic service schedules by model](${HOME}/maxcheck/) (English; Bahasa Malaysia: ${HOME}/maxcheck/?lang=bm)
 
-## Toyota service prices (text tables by mileage, from Toyota Malaysia Maxcheck)
+## Toyota service prices (text tables by kilometre, from Toyota Malaysia Maxcheck)
 - [All models, pick your car](${HOME}/en/service/) (Bahasa Malaysia: ${HOME}/service/)
 ${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${m.name.replace(/^Toyota\s+/i, "")} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
 
