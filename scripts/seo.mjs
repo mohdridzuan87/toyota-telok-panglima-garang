@@ -69,9 +69,9 @@ const TXT = {
     ],
     ctaH: n => `Nak harga penuh Toyota ${n} untuk warna pilihan awak?`, ctaP: "WhatsApp je Wan Jasni. Wan Jasni sediakan pecahan harga, rebate bulan ni dan boleh tolong semak loan dengan bank.",
     others: "Harga model Toyota lain", fromW: "dari",
-    hubTitle: (mo, y) => `Senarai Harga Toyota ${y} Semenanjung | Wan Jasni`,
+    hubTitle: (mo, y) => `Harga & Rebate Toyota ${mo} Semenanjung | Wan Jasni`,
     hubDesc: (count, date) => `Senarai harga on-the-road ${count} model Toyota di Semenanjung Malaysia, setiap varian dengan rebate semasa dan anggaran ansuran bulanan. Semakan ${date}.`,
-    hubH1: y => `Senarai harga Toyota ${y}`,
+    hubH1: (y, mo) => `Harga & Rebate Toyota ${mo}`,
     hubLead: (count, vars, date) => `Harga on-the-road rasmi Toyota untuk <b>${count} model (${vars} varian)</b> di Semenanjung Malaysia, semakan ${date}. Tekan nama model untuk tengok warna, soalan lazim dan anggaran ansuran.`,
     homeEye: "Senarai harga", homeH2: mo => `<b>Harga Toyota</b> ${mo}`,
     homeSub: date => `Harga on-the-road bermula, tanpa rebate*, Semenanjung Malaysia, semakan ${date}. Tekan model untuk harga setiap varian dan anggaran ansuran.`,
@@ -118,9 +118,9 @@ const TXT = {
     ],
     ctaH: n => `Want the full Toyota ${n} price for your colour?`, ctaP: "WhatsApp Wan Jasni for a full price breakdown, this month's rebate and help checking your loan with the bank.",
     others: "Other Toyota model prices", fromW: "from",
-    hubTitle: (mo, y) => `Toyota Price List ${y} Malaysia | Wan Jasni`,
+    hubTitle: (mo, y) => `Toyota Price List & Rebate ${mo} Malaysia | Wan Jasni`,
     hubDesc: (count, date) => `On-the-road prices for ${count} Toyota models in Peninsular Malaysia, every variant with current rebate and estimated monthly instalment. Checked ${date}.`,
-    hubH1: y => `Toyota price list ${y}`,
+    hubH1: (y, mo) => `Toyota Price & Rebate ${mo}`,
     hubLead: (count, vars, date) => `Official Toyota on-the-road prices for <b>${count} models (${vars} variants)</b> in Peninsular Malaysia, checked ${date}. Select a model for colours, common questions and instalment estimates.`,
     homeEye: "Price list", homeH2: mo => `<b>Toyota prices</b> ${mo}`,
     homeSub: date => `Starting on-the-road prices before rebate*, Peninsular Malaysia, checked ${date}. Select a model for every variant and instalment estimates.`,
@@ -461,7 +461,7 @@ function hubPage(lang, D, ctx) {
 ${switchBar(lang)}
 <section class="p-hero">
   <p class="p-eye">${T.updated(ctx.date[lang])} · Rebate ${ctx.month[lang]}</p>
-  <h1>${T.hubH1(ctx.year)}</h1>
+  <h1>${esc(T.hubH1(ctx.year, ctx.month[lang]))}</h1>
   <p class="p-lead">${T.hubLead(D.models.length, vars, ctx.date[lang])}</p>
   <p class="p-jump">${D.models.map(m => `<a href="#${m.id}">${esc(m.name)}</a>`).join("")}</p>
 </section>
@@ -472,7 +472,7 @@ ${D.models.map(m => `<section id="${m.id}">
 </section>`).join("\n")}
 <p class="p-note">${T.assume(ctx.month[lang])}</p>
 <div class="p-actions"><a class="p-btn p-blue" href="${T.home}#kalkulator">${T.calcFull}</a>${waBtn(T.waGeneral, T.wa)}</div>`;
-  const listLd = { "@context": "https://schema.org", "@type": "ItemList", name: T.hubH1(ctx.year), itemListElement: D.models.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: "Toyota " + m.name, url: HOME + urlOf(lang, m.id) })) };
+  const listLd = { "@context": "https://schema.org", "@type": "ItemList", name: T.hubH1(ctx.year, ctx.month[lang]), itemListElement: D.models.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: "Toyota " + m.name, url: HOME + urlOf(lang, m.id) })) };
   return shell(lang, { id: "", title: T.hubTitle(ctx.month[lang], ctx.year), desc: T.hubDesc(D.models.length, ctx.date[lang]), body,
     jsonld: [crumbs([[T.navHome, T.home], [T.navList, urlOf(lang)]]), listLd], date: ctx.date[lang], waMsg: T.waGeneral, v: ctx.v });
 }
@@ -491,7 +491,7 @@ function homeBlock(lang, D, ctx) {
     <ul class="price-index">
 ${D.models.map(m => `      <li><a href="${urlOf(lang, m.id).slice(lang === "en" ? 4 : 1)}">${homeSide(m)}<b>Toyota ${esc(m.name)}</b><span>${T.fromW} ${rm(Math.min(...m.grades.map(g => g.price)))}*</span></a></li>`).join("\n")}
     </ul>
-    <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>
+    <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>${Object.keys(SERVICE).length ? `\n    <p class="price-all"><a href="${serviceHubUrl(lang).slice(lang === "en" ? 4 : 1)}">${serviceHubText(lang)} →</a></p>` : ""}
   </div>
 </section>
 <!-- SEO-HARGA:END -->`;

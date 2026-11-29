@@ -544,3 +544,13 @@ html.theme-apple .top .btn-mx[href*="pricelist"],html.theme-stripe .top .btn-mx[
 html.theme-apple .top .btn-mx[href*="maxcheck"],html.theme-stripe .top .btn-mx[href*="maxcheck"]{--hb:var(--hb-mx)}
 html.theme-apple .top .nav a[href="#kalkulator"],html.theme-stripe .top .nav a[href="#kalkulator"]{background-image:var(--hb-ca)}
 @media (hover:hover){html.theme-apple .top .btn-mx:hover,html.theme-stripe .top .btn-mx:hover{background:var(--hb) border-box;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff}html:not(.theme-racing):not(.theme-apple):not(.theme-stripe) .top .btn-mx:hover{background:var(--hb) border-box;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#111;color:#111}}
+/* blok kawasan tempatan dalam seksyen lokasi */
+.area-block{margin-top:44px}
+.area-block h3{margin:6px 0 0;font-size:clamp(21px,3vw,28px);line-height:1.2}
+.area-block .sub{max-width:760px}
+.area-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.area-chips li{padding:7px 14px;border:1px solid currentColor;border-radius:999px;font-size:13.5px;font-weight:700;opacity:.85}
+.area-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.area-links a{padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,#0a4ea8,#6d28d9);color:#fff;font-size:14px;font-weight:700}
+.area-links a:hover{filter:brightness(1.12);text-decoration:none}
+@media (max-width:420px){.area-links a{flex:1 1 100%;text-align:center}}
