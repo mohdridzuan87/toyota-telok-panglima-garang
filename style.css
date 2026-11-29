@@ -565,3 +565,14 @@ html.theme-apple .tabs .tab-car,html.theme-stripe .tabs .tab-car,html.theme-raci
 html.theme-apple .tabs .tab-car img,html.theme-stripe .tabs .tab-car img,html.theme-racing .tabs .tab-car img{opacity:1}
 @media (max-width:620px){.tabs .tab-car{width:124px;height:52px;margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.tabs .tab-car img{transition:none}}
+/* butang WhatsApp sama tinggi dengan Waze & Google Maps di seksyen Lokasi */
+#lokasi .hero-cta .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+#lokasi .hero-cta .btn-wa{padding-top:12px;padding-bottom:12px;padding-left:22px;padding-right:22px}
+#lokasi .hero-cta .btn-wa .ico{width:22px;height:22px}
+/* telefon: WhatsApp & Waze sebaris, Google Maps di bawah */
+@media (max-width:620px){
+  #lokasi .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+  #lokasi .hero-cta .btn{width:100%;margin:0;padding:11px 8px;gap:7px;font-size:13.5px;line-height:1.25;text-align:center}
+  #lokasi .hero-cta .btn-gmaps{grid-column:1/-1}
+  #lokasi .hero-cta .btn .ico{width:20px;height:20px}
+}
