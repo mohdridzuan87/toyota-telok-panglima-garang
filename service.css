@@ -88,3 +88,6 @@ details.sv-old>summary h2{display:inline;font-size:17px}
 .sv-page #maxcheck .sv-note{margin-top:22px}
 /* peringatan jumlah akhir di bawah setiap jadual harga (arahan Wan 29 Nov) */
 .sv-final{margin:10px 0 0;padding:10px 14px;border-left:4px solid #0a4ea8;border-radius:10px;background:#eef5ff;color:#12233d;font-size:13.5px;line-height:1.5}
+/* lompatan ke jadual: pages.css sudah ada jarak untuk header, jadi tambahan di sini dibuang */
+main .sv-var{scroll-margin-top:0}
+@media (max-width:860px){main .sv-var{scroll-margin-top:0}}

@@ -172,8 +172,8 @@ ${extrasBlock(T, name, v, esc, odd.length > 0)}`;
 const noteBox = T => `<aside class="sv-note" role="note"><b>${T.noteH}</b><p>${T.note}</p></aside>`;
 
 export function servicePage(lang, id, m, ctx, helpers) {
-  const { shell, esc, crumbs, home, navHome, effective, fmtDate, stale, priceUrl, related, css } = helpers;
-  const T = S[lang], n = m.name, date = fmtDate(m.checkedAt);
+  const { shell, esc, crumbs, home, navHome, effective, fmtDate, stale, related, css } = helpers;
+  const T = S[lang], n = m.name.replace(/^Toyota\s+/i, ""), date = fmtDate(m.checkedAt);
   const first = m.variants.find(v => v.ok);
   const sheetUrl = `/maxcheck/${lang === "ms" ? "?lang=bm&" : "?"}model=${m.mx}`;
   let lead = T.leadImg(esc(n)), desc = T.descImg(n, date), faq = [];
@@ -217,7 +217,7 @@ export function servicePage(lang, id, m, ctx, helpers) {
   <p class="p-eye">${T.eye(date)}</p>
   <h1>${T.h1(esc(n), ctx.year)}</h1>
   <p class="p-lead">${lead}</p>
-  <div class="p-actions sv-center"><a class="p-btn p-ghost" href="${sheetUrl}">${T.sheet}</a><a class="p-btn p-ghost" href="${esc(m.pdf)}" target="_blank" rel="noopener">${T.pdf}</a>${priceUrl ? `<a class="p-btn p-blue" href="${priceUrl}">${T.price(esc(n))}</a>` : ""}</div>
+  <div class="p-actions sv-center"><a class="p-btn p-ghost" href="${sheetUrl}">${T.sheet}</a><a class="p-btn p-ghost" href="${esc(m.pdf)}" target="_blank" rel="noopener">${T.pdf}</a><a class="p-btn p-blue" href="#${slug(first || m.variants[0])}">${T.price(esc(n))}</a></div>
   ${rel}
   ${stale ? `<p class="sv-warn">${T.stale}</p>` : ""}
 </section>
@@ -255,7 +255,7 @@ export function serviceHub(lang, models, ctx, helpers) {
   ${noteBox(T)}
   <div class="mx-powers">${grid}</div>
 </section>`;
-  const list = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: ids.map((id, i) => ({ "@type": "ListItem", position: i + 1, name: `Toyota ${models[id].name}`, url: homeUrl + serviceUrl(lang, id) })) };
+  const list = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: ids.map((id, i) => ({ "@type": "ListItem", position: i + 1, name: `Toyota ${models[id].name.replace(/^Toyota\s+/i, "")}`, url: homeUrl + serviceUrl(lang, id) })) };
   return shell(lang, {
     title: T.hubTitle(ctx.year), desc: T.hubDesc(ids.length, date), body, bodyClass: "sv-page mx-page", cur: "mx", foot: T.foot(date),
     paths: { ms: serviceHubUrl("ms"), en: serviceHubUrl("en") }, head: `<link rel="stylesheet" href="/maxcheck.css?v=${mxCss}">\n<link rel="stylesheet" href="/service.css?v=${css}">\n`,

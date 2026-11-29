@@ -20,7 +20,7 @@ Price facts (data checked 28 November 2026):
 
 ## Toyota service prices (text tables by mileage, from Toyota Malaysia Maxcheck)
 - [All models, pick your car](https://wanjasni.my/en/service/) (Bahasa Malaysia: https://wanjasni.my/service/)
-- [Toyota Toyota 86 service price](https://wanjasni.my/en/service/86/) (Bahasa Malaysia: https://wanjasni.my/service/86/), checked 2026-11-29
+- [Toyota 86 service price](https://wanjasni.my/en/service/86/) (Bahasa Malaysia: https://wanjasni.my/service/86/), checked 2026-11-29
 - [Toyota Corolla Altis service price](https://wanjasni.my/en/service/corolla-altis/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-altis/), checked 2026-11-29
 - [Toyota Camry service price](https://wanjasni.my/en/service/camry/) (Bahasa Malaysia: https://wanjasni.my/service/camry/), checked 2026-11-29
 - [Toyota Vios service price](https://wanjasni.my/en/service/vios/) (Bahasa Malaysia: https://wanjasni.my/service/vios/), checked 2026-11-29

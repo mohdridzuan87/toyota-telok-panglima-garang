@@ -524,7 +524,7 @@ Price facts (data checked ${ctx.date.en}):
 
 ## Toyota service prices (text tables by mileage, from Toyota Malaysia Maxcheck)
 - [All models, pick your car](${HOME}/en/service/) (Bahasa Malaysia: ${HOME}/service/)
-${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${m.name} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
+${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${m.name.replace(/^Toyota\s+/i, "")} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
 
 ## Toyota models
 ${lines.join("\n")}
@@ -603,9 +603,8 @@ export function buildSeo(root, data) {
     const T = TXT[lang], fmtDate = s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     const common = { shell, esc, crumbs, waMsg: T.waGeneral, home: T.home, navHome: T.navHome, css: stampOf("service.css"), fmtDate };
     for (const [id, m] of Object.entries(SERVICE)) {
-      const price = D.models.find(x => svcId(x.id) === id && x.id === id) || D.models.find(x => svcId(x.id) === id);
       write(serviceUrl(lang, id).slice(1) + "index.html", servicePage(lang, id, m, ctx, {
-        ...common, effective: s => T.month(s), stale: !!(MXNOW[m.mx] && MXNOW[m.mx].sha !== m.sha), priceUrl: price ? urlOf(lang, price.id) : "",
+        ...common, effective: s => T.month(s), stale: !!(MXNOW[m.mx] && MXNOW[m.mx].sha !== m.sha),
         related: Object.entries(SERVICE).filter(([k, o]) => k !== id && family(o.name) === family(m.name)).map(([k, o]) => [o.name, serviceUrl(lang, k)])
       })); pages++;
     }
