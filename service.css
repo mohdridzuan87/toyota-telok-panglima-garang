@@ -73,3 +73,16 @@ details.sv-old>summary h2{display:inline;font-size:17px}
 .sv-note b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#0a4ea8}
 .sv-note p{margin:5px 0 0;font-size:14.5px;line-height:1.55}
 .sv-note+.sv-pick{margin-top:22px}
+/* gambar jadual rasmi, model berkaitan, halaman gambar kereta */
+.sv-sheet{margin:12px 0 0}
+.sv-sheet img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.sv-sheet figcaption{margin-top:6px;font-size:12.5px;color:#66666e;text-align:center}
+.sv-applies{margin:10px 0 0;font-size:13.5px;color:#55555d}
+.sv-related{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:16px 0 0;font-size:13.5px}
+.sv-related a{padding:7px 14px;border:1px solid #0066cc;border-radius:999px;font-weight:700;color:#0066cc}
+.sv-related a:hover{background:#0066cc;color:#fff;text-decoration:none}
+.sv-y small{display:block;font-size:11px;font-weight:700;color:#33333a}
+.sv-sc,.sv-sa,.sv-sb,.sv-sd,.sv-se{background:#e6f0ff;color:#0a4ea8}
+.sv-s1{background:#fde8ee;color:#9c0b3a}
+#maxcheck a.mx-card:hover{text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.sv-page #maxcheck .sv-note{margin-top:22px}

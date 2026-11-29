@@ -14,10 +14,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "service.json"
 SITE = "https://www.toyota.com.my"
 UA = {"User-Agent": "Mozilla/5.0 (wanjasni toyota site updater)"}
-# model yang ada halaman service (id jadual Maxcheck -> id model laman). Tambah di sini selepas Wan semak.
-MODELS = {"vios": "vios"}
+# slug URL yang lebih kemas daripada nama fail PDF Toyota (id Maxcheck -> /service/<slug>/)
+SLUGS = {"bz4x-hev": "bz4x", "yaris-cross-bsuv": "yaris-cross", "rav-4": "rav4", "chr": "c-hr"}
+MIN_TEXT = 0.5  # kalau kurang separuh jadual lulus, ada perubahan besar: jangan timpa data
 NAMES = {"COMPULSORY1STSERVICE": ("c1", "Compulsory 1st Service"), "COMPULSORY2NDSERVICE": ("c2", "Compulsory 2nd Service"),
-         "ADVANCE": ("adv", "Advance"), "ADVANCEPLUS": ("advplus", "Advance Plus"), "BASIC": ("basic", "Basic")}
+         "ADVANCE": ("adv", "Advance"), "ADVANCEPLUS": ("advplus", "Advance Plus"), "BASIC": ("basic", "Basic"),
+         "1STSERVICE": ("s1", "1st Service"), "SERVICEA": ("sa", "Service A"), "SERVICEB": ("sb", "Service B"),
+         "SERVICEC": ("sc", "Service C"), "SERVICED": ("sd", "Service D"), "SERVICEE": ("se", "Service E")}
 
 
 class Bad(Exception):
@@ -67,24 +70,38 @@ def amounts(ws):
     return [num(w[4]) for w in ws if re.fullmatch(r"[\d,]+\.\d{2}", w[4])]
 
 
+def title_label(s):
+    s = " ".join(s.split()).strip(" -|").title().replace(" Formulation", "")
+    return re.sub(r"\s*-?\s*(\d+)\s*W\s*-?\s*(\d+)", r" \1W-\2", s, flags=re.I).strip()
+
+
 def parse_page(page):
     words = page.get_text("words")
     draws = page.get_drawings()
     rows = group_rows(words)
 
-    def find(prefix, after=0):
+    def row_at(y):
+        return next(ws for yy, ws in rows if yy == y)
+
+    def find(prefix, after=0, within=10000):
         for y, ws in rows:
-            if y > after and text(ws).upper().startswith(prefix):
+            if after < y < after + within and text(ws).upper().startswith(prefix):
                 return y
         return None
 
     age = next((y for y, ws in rows if "Odometer" in text(ws)), None)
     need(age, "baris 'Age (Month) or Odometer' tiada")
-    lines = sorted({round(d["rect"].x0, 1) for d in draws if d["rect"].width < 1 and d["rect"].height > 100 and d["rect"].y0 < 230 and d["rect"].x0 > 320})
-    need(len(lines) >= 4, "garisan lajur tiada")
-    edges = lines + [page.rect.width - 6]
+    qty_head = next((w for w in sorted(words, key=lambda w: w[1]) if w[4] == "Qty" and w[1] > age and w[0] < page.rect.width * 0.66), None)
+    need(qty_head, "tajuk Qty tiada")
+    lines = sorted({round(d["rect"].x0, 1) for d in draws if d["rect"].width < 1 and d["rect"].height > 60 and d["rect"].y0 < 230 and d["rect"].x0 > qty_head[2]})
+    need(len(lines) >= 2, "garisan lajur tiada")
+    edges = [lines[0]]
+    for x in lines[1:]:
+        if x - edges[-1] > 20:
+            edges.append(x)
+    edges.append(page.rect.width - 6)
     cols = list(zip(edges[:-1], edges[1:]))
-    left = lines[0]
+    left = edges[0]
 
     def col_words(ws, i):
         return [w for w in ws if cols[i][0] <= cx(w) < cols[i][1]]
@@ -96,15 +113,23 @@ def parse_page(page):
         need(t in NAMES, "nama pakej tidak dikenali: %r" % t)
         keys.append(NAMES[t][0])
         labels.append(NAMES[t][1])
-    need(len(set(keys)) == len(keys) and {"c1", "adv", "advplus", "basic"} <= set(keys), "senarai pakej tak lengkap: %s" % keys)
+    need(len(keys) >= 2 and len(set(keys)) == len(keys), "senarai pakej pelik: %s" % keys)
 
     y_parts = find("TOTAL PARTS AMOUNT")
     need(y_parts, "Total Parts Amount tiada")
-    y_items = next((y for y, ws in rows if y > age and ws[0][0] < left and "FORMULATION" in text(ws).upper()), None)
-    need(y_items, "tajuk Synthetic Formulation tiada")
+    y_qty = (qty_head[1] + qty_head[3]) / 2
+    # tajuk jadual (cth. SYNTHETIC FORMULATION / DIESEL ENGINES); sesetengah jadual tiada tajuk
+    base = ""
+    for y, ws in rows:
+        if y_qty - 14 < y < y_qty + 3:
+            t = re.sub(r"\b(Unit|Price|Qty|Lubricants|Fluids)\b|/", " ", text([w for w in ws if w[0] < qty_head[0]]))
+            if re.search(r"SYNTHETIC|MINERAL|DIESEL", t, re.I):
+                base = " ".join(t.split()).strip(" -|").title()
+                if base == "Diesel Engines":  # tajuk enjin, bukan jenis minyak
+                    base = ""
     intervals = [[] for _ in cols]
     for y, ws in rows:
-        if age + 3 < y < y_items - 5:
+        if age + 3 < y < y_qty - 5:
             for i in range(len(cols)):
                 for m in re.finditer(r"(\d+)\s*mths?\s*/\s*([\d,]+)\s*km", text(col_words(ws, i))):
                     intervals[i].append([int(m.group(1)), int(num(m.group(2)))])
@@ -113,35 +138,54 @@ def parse_page(page):
     need(len(kms) == len(set(kms)), "km yang sama dalam dua pakej")
 
     ticks = [d["rect"] for d in draws if d["type"] == "f" and 5 < d["rect"].width < 14 and 5 < d["rect"].height < 14]
+    # setiap baris alat ganti berpaut pada "RM" harga unit; lajur Qty kadang tak sama tinggi, jadi dipadankan ikut urutan
+    area = [w for w in words if w[0] < left and y_qty + 3 < (w[1] + w[3]) / 2 < y_parts - 5]
+    mid = lambda w: (w[1] + w[3]) / 2
+    anchors = sorted([w for w in area if w[4] == "RM"], key=mid)
+    need(len(anchors) >= 2, "terlalu sedikit baris alat ganti")
+    right = max(w[2] for w in area if re.fullmatch(r"[\d,]+\.\d{2}", w[4]))
+    qtys = sorted([w for w in area if w[0] > right and re.fullmatch(r"\d{1,2}", w[4])], key=mid)
+    need(len(qtys) == len(anchors), "bilangan Qty (%d) tak sama dengan baris harga (%d)" % (len(qtys), len(anchors)))
+    own, loose = [[] for _ in anchors], []
+    for w in area:
+        if w in qtys:
+            continue
+        i = min(range(len(anchors)), key=lambda k: abs(mid(w) - mid(anchors[k])))
+        (own[i] if abs(mid(w) - mid(anchors[i])) < 4.9 else loose).append(w)
+    for _, ws in group_rows(loose, 3.0):
+        rest = re.sub(r"\b(Unit|Price|Qty)\b|[\s/]", "", text(ws)).lower()
+        need(rest in ("", "lubricantsfluids", "parts") or re.fullmatch(r".*(synthetic|mineral|diesel)(formulation|engines)?", rest), "baris tanpa harga: %r" % text(ws))
     items = []
-    for y, ws in rows:
-        if not (y_items + 5 < y < y_parts - 5):
-            continue
-        lw = [w for w in ws if w[0] < left]
-        rmw = next((w for w in lw if w[4] == "RM"), None)
-        if not rmw:
-            need(re.sub(r"[\s/]", "", text(lw)).lower() in ("", "lubricantsfluids", "parts"), "baris tanpa harga: %r" % text(lw))
-            continue
-        name = text([w for w in lw if w[0] > 30 and w[2] < rmw[0]]).strip()
-        price = amounts([w for w in lw if w[0] > rmw[0]])
-        qty = [int(w[4]) for w in lw if w[0] > rmw[2] and re.fullmatch(r"\d{1,2}", w[4])]
-        need(name and len(price) == 1 and len(qty) == 1, "baris alat ganti tak boleh dibaca: %r" % text(lw))
+    for n, anchor in enumerate(anchors):
+        y = mid(anchor)
+        lw = sorted(own[n], key=lambda w: w[0])
+        name = text([w for w in lw if w[0] > 30 and w[2] < anchor[0]]).strip()
+        price = amounts([w for w in lw if w[0] > anchor[0]])
+        need(name and len(price) == 1, "baris alat ganti tak boleh dibaca: %r" % text(lw))
+        qty = [int(qtys[n][4])]
+        need(abs(mid(qtys[n]) - y) < 8, "Qty jauh daripada barisnya: %r" % name)
         on = [False] * len(cols)
         for t in ticks:
             if abs((t.y0 + t.y1) / 2 - y) < 5.5:
                 for i, (a, b) in enumerate(cols):
                     if a <= (t.x0 + t.x1) / 2 < b:
                         on[i] = True
-        items.append({"name": name, "unit": price[0], "qty": qty[0], "on": on})
-    need(len(items) >= 4, "terlalu sedikit baris alat ganti")
+        # "(2 bottles)" di sebelah tanda = kuantiti khas pakej itu
+        per = []
+        near = [w for w in words if w[0] >= left and abs((w[1] + w[3]) / 2 - y) < 5.5]
+        for i in range(len(cols)):
+            m = re.search(r"\(?\s*(\d+)\s*(?:bottles?|btls?)", text(sorted(col_words(near, i), key=lambda w: w[0])), re.I)
+            per.append(int(m.group(1)) if m else None)
+        items.append({"name": name, "unit": price[0], "qty": qty[0], "on": on, "per": per})
+    need(len(items) >= 2, "terlalu sedikit baris alat ganti")
 
     def line_values(y):
-        ws = next(ws for yy, ws in rows if yy == y)
+        ws = row_at(y)
         out = []
         for i in range(len(cols)):
             cw = col_words(ws, i)
             t = text(cw).strip()
-            if t in ("Free", "-"):
+            if t.upper() in ("FREE", "-", "RM -"):
                 out.append(0.0)
             else:
                 a = amounts(cw)
@@ -150,58 +194,75 @@ def parse_page(page):
         return out
 
     y_lab, y_tax, y_ala = find("LABOUR AMOUNT", y_parts), find("SERVICE TAX", y_parts), find("TOTAL ALA CARTE", y_parts)
-    y_pack = find("PACKAGE PRICE", y_parts)
-    need(y_lab and y_tax and y_ala and y_pack, "baris jumlah tak lengkap")
-    parts, labour, tax, ala, pack = (line_values(y) for y in (y_parts, y_lab, y_tax, y_ala, y_pack))
+    need(y_lab and y_tax and y_ala, "baris jumlah tak lengkap")
+    parts, labour, tax, ala = (line_values(y) for y in (y_parts, y_lab, y_tax, y_ala))
+    y_pack = find("PACKAGE PRICE", y_ala, 24)
+    if y_pack and not amounts([w for w in row_at(y_pack) if w[0] >= left]):
+        y_pack = None
+    pack = line_values(y_pack) if y_pack else None  # sesetengah jadual (EV, GR) tiada Package Price
+    odd = []
     for i, k in enumerate(keys):
-        s = sum(it["unit"] * it["qty"] for it in items if it["on"][i])
-        need(close(s, parts[i]), "%s: jumlah alat ganti bertanda %.2f != Total Parts %.2f" % (k, s, parts[i]))
-        need(close(parts[i] + labour[i] + tax[i], ala[i]), "%s: parts+labour+tax != ala carte" % k)
-        need(abs(tax[i] - labour[i] * 0.08) < 0.02, "%s: service tax bukan 8%% labour" % k)
-        need(0 < pack[i] <= ala[i] + 0.01 and pack[i] > ala[i] * 0.85, "%s: package price %.2f pelik (ala carte %.2f)" % (k, pack[i], ala[i]))
+        s = sum(it["unit"] * (it["per"][i] or it["qty"]) for it in items if it["on"][i])
+        if not close(s, parts[i]):
+            odd.append({"name": labels[i], "ticked": round(s, 2), "parts": parts[i]})
+        need(close(parts[i] + labour[i] + tax[i], ala[i]), "%s: parts+labour+tax != ala carte" % labels[i])
+        need(abs(tax[i] - labour[i] * 0.08) < 0.02, "%s: service tax bukan 8%% labour" % labels[i])
+        if pack:
+            need(0 < pack[i] <= ala[i] + 0.01 and pack[i] > ala[i] * 0.85, "%s: package price %.2f pelik (ala carte %.2f)" % (labels[i], pack[i], ala[i]))
 
+    # kalau lebih separuh pakej tak sepadan, bacaan tak boleh dipercayai
+    need(len(odd) <= len(keys) // 2, "%s: jumlah alat ganti bertanda %.2f != Total Parts %.2f" % ((odd[0]["name"], odd[0]["ticked"], odd[0]["parts"]) if odd else ("", 0, 0)))
+
+    y_req = next(((w[1] + w[3]) / 2 for w in sorted(words, key=lambda w: w[1]) if w[4] == "Requirement:"), page.rect.height)
     full = []
     after = y_pack
-    while True:
-        y_f = next((y for y, ws in rows if y > after + 3 and text(ws).upper().startswith("FULL SYNTHETIC")), None)
+    while after:
+        y_f = next((y for y, ws in rows if after + 3 < y < min(after + 40, y_req) and not ws[0][4].startswith("-")
+                    and re.search(r"SYNTHETIC|MINERAL", text([w for w in ws if w[0] < left]), re.I) and not re.search(r"quoted|price may", text(ws), re.I)), None)
         if not y_f:
             break
-        y_p = find("PACKAGE PRICE", y_f)
-        need(y_p, "package price full synthetic tiada")
-        label = text([w for w in next(ws for yy, ws in rows if yy == y_f) if w[0] < left])
+        y_p = find("PACKAGE PRICE", y_f, 24)
+        need(y_p, "package price pilihan minyak tiada")
+        label = title_label(text([w for w in row_at(y_f) if w[0] < left]))
         vals = line_values(y_p)
-        need(all(v >= p - 0.01 and v < p * 2 for v, p in zip(vals, pack)), "harga %s pelik" % label)
-        m = re.search(r"(\d+W)\s*-?\s*(\d+)", label)
-        full.append({"label": "Full Synthetic" + (" %s-%s" % m.groups() if m else ""), "prices": vals})
+        need(all(p * 0.6 < v < p * 2 for v, p in zip(vals, pack)), "harga %s pelik" % label)
+        full.append({"label": label, "prices": vals})
         after = y_p
-    need(full, "harga Full Synthetic tiada")
+    # semua baris Package Price di bahagian utama mesti sudah dibaca (elak pilihan minyak tertinggal)
+    seen = sum(1 for y, ws in rows if y_parts < y < y_req and "PACKAGE PRICE" in text([w for w in ws if w[0] < left]).upper() and amounts([w for w in ws if w[0] >= left]))
+    need(seen == (1 + len(full) if pack else 0), "ada baris Package Price yang tak dibaca (%d)" % seen)
 
-    notes, tables = parse_extras(words)
+    try:
+        notes, tables = parse_extras(words)
+    except Bad as e:  # jadual utama lulus; bahagian tambahan dipapar sebagai gambar jadual rasmi
+        notes, tables = [], None
+        print("  tambahan jadi gambar:", e)
     d = re.search(r"Effective Date\s*:\s*(\d{1,2})\s*(?:st|nd|rd|th)?\s*([A-Za-z]+)\s*(\d{4})", " ".join(page.get_text().split()))
     need(d, "Effective Date tiada")
     packs = [{"key": k, "name": labels[i], "intervals": intervals[i], "parts": parts[i], "labour": labour[i], "tax": tax[i],
-              "ala": ala[i], "price": pack[i], "full": [f["prices"][i] for f in full]} for i, k in enumerate(keys)]
-    return {"effective": "%s %s %s" % d.groups(), "packages": packs, "items": items,
-            "fullLabels": [f["label"] for f in full], "notes": notes, "extras": tables}
+              "ala": ala[i], "price": pack[i] if pack else None, "full": [f["prices"][i] for f in full]} for i, k in enumerate(keys)]
+    return {"effective": "%s %s %s" % d.groups(), "base": base, "packages": packs, "items": items,
+            "fullLabels": [f["label"] for f in full], "notes": notes, "extras": tables, "odd": odd}
 
 
 def parse_extras(words):
     """Bahagian 'Other Service Requirement': nota asal Toyota + jadual kecil (disemak jumlahnya)."""
     start = next((w[1] for w in words if w[4] == "Requirement:"), None)
-    need(start, "'Other Service Requirement' tiada")
+    if not start:
+        return [], []
     low = [w for w in words if w[1] > start + 5]
-    rows = group_rows(low, 2.2)
     tables, used = [], set()
-    for y, ws in rows:
-        heads = [i for i, w in enumerate(ws) if w[4] == "Parts" and i + 1 < len(ws) and ws[i + 1][4] == "Qty"]
-        for i in heads:
-            seg = [ws[i]]  # hanya perkataan tajuk jadual ini (baris jadual sebelah boleh sama tinggi)
-            for w in ws[i + 1:]:
-                if w[4] not in ("Qty", "Unit", "Price", "Total", "Amount", "Package") or w[0] - seg[-1][2] > 110:
+    for first in sorted([w for w in low if w[4] == "Parts"], key=lambda w: (w[1], w[0])):
+            near = sorted([w for w in low if abs(w[1] - first[1]) < 4.5 and w[0] > first[0]], key=lambda w: w[0])
+            seg = [first]  # hanya perkataan tajuk jadual ini (baris jadual sebelah boleh sama tinggi)
+            for w in near:
+                if w[4] not in ("Description", "Qty", "Unit", "Price", "Total", "Amount", "Package") or w[0] - seg[-1][2] > 130:
                     break
                 seg.append(w)
+            if not any(w[4] == "Qty" for w in seg):
+                continue
             x0, x1 = seg[0][0] - 4, max(w[2] for w in seg) + 22
-            part_rows, total = [], None
+            part_rows, total, bottom = [], None, None
             inside = [w for w in low if x0 <= w[0] < x1 and w[1] > seg[0][1] + 4]
             used.update(id(w) for w in seg)
             for yy, rw in group_rows(inside, 3.4):
@@ -210,10 +271,11 @@ def parse_extras(words):
                 a = amounts(rw)
                 if re.match(r"TOTAL\s+AMOUNT", t):
                     need(a, "jumlah jadual tambahan tiada")
-                    total = a
+                    total, bottom = a, max(w[3] for w in rw)
                     break
                 need(a, "baris jadual tambahan tanpa harga: %r" % t)
-                first_rm = next(k for k, w in enumerate(rw) if w[4] == "RM")
+                first_rm = next((k for k, w in enumerate(rw) if w[4] == "RM"), None)
+                need(first_rm is not None, "baris jadual tambahan tanpa RM: %r" % t)
                 before = rw[:first_rm]
                 qty = None
                 if before and re.fullmatch(r"\d{1,2}", before[-1][4]):
@@ -228,36 +290,56 @@ def parse_extras(words):
             need(total and part_rows, "jadual tambahan tak lengkap")
             s = sum(r["total"] for r in part_rows)
             need(close(s, total[0]), "jadual tambahan: jumlah baris %.2f != TOTAL %.2f (%s)" % (s, total[0], part_rows[0]["name"]))
-            tables.append({"y": seg[0][1], "x": x0, "rows": part_rows, "total": total[0],
+            tables.append({"y": seg[0][1], "bottom": bottom, "x0": x0, "x1": x1, "rows": part_rows, "total": total[0],
                            "package": total[1] if len(total) > 1 else None})
-    # nota: baris bermula "-" (lajur kiri & kanan dibaca berasingan)
-    rest = [w for w in low if id(w) not in used]
-    split = 235
+
+    # nota: pecahkan setiap baris ikut jurang besar supaya lajur bersebelahan tak bercantum
+    segs = []
+    for y, ws in group_rows([w for w in low if id(w) not in used], 2.4):
+        cur = [ws[0]]
+        for w in ws[1:]:
+            gap = w[0] - cur[-1][2]
+            if gap > 16 or (gap > 3 and any(-8 < w[0] - t["x0"] < 6 for t in tables)):
+                segs.append(cur)
+                cur = []
+            cur.append(w)
+        segs.append(cur)
+    segs = [{"x": s[0][0], "y": s[0][1], "t": text(s).strip()} for s in segs]
+    skip = re.compile(r"^(Note:?|Other Service Requirement:?|-?\s*Please refer below.*|toyota\.com.*|Maxcheck.*|TOYOTA.*|GENUINE.*|QUALITY.*)$")
+    segs = [s for s in segs if not skip.match(s["t"])]
+    taken = set()
+
+    def clean(group):
+        t = " ".join(s["t"] for s in group).lstrip("- ").strip()
+        return re.sub(r"\s*(Cooling system|Continuously Variable Transmission|Automatic Transmission|ATF Fluid|Fuel Filter) capacity\s*:", "", t).strip()
+
+    tables.sort(key=lambda t: t["y"])
+    for tb in tables:
+        floor = max([o["bottom"] for o in tables if o["bottom"] < tb["y"] and o["x0"] < tb["x1"] and tb["x0"] < o["x1"]] or [0])
+        cand = sorted([s for s in segs if id(s) not in taken and floor - 1 < s["y"] < tb["y"] - 3 and tb["x0"] - 14 <= s["x"] < tb["x0"] + 70], key=lambda s: s["y"])
+        dash = [i for i, s in enumerate(cand) if s["t"].startswith("-")]
+        if dash:
+            cand = cand[dash[-1]:]
+        need(cand, "jadual tambahan tanpa nota: %s" % tb["rows"][0]["name"])
+        taken.update(id(s) for s in cand)
+        tb["note"] = clean(cand)
     notes = []
-    for lo, hi in ((0, split), (split, 600)):
-        cur = None
-        for y, ws in group_rows([w for w in rest if lo <= w[0] < hi], 3.4):
-            t = text(ws).strip()
-            if t.startswith("-"):
-                cur = {"y": ws[0][1], "x": ws[0][0], "t": t.lstrip("- ").strip()}
-                notes.append(cur)
-            elif cur and t != "Note:" and y - cur.get("last", cur["y"]) < 22:
-                cur["t"] += " " + t
-            else:
-                continue
-            cur["last"] = y
-    for n in notes:
-        n["t"] = re.sub(r"\s*(Cooling system|Continuously Variable Transmission) capacity:.*$", "", n["t"]).strip()
-    notes = [n for n in notes if n["t"] and not n["t"].startswith("Please refer below")]
+    for s in sorted([s for s in segs if id(s) not in taken], key=lambda s: (round(s["x"] / 120), s["y"])):
+        last = notes[-1][-1] if notes else None
+        if last and not s["t"].startswith("-") and abs(s["x"] - last["x"]) < 14 and 0 < s["y"] - last["y"] < 12:
+            notes[-1].append(s)
+        else:
+            notes.append([s])
+    plain = [clean(g) for g in sorted(notes, key=lambda g: g[0]["y"])]
+    plain = [n for n in plain if len(n) > 3]
+    need(sum(1 for w in low if w[4] == "TOTAL") == len(tables), "ada jadual tambahan yang tak dibaca")
+    junk = re.compile(r"\bRM\b|TOTAL AMOUNT|Total Amount|Unit Price")
+    need(not any(junk.search(n) for n in plain + [t["note"] for t in tables]), "nota bercampur dengan isi jadual")
+    need(all(len(t["note"]) >= 8 for t in tables), "tajuk jadual tambahan tak jelas")
+    tables.sort(key=lambda t: (t["x0"], t["y"]))
     for tb in tables:
-        above = [n for n in notes if n["y"] < tb["y"] and (n["x"] < split) == (tb["x"] < split)]
-        need(above, "jadual tambahan tanpa nota: %s" % tb["rows"][0]["name"])
-        tb["note"] = max(above, key=lambda n: n["y"])["t"]
-    linked = {tb["note"] for tb in tables}
-    plain = [n["t"] for n in sorted(notes, key=lambda n: n["y"]) if n["t"] not in linked]
-    tables.sort(key=lambda t: (t["x"], t["y"]))
-    for tb in tables:
-        del tb["x"], tb["y"]
+        for k in ("x0", "x1", "y", "bottom"):
+            del tb[k]
     return plain, tables
 
 
@@ -270,39 +352,55 @@ def load(path, default):
 
 def main():
     mx = json.loads((ROOT / "maxcheck" / "data.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
-    models = {m["id"]: m for g in mx["groups"] for m in g["models"]}
     old = load(OUT, {}).get("models", {})
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat()
-    out, failed = {}, []
-    for mid, site_id in MODELS.items():
-        try:
-            m = models.get(mid)
-            need(m, "model tiada dalam maxcheck/data.js")
-            blob = fetch(SITE + m["pdf"])
-            need(blob[:4] == b"%PDF", "bukan PDF")
-            sha = hashlib.sha256(blob).hexdigest()[:12]
-            doc = pymupdf.open(stream=blob, filetype="pdf")
-            variants = []
-            for p in m["pages"]:  # hanya muka surat yang dipapar di /maxcheck/ (had generasi)
-                no = int(re.search(r"-(\d+)-[0-9a-f]{6}\.", p["img"]).group(1))
-                try:
-                    v = parse_page(doc[no - 1])
-                except Bad as e:
-                    raise Bad("muka surat %d (%s): %s" % (no, p["code"], e))
-                v.update(label=p["label"], code=p["code"], page=no)
-                variants.append(v)
-            need(variants, "tiada muka surat")
-            out[site_id] = {"mx": mid, "name": m["name"], "pdf": SITE + m["pdf"], "sha": sha, "checkedAt": today, "variants": variants}
-            print("Service %s: %d jadual disemak" % (mid, len(variants)))
-        except Exception as e:  # kekalkan data lama (tarikh semakan lama kekal)
-            if site_id in old:
-                out[site_id] = old[site_id]
-            failed.append("%s: %s" % (mid, e))
-    if out:
-        OUT.parent.mkdir(exist_ok=True)
-        OUT.write_text(json.dumps({"models": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    out, failed, as_image, odd_list, text_ok = {}, [], [], [], 0
+    for g in mx["groups"]:
+        for m in g["models"]:
+            sid = SLUGS.get(m["id"], m["id"])
+            try:
+                blob = fetch(SITE + m["pdf"])
+                need(blob[:4] == b"%PDF", "bukan PDF")
+                doc = pymupdf.open(stream=blob, filetype="pdf")
+                before = {(v["code"], v["label"]) for v in old.get(sid, {}).get("variants", []) if v.get("ok", True) and not v.get("odd")}
+                variants = []
+                for p in m["pages"]:  # hanya muka surat yang dipapar di /maxcheck/ (had generasi)
+                    no = int(re.search(r"-(\d+)-[0-9a-f]{6}\.", p["img"]).group(1))
+                    try:
+                        v = parse_page(doc[no - 1])
+                        v["ok"] = True
+                        text_ok += 1
+                        if v["odd"]:
+                            line = "%s muka %d (%s): tanda tak sepadan Total Parts (%s)" % (m["id"], no, p["code"], ", ".join(o["name"] for o in v["odd"]))
+                            odd_list.append(line)
+                            if (p["code"], p["label"]) in before:
+                                failed.append("dulu bersih, sekarang bermasalah: " + line)
+                    except Exception as e:  # tak lulus semakan: halaman papar gambar jadual rasmi, bukan angka teks
+                        v = {"ok": False, "reason": str(e)[:200]}
+                        as_image.append("%s muka %d (%s): %s" % (m["id"], no, p["code"], e))
+                        if (p["code"], p["label"]) in before:
+                            failed.append("%s muka %d (%s) dulu lulus, sekarang tidak: %s" % (m["id"], no, p["code"], e))
+                    v.update(label=p["label"], code=p["code"], page=no, note=p.get("note", ""), img="maxcheck/" + p["img"], w=p["w"], h=p["h"])
+                    variants.append(v)
+                need(variants, "tiada muka surat")
+                out[sid] = {"mx": m["id"], "name": m["name"], "group": g["name"], "pdf": SITE + m["pdf"],
+                            "sha": hashlib.sha256(blob).hexdigest()[:12], "checkedAt": today, "variants": variants}
+            except Exception as e:  # PDF tak dapat dibaca: kekalkan data lama (tarikh semakan lama kekal)
+                if sid in old:
+                    out[sid] = old[sid]
+                failed.append("%s: %s" % (m["id"], e))
+    total = text_ok + len(as_image)
+    if len(out) < 25 or text_ok < total * MIN_TEXT:
+        sys.exit("::error::Harga service: hanya %d daripada %d jadual lulus (%d model); data lama dikekalkan." % (text_ok, total, len(out)))
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(json.dumps({"models": out}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    print("Harga service: %d model, %d jadual teks disemak, %d jadual dipapar sebagai gambar" % (len(out), text_ok, len(as_image)))
+    for line in odd_list:
+        print("  amaran:", line[:220])
+    for line in as_image:
+        print("  gambar:", line[:220])
     if failed:
-        print("::error::Harga service gagal disemak (data lama dikekalkan): " + "; ".join(failed))
+        print("::error::Harga service perlu disemak: " + "; ".join(failed)[:1500])
         sys.exit(1)
 
 

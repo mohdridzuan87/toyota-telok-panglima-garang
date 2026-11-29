@@ -3,7 +3,7 @@
 //   senarai harga dalam index.html & en/index.html (antara penanda SEO-HARGA), llms.txt, sitemap.xml
 // Dipanggil oleh scripts/update.mjs selepas data.js ditulis. Boleh jalan sendiri: node scripts/seo.mjs
 import { careSection } from "./care.mjs";
-import { servicePage, serviceUrl, serviceLinkText } from "./service-pages.mjs";
+import { servicePage, serviceHub, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -20,6 +20,8 @@ const DEP = 10, YEARS = 9, RATE = 2.3; // Wan: kekal 10%. Mesti sama dengan app.
 const MX = { vios: "vios", yaris: "yaris", "yaris-cross": "yaris-cross-bsuv", corolla: "corolla-altis", "corolla-cross": "corolla-cross", camry: "camry", veloz: "veloz", zenix: "innova-zenix-hev", fortuner: "fortuner", hilux: "hilux", hiace: "hiace", "hiace-slwb": "hiace", harrier: "harrier", bz4x: "bz4x-hev", "urban-cruiser": "urban-cruiser", alphard: "alphard", vellfire: "vellfire", gr86: "gr-86", "gr-yaris": "gr-yaris", "gr-corolla": "gr-corolla" };
 // harga service dalam teks (data/service.json, scripts/service.py)
 let SERVICE = {};
+// id model halaman harga -> slug /service/<slug>/ (ikut jadual Maxcheck yang sepadan)
+const svcId = id => Object.keys(SERVICE).find(k => SERVICE[k].mx === MX[id]) || "";
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const rm = n => "RM" + Math.round(n).toLocaleString("en-MY");
 const minColour = g => g.cols && g.cols.length ? Math.min(...g.cols.map(c => c.p || 0)) : 0; // >0 = semua warna berbayar
@@ -35,7 +37,7 @@ const TXT = {
     navHome: "Utama", navList: "Rebate & Ansuran", swSheet: "Senarai Harga Rasmi", swLabel: "Pilih paparan harga", navCalc: "Kalkulator Loan", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Salam Wan Jasni, saya nak tanya pasal Toyota ${n}.`, waGeneral: "Salam Wan Jasni, saya nak tanya pasal kereta Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
-    fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Elektrik (EV)" },
+    fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
     title: (n, y, van) => van ? `Harga Toyota ${n} ${y} | Wan Jasni` : `Harga Toyota ${n} ${y} & Ansuran Bulanan | Wan Jasni`,
     desc: (n, y, from, date, van) => `Harga OTR Toyota ${n} ${y} dari ${from} (Semenanjung, tanpa rebate*), rebate semasa, warna${van ? "" : " dan anggaran ansuran bulanan"}. Semakan ${date}. WhatsApp Wan Jasni.`,
     h1: (n, y) => `Harga Toyota ${n} ${y}`,
@@ -255,7 +257,7 @@ ${switchBar(lang)}
     ${calcNote(lang, m, ctx)}</div>
   ${priceTable(lang, m, `Toyota ${n}: ${T.h2Price(van)}`)}
   ${van ? "" : `<p class="p-note">${T.assume(ctx.month[lang])}</p>`}
-  <div class="p-actions">${van ? "" : `<a class="p-btn p-blue" href="${T.home}?model=${m.id}#kalkulator">${T.calcFull}</a>`}<a class="p-btn p-ghost" href="${T.home}?model=${m.id}#model">${T.seePhotos}</a>${SERVICE[m.id] ? `<a class="p-btn p-ghost" href="${serviceUrl(lang, m.id)}">${serviceLinkText(lang, esc(m.name))}</a>` : ""}${MX[m.id] ? `<a class="p-btn p-ghost" href="/maxcheck/?model=${MX[m.id]}">${T.mxLink}</a>` : ""}${waBtn(T.waMsg(n), T.wa)}</div>
+  <div class="p-actions">${van ? "" : `<a class="p-btn p-blue" href="${T.home}?model=${m.id}#kalkulator">${T.calcFull}</a>`}<a class="p-btn p-ghost" href="${T.home}?model=${m.id}#model">${T.seePhotos}</a>${SERVICE[svcId(m.id)] ? `<a class="p-btn p-ghost" href="${serviceUrl(lang, svcId(m.id))}">${serviceLinkText(lang, esc(m.name))}</a>` : ""}${MX[m.id] ? `<a class="p-btn p-ghost" href="/maxcheck/?model=${MX[m.id]}">${T.mxLink}</a>` : ""}${waBtn(T.waMsg(n), T.wa)}</div>
 </section>
 ${colourBlocks ? `<section>
   <h2>${T.h2Colour(esc(n))}</h2>
@@ -298,25 +300,26 @@ function sideFor(name) {
   const k = sideKey(name), f = sideFam(k);
   return SIDES[k] || SIDES[f] || Object.entries(SIDES).find(([n]) => sideFam(n) === f)?.[1] || SIDES_EXTRA[k] || "";
 }
-const modelBtn = m => { const src = sideFor(m.name); return `<button type="button" class="mx-card" data-id="${m.id}"><span class="mx-cimg${src ? "" : " none"}">${src ? `<img src="/${src}"${src.startsWith("img/side/") ? ' class="faces-left"' : ""} alt="" loading="lazy">` : '<img src="/img/toyota-emblem.svg" alt="" loading="lazy">'}</span><b>${esc(m.name)}</b></button>`; };
+// link(m) diberi = kad jadi pautan (halaman /service/), jika tidak = butang (maxcheck-ui.js)
+const modelBtn = (m, link) => { const src = sideFor(m.name); return `${link ? `<a class="mx-card" href="${link(m)}">` : `<button type="button" class="mx-card" data-id="${m.id}">`}<span class="mx-cimg${src ? "" : " none"}">${src ? `<img src="/${src}"${src.startsWith("img/side/") ? ' class="faces-left"' : ""} alt="" loading="lazy">` : '<img src="/img/toyota-emblem.svg" alt="" loading="lazy">'}</span><b>${esc(m.name)}</b>${link ? "</a>" : "</button>"}`; };
 // kumpulan ikut jenis badan (Sedan, SUV, …)
-function bodyGrid(groups, L) {
+function bodyGrid(groups, L, link) {
   const NAMES = { "SEDAN": "Sedan", "SUV": "SUV", "MPV": "MPV", "PICKUP & VAN": "Pickup &amp; Van", "HATCHBACK": "Hatchback", "GR LINEUP": "GR lineup", "OTHERS": L("Others", "Lain-lain") };
-  return `<div class="mx-list">${groups.filter(gr => gr.models.length).map(gr => `<div class="mx-group"><h3>${NAMES[gr.name] || esc(gr.name)}</h3><div class="mx-models">${gr.models.map(modelBtn).join("")}</div></div>`).join("")}</div>`;
+  return `<div class="mx-list">${groups.filter(gr => gr.models.length).map(gr => `<div class="mx-group"><h3>${NAMES[gr.name] || esc(gr.name)}</h3><div class="mx-models">${gr.models.map(m => modelBtn(m, link)).join("")}</div></div>`).join("")}</div>`;
 }
-function powerSections(MXD, L) {
+function powerSections(MXD, L, link) {
   const all = MXD.groups.flatMap(gr => gr.models.map(m => ({ m, group: gr.name, p: powerOf(m, gr.name) })));
   const HEAD = {
     hev: ["HEV", L("Hybrid Electric", "Hybrid Electric")],
     ice: [L("Petrol &amp; Diesel", "Petrol &amp; Diesel"), L("Conventional engine", "Enjin biasa")],
-    bev: ["BEV", L("Full electric", "Elektrik penuh")]
+    bev: ["BEV", L("Full electric", "Full electric")]
   };
   return ["bev", "hev", "ice"].map(p => { // Wan: BEV di atas HEV
     const list = all.filter(x => x.p === p);
     if (!list.length) return "";
     const inner = p === "ice"
-      ? bodyGrid(MXD.groups.map(gr => ({ name: gr.name, models: list.filter(x => x.group === gr.name).map(x => x.m) })), L)
-      : `<div class="mx-models">${list.map(x => modelBtn(x.m)).join("")}</div>`;
+      ? bodyGrid(MXD.groups.map(gr => ({ name: gr.name, models: list.filter(x => x.group === gr.name).map(x => x.m) })), L, link)
+      : `<div class="mx-models">${list.map(x => modelBtn(x.m, link)).join("")}</div>`;
     return `<div class="mx-power mx-${p}"><div class="mx-power-h"><h2>${HEAD[p][0]}</h2><span>${HEAD[p][1]}</span></div>${inner}</div>`;
   }).join("");
 }
@@ -423,7 +426,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
     <h1>${L(C.h1[0], C.h1[1])}</h1>
     <p class="p-lead">${L(lead[0], lead[1])}</p>
     ${kind === "mx" ? `<a class="vc-jump" href="#vehicle-care">${L("Vehicle Care &amp; Aircond", "Penjagaan Kereta &amp; Aircond")} ↓</a>` : ""}
-    ${kind === "mx" ? Object.entries(SERVICE).map(([id, m]) => `<a class="vc-jump l-en" href="${serviceUrl("en", id)}">${serviceLinkText("en", esc(m.name))} →</a><a class="vc-jump l-bm" lang="ms" href="${serviceUrl("ms", id)}">${serviceLinkText("ms", esc(m.name))} →</a>`).join("") : ""}
+    ${kind === "mx" && Object.keys(SERVICE).length ? `<a class="vc-jump vc-svc l-en" href="${serviceHubUrl("en")}">${serviceHubText("en")} →</a><a class="vc-jump vc-svc l-bm" lang="ms" href="${serviceHubUrl("ms")}">${serviceHubText("ms")} →</a>` : ""}
   </div>
   ${kind === "br" ? `<div class="br-grid" id="brList"><p class="p-note">${L("Loading brochures…", "Sedang memuatkan e-brochure…")}</p></div>
   <div class="mx-view br-view" id="brView" hidden></div>` : `<div class="mx-powers" id="mxList">${kind === "pl" ? `<div class="mx-power mx-ice">${bodyGrid(MXD.groups, L)}</div>` : powerSections(MXD, L)}</div>
@@ -520,6 +523,7 @@ Price facts (data checked ${ctx.date.en}):
 - [Toyota Maxcheck periodic service schedules by model](${HOME}/maxcheck/) (English; Bahasa Malaysia: ${HOME}/maxcheck/?lang=bm)
 
 ## Toyota service prices (text tables by mileage, from Toyota Malaysia Maxcheck)
+- [All models, pick your car](${HOME}/en/service/) (Bahasa Malaysia: ${HOME}/service/)
 ${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${m.name} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
 
 ## Toyota models
@@ -532,6 +536,7 @@ function sitemap(D, lastmod) {
     <xhtml:link rel="alternate" hreflang="ms" href="${HOME}${ms}"/><xhtml:link rel="alternate" hreflang="en" href="${HOME}${en}"/></url>`).join("\n");
   const rows = [pair("/", "/en/"), pair(urlOf("ms"), urlOf("en")), ...D.models.map(m => pair(urlOf("ms", m.id), urlOf("en", m.id)))];
   rows.splice(1, 0, ...["pricelist", "maxcheck", "brochure"].map(p => `  <url><loc>${HOME}/${p}/</loc><lastmod>${lastmod}</lastmod></url>`));
+  if (Object.keys(SERVICE).length) rows.push(pair(serviceHubUrl("ms"), serviceHubUrl("en")));
   for (const [id, m] of Object.entries(SERVICE)) rows.push(pair(serviceUrl("ms", id), serviceUrl("en", id)).replace(/<lastmod>[^<]*/g, "<lastmod>" + m.checkedAt));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -586,13 +591,37 @@ export function buildSeo(root, data) {
   }
   const svFile = path.join(root, "service.css");
   const svCss = existsSync(svFile) ? [...readFileSync(svFile, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
-  for (const [id, m] of Object.entries(SERVICE)) for (const lang of ["ms", "en"]) {
-    const T = TXT[lang];
-    write(serviceUrl(lang, id).slice(1) + "index.html", servicePage(lang, id, m, ctx, {
-      shell, esc, waBtn, crumbs, ld, home: T.home, navHome: T.navHome, css: svCss, effective: s => T.month(s),
-      fmtDate: s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
-      stale: !!(MXNOW[m.mx] && MXNOW[m.mx].sha !== m.sha), priceUrl: D.models.some(x => x.id === id) ? urlOf(lang, id) : ""
-    })); pages++;
+  const stampOf = f => existsSync(path.join(root, f)) ? [...readFileSync(path.join(root, f), "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
+  // gambar jadual sentiasa ikut maxcheck/data.js semasa (nama fail berubah bila Toyota tukar PDF)
+  for (const m of Object.values(SERVICE)) for (const v of m.variants) {
+    const now = MXNOW[m.mx]?.pages || [], hit = now.find(p => p.code === v.code && p.label === v.label) || now[v.page - 1] || now[0];
+    if (hit) Object.assign(v, { img: "maxcheck/" + hit.img, w: hit.w, h: hit.h });
+  }
+  // "Vios" <-> "Vios HEV" <-> "Vios GR Sport": satu keluarga
+  const family = n => n.toUpperCase().replace(/\b(HEV|BEV|HYBRID|GR[- ]?SPORT|GR[- ]?S|ALL[- ]NEW)\b/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
+  for (const lang of ["ms", "en"]) {
+    const T = TXT[lang], fmtDate = s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const common = { shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("service.css"), fmtDate };
+    for (const [id, m] of Object.entries(SERVICE)) {
+      const price = D.models.find(x => svcId(x.id) === id && x.id === id) || D.models.find(x => svcId(x.id) === id);
+      write(serviceUrl(lang, id).slice(1) + "index.html", servicePage(lang, id, m, ctx, {
+        ...common, effective: s => T.month(s), stale: !!(MXNOW[m.mx] && MXNOW[m.mx].sha !== m.sha), priceUrl: price ? urlOf(lang, price.id) : "",
+        related: Object.entries(SERVICE).filter(([k, o]) => k !== id && family(o.name) === family(m.name)).map(([k, o]) => [o.name, serviceUrl(lang, k)])
+      })); pages++;
+    }
+    const svc = Object.entries(SERVICE);
+    if (!svc.length) continue;
+    const bySvc = new Map(svc.map(([k, m]) => [m.mx, k]));
+    const groups = [...new Set(svc.map(([, m]) => m.group))].map(name => ({ name, models: svc.filter(([, m]) => m.group === name).map(([, m]) => ({ id: m.mx, name: m.name })) }));
+    const L = (en, bm) => (lang === "ms" ? bm : en);
+    write(serviceHubUrl(lang).slice(1) + "index.html", serviceHub(lang, SERVICE, ctx, { ...common, grid: powerSections({ groups }, L, x => serviceUrl(lang, bySvc.get(x.id))), mxCss: stampOf("maxcheck.css"), homeUrl: HOME })); pages++;
+    // buang halaman model yang sudah tiada (hanya folder yang dijana skrip ini)
+    const base = path.join(root, serviceHubUrl(lang).slice(1));
+    for (const e of readdirSync(base, { withFileTypes: true })) {
+      if (!e.isDirectory() || SERVICE[e.name]) continue;
+      const sub = path.join(base, e.name), files = readdirSync(sub);
+      if (files.length === 1 && files[0] === "index.html" && readFileSync(path.join(sub, "index.html"), "utf8").includes(MARK)) { rmSync(sub, { recursive: true }); console.log("Halaman service lama dibuang:", e.name); }
+    }
   }
   write("llms.txt", llmsTxt(D, ctx));
   write("sitemap.xml", sitemap(D, D.updatedAt || D.checkedAt));
