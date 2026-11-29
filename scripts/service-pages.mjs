@@ -19,6 +19,8 @@ const S = {
     eye: d => `Toyota Maxcheck · Dikemas kini: ${d}`,
     h1: (n, y) => `Harga service Toyota ${n} ${y}`,
     lead: (n, label, code, lo, hi, eff) => `Untuk <b>${label} (kod ${code})</b>, Package Price service berkala dari <b>${lo}</b> hingga <b>${hi}</b> ikut jarak (Synthetic Formulation). Jadual Toyota berkuat kuasa ${eff}.`,
+    noteH: "Nota penting",
+    note: "Harga di halaman ini berdasarkan jadual Toyota Maxcheck, untuk rujukan sahaja. Sila sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre. Halaman ini dikendalikan oleh Sales Advisor Toyota, bukan Service Advisor.",
     pick: "Pilih kod model kereta awak",
     unsure: "Tak pasti kod model? Tanya Toyota Service Centre awak sebelum ikut harga di bawah.",
     stale: "Toyota dah keluarkan jadual yang lebih baru dan harga teks di bawah belum disemak semula. Sila rujuk jadual gambar Maxcheck terkini.",
@@ -48,6 +50,8 @@ const S = {
     eye: d => `Toyota Maxcheck · Updated: ${d}`,
     h1: (n, y) => `Toyota ${n} service price ${y}`,
     lead: (n, label, code, lo, hi, eff) => `For the <b>${label} (code ${code})</b>, the periodic service Package Price ranges from <b>${lo}</b> to <b>${hi}</b> depending on mileage (Synthetic Formulation). Toyota's schedule is effective ${eff}.`,
+    noteH: "Important note",
+    note: "Prices on this page are based on the Toyota Maxcheck schedule and are for reference only. Please confirm the final amount with your Service Advisor at a Toyota Service Centre. This page is run by a Toyota Sales Advisor, not a Service Advisor.",
     pick: "Choose your model code",
     unsure: "Not sure of your model code? Ask your Toyota Service Centre before relying on the prices below.",
     stale: "Toyota has released a newer schedule and the text prices below have not been re-checked yet. Please see the latest Maxcheck sheet images.",
@@ -143,6 +147,7 @@ export function servicePage(lang, id, m, ctx, helpers) {
   <div class="p-actions sv-center"><a class="p-btn p-ghost" href="${sheetUrl}">${T.sheet}</a><a class="p-btn p-ghost" href="${esc(m.pdf)}" target="_blank" rel="noopener">${T.pdf}</a>${priceUrl ? `<a class="p-btn p-blue" href="${priceUrl}">${T.price(esc(n))}</a>` : ""}</div>
   ${stale ? `<p class="sv-warn">${T.stale}</p>` : ""}
 </section>
+<aside class="sv-note" role="note"><b>${T.noteH}</b><p>${T.note}</p></aside>
 <nav class="sv-pick" aria-label="${T.pick}"><h2>${T.pick}</h2><div>${jump}</div><p class="p-note">${T.unsure}</p></nav>
 ${blocks}
 <section>

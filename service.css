@@ -68,3 +68,8 @@ details.sv-old>summary h2{display:inline;font-size:17px}
 /* lencana kod: tajuk seksyen guna teks gradient (fill lutsinar), jadi fill ditetapkan semula */
 .sv-code{-webkit-text-fill-color:#fff;color:#fff}
 .sv-km td:nth-child(2),.sv-km thead th:nth-child(2){text-align:center}
+/* nota penting di atas pemilih kod model (arahan Wan 29 Nov) */
+.sv-note{margin-top:28px;padding:14px 18px;border:1px solid #b9d4f5;border-left:5px solid #0a4ea8;border-radius:14px;background:#eef5ff;color:#12233d}
+.sv-note b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#0a4ea8}
+.sv-note p{margin:5px 0 0;font-size:14.5px;line-height:1.55}
+.sv-note+.sv-pick{margin-top:22px}
