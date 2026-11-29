@@ -3,7 +3,6 @@
 // Istilah ikut Maxcheck 100% (Compulsory 1st Service, Advance, Package Price, nama alat ganti); nota Toyota kekal ayat asal.
 export const serviceUrl = (lang, id) => `${lang === "ms" ? "" : "/en"}/service/${id}/`;
 
-const FIND = "https://www.toyota.com.my/en/contact-us/find-a-dealer.html?service=services";
 const money = n => "RM" + n.toLocaleString("en-MY", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 const cents = n => (n ? "RM" + n.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "–");
 const km = n => n.toLocaleString("en-MY") + "km";
@@ -54,8 +53,6 @@ const S = {
     aAt: (n, code, k, pack, price, fulls, mth, eff) => `Untuk Toyota ${n} kod ${code}, service ${k} (atau ${mth} bulan, mana yang sampai dulu) ialah pakej ${pack}: Package Price ${price} (Synthetic Formulation); ${fulls}. Ikut jadual Maxcheck berkuat kuasa ${eff}. Tak termasuk keperluan service lain, dan harga boleh berubah.`,
     qFirst: n => `Bila service pertama Toyota ${n}?`,
     aFirst: (code, mth, k, labour) => `Untuk kod ${code}, Compulsory 1st Service pada ${mth} bulan atau ${k}, mana yang sampai dulu.${labour ? "" : " Dalam jadual Toyota, Labour Amount untuk servis ini Free; alat ganti dan cecair tetap dikenakan bayaran."}`,
-    ctaH: n => `Ada soalan pasal Toyota ${n}?`, ctaP: "WhatsApp Wan Jasni. Untuk tempahan slot service, hubungi Toyota Service Centre.", find: "Cari Toyota Service Centre",
-    waMsg: n => `Salam Wan Jasni, saya nak tanya pasal service Toyota ${n}.`,
     foot: date => `*Harga boleh berubah bila-bila masa dari tarikh laman ini dikemas kini. Harga service ikut jadual Maxcheck di laman Toyota Malaysia (semakan ${date}), tertakluk pada perubahan oleh Toyota tanpa notis. Jumlah sebenar boleh berbeza ikut keadaan kereta, kuantiti cecair dan kerja tambahan; sahkan dengan Toyota Service Centre. Ini laman peribadi Wan Jasni, bukan laman rasmi UMW Toyota Motor.`,
     link: n => `Harga service ${n}`
   },
@@ -100,8 +97,6 @@ const S = {
     aAt: (n, code, k, pack, price, fulls, mth, eff) => `For the Toyota ${n} code ${code}, the ${k} service (or ${mth} months, whichever comes first) is the ${pack} package: Package Price ${price} (Synthetic Formulation); ${fulls}. Based on the Maxcheck schedule effective ${eff}. Other service requirements are not included, and prices may change.`,
     qFirst: n => `When is the first Toyota ${n} service?`,
     aFirst: (code, mth, k, labour) => `For code ${code}, the Compulsory 1st Service is at ${mth} month${mth > 1 ? "s" : ""} or ${k}, whichever comes first.${labour ? "" : " Toyota's schedule shows the Labour Amount for it as Free; parts and fluids are still charged."}`,
-    ctaH: n => `Questions about the Toyota ${n}?`, ctaP: "WhatsApp Wan Jasni. To book a service slot, contact a Toyota Service Centre.", find: "Find a Toyota Service Centre",
-    waMsg: n => `Hi Wan Jasni, I'd like to ask about servicing a Toyota ${n}.`,
     foot: date => `*Prices may change at any time after the date this site was updated. Service prices follow the Maxcheck schedule on the Toyota Malaysia website (checked ${date}), subject to change by Toyota without notice. The actual bill may differ with the car's condition, fluid quantity and extra work; confirm with a Toyota Service Centre. This site is run personally by a sales advisor and is not an official UMW Toyota Motor website.`,
     link: n => `${n} service price`
   }
@@ -174,7 +169,7 @@ ${extrasBlock(T, name, v, esc, odd.length > 0)}`;
 const noteBox = T => `<aside class="sv-note" role="note"><b>${T.noteH}</b><p>${T.note}</p></aside>`;
 
 export function servicePage(lang, id, m, ctx, helpers) {
-  const { shell, esc, waBtn, crumbs, home, navHome, effective, fmtDate, stale, priceUrl, related, css } = helpers;
+  const { shell, esc, crumbs, home, navHome, effective, fmtDate, stale, priceUrl, related, css } = helpers;
   const T = S[lang], n = m.name, date = fmtDate(m.checkedAt);
   const first = m.variants.find(v => v.ok);
   const sheetUrl = `/maxcheck/${lang === "ms" ? "?lang=bm&" : "?"}model=${m.mx}`;
@@ -230,12 +225,7 @@ ${faq.length ? `<section>
   <h2>${T.faqH(esc(n))}</h2>
   ${faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n  ")}
 </section>` : ""}
-<section class="p-cta">
-  <h2>${T.ctaH(esc(n))}</h2>
-  <p>${T.ctaP}</p>
-  ${waBtn(T.waMsg(n), "WhatsApp Wan Jasni")}
-  <p class="sv-find"><a href="${serviceHubUrl(lang)}">${T.hubLink} ›</a> · <a href="${FIND}" target="_blank" rel="noopener">${T.find} ›</a></p>
-</section>`;
+<p class="sv-find"><a href="${serviceHubUrl(lang)}">${T.hubLink} ›</a></p>`;
 
   // pautan "pilih kod" buka kad generasi lama yang tertutup
   const scripts = `<script>(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==="DETAILS"){e.open=true;e.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>\n`;
@@ -243,7 +233,7 @@ ${faq.length ? `<section>
   return shell(lang, {
     title: T.title(n, ctx.year), desc, body, scripts, bodyClass: "sv-page", cur: "mx", foot: T.foot(date),
     paths: { ms: serviceUrl("ms", id), en: serviceUrl("en", id) }, head: `<link rel="stylesheet" href="/service.css?v=${css}">\n`,
-    jsonld: [crumbs([[navHome, home], [T.hubCrumb, serviceHubUrl(lang)], [n, serviceUrl(lang, id)]]), ...(faq.length ? [faqLd] : [])], date, waMsg: T.waMsg(n), v: ctx.v
+    jsonld: [crumbs([[navHome, home], [T.hubCrumb, serviceHubUrl(lang)], [n, serviceUrl(lang, id)]]), ...(faq.length ? [faqLd] : [])], date, waMsg: helpers.waMsg, v: ctx.v
   });
 }
 
@@ -266,7 +256,7 @@ export function serviceHub(lang, models, ctx, helpers) {
   return shell(lang, {
     title: T.hubTitle(ctx.year), desc: T.hubDesc(ids.length, date), body, bodyClass: "sv-page mx-page", cur: "mx", foot: T.foot(date),
     paths: { ms: serviceHubUrl("ms"), en: serviceHubUrl("en") }, head: `<link rel="stylesheet" href="/maxcheck.css?v=${mxCss}">\n<link rel="stylesheet" href="/service.css?v=${css}">\n`,
-    jsonld: [crumbs([[navHome, home], [T.hubCrumb, serviceHubUrl(lang)]]), list], date, waMsg: T.waMsg("Toyota"), v: ctx.v
+    jsonld: [crumbs([[navHome, home], [T.hubCrumb, serviceHubUrl(lang)]]), list], date, waMsg: helpers.waMsg, v: ctx.v
   });
 }
 export const serviceHubText = lang => S[lang].hubLink;

@@ -601,7 +601,7 @@ export function buildSeo(root, data) {
   const family = n => n.toUpperCase().replace(/\b(HEV|BEV|HYBRID|GR[- ]?SPORT|GR[- ]?S|ALL[- ]NEW)\b/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
   for (const lang of ["ms", "en"]) {
     const T = TXT[lang], fmtDate = s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-    const common = { shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("service.css"), fmtDate };
+    const common = { shell, esc, crumbs, waMsg: T.waGeneral, home: T.home, navHome: T.navHome, css: stampOf("service.css"), fmtDate };
     for (const [id, m] of Object.entries(SERVICE)) {
       const price = D.models.find(x => svcId(x.id) === id && x.id === id) || D.models.find(x => svcId(x.id) === id);
       write(serviceUrl(lang, id).slice(1) + "index.html", servicePage(lang, id, m, ctx, {
