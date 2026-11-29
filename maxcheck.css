@@ -196,3 +196,8 @@ html.bm .p-switch a.l-bm{display:flex!important}
 .vc .vc-ac h3{font-size:clamp(27px,3.6vw,36px)}
 .vc .vc-grid .vc-card h3{font-size:24px}
 @media (forced-colors:active){#maxcheck .p-hero h1,#maxcheck .mx-power-h h2,.p-wrap>.vc>h2,.vc .vc-card h3{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}}
+/* gradient berlainan ikut jenis kuasa (Wan) */
+#maxcheck .mx-bev .mx-power-h h2{background-image:linear-gradient(90deg,#00a2c5,#0077ff 45%,#6a3dff)}
+#maxcheck .mx-hev .mx-power-h h2{background-image:linear-gradient(90deg,#00896b,#13a538 50%,#86b800)}
+#maxcheck .mx-ice .mx-power-h h2{background-image:linear-gradient(90deg,#d6001c,#f03a17 45%,#ff9500)}
+#maxcheck .p-hero h1{margin-left:auto;margin-right:auto}
