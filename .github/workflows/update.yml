@@ -18,7 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Alat PDF & gambar
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils webp ffmpeg >/dev/null
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils webp ffmpeg >/dev/null
+          pip install -q "pymupdf>=1.24"
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -27,6 +29,7 @@ jobs:
         continue-on-error: true   # gagal = promosi lama dikekalkan; job digagalkan di hujung supaya GitHub hantar emel
         run: node scripts/rebate.mjs
       - name: Ambil data terkini dari toyota.com.my (+ gambar warna Toyota Thailand)
+        id: update
         run: node scripts/update.mjs
       - name: Commit jika berubah
         id: commit
@@ -54,3 +57,9 @@ jobs:
         run: |
           echo "::error::Promosi bulanan tak dapat disemak; halaman /rebate/ masih guna data lama."
           exit 1
+      - name: Lapor jika ada harga warna tak dapat dibaca
+        if: always() && steps.update.outputs.colour_problems != ''
+        run: |
+          echo "::error::Ada harga tambahan warna yang tak dapat disahkan daripada PDF Toyota. Lihat baris 'HARGA WARNA' dalam langkah 'Ambil data terkini'."
+          exit 1
+

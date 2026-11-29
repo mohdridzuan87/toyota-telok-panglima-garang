@@ -1,9 +1,10 @@
 // Kemas kini automatik data laman (data.js + img/col) dari laman rasmi Toyota Malaysia:
 //   model, varian & harga OTR (price-list), rebate (monthly-promo), warna + gambar (laman model),
-//   harga tambahan warna (jadual "Colours Availability" dalam PDF senarai harga, dibaca dengan pdftotext).
+//   harga tambahan warna (PDF senarai harga: harga dibaca ikut kedudukan oleh scripts/colours.py;
+//   ketersediaan warna ikut varian dibaca dengan pdftotext).
 // Dijalankan oleh GitHub Actions (1hb, 7hb, 15hb, 28hb) atau manual: node scripts/update.mjs
 // Jika sumber utama gagal, data.js lama dikekalkan (skrip keluar dengan ralat, tiada fail ditulis).
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
@@ -104,7 +105,7 @@ if (!tiles.length && prevData) { // promo gagal: kekalkan rebate lama
 
 /* ---------- 3. Harga warna dari PDF senarai harga ---------- */
 // PARSER_V: naikkan bila parsePdfText berubah supaya semua PDF dibaca semula (cache lama dibuang)
-const PARSER_V = 2;
+const PARSER_V = 3;
 let cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
 if (cache.__v !== PARSER_V) cache = { __v: PARSER_V };
 const normC = s => String(s || "").toLowerCase().replace(/\(2-?\s?tone\)|\b2-?\s?tone\b|with black roof/g, " 2tone ").replace(/\([^)]*\)/g, " ")
@@ -156,23 +157,44 @@ function columnOf(pdf, gradeName) {
 }
 const pdfRow = (pdf, name, code) => pdf && pdf.rows ? (code && pdf.rows.find(r => r.code === code)) || pdf.rows.find(r => normC(r.name) === normC(name)) : null;
 let hasPdftotext = true; try { execFileSync("pdftotext", ["-v"], { stdio: "ignore" }); } catch { hasPdftotext = false; }
+// Harga warna dibaca ikut kedudukan teks (PyMuPDF): bacaan teks biasa pernah terlepas harga tanpa sebarang ralat
+const PYTHON = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
+const colourProblems = [], noPrice = new Set(); // noPrice: PDF yang pembaca harga gagal; tak disimpan dalam cache
+function addPrices(link, pdf, file) {
+  try {
+    const { rows } = JSON.parse(execFileSync(PYTHON, ["-I", "-B", path.join(ROOT, "scripts", "colours.py"), file], { encoding: "utf8" }));
+    if (!rows.length && pdf.rows.length) throw new Error("jadual warna tak dijumpai");
+    // Nama, kod & harga daripada bacaan kedudukan (muktamad). Bacaan teks pernah menganjak kod/harga ke baris lain,
+    // jadi daripadanya hanya diambil ketersediaan ikut varian, dipadankan ikut NAMA warna.
+    pdf.rows = rows.map(x => {
+      const t = pdf.rows.find(r => normC(r.name) === normC(x.name));
+      return { name: x.name, code: x.code, price: x.price, avail: t ? t.avail : null, ...(x.star ? { star: true } : {}) };
+    });
+  } catch (e) {
+    noPrice.add(link);
+    colourProblems.push("Pembaca harga warna gagal: " + link + " (" + String(e.message).split("\n")[0] + ")");
+  }
+  return pdf;
+}
 const pdfLinks = new Set([...models.values()].flatMap(m => [...m.grades.values()].map(g => g.pdf)).filter(Boolean));
 // Ujian tempatan tanpa pdftotext: PDF_TXT_DIR = folder dengan index.txt ("pN <link>") + pN.txt
 const txtDir = process.env.PDF_TXT_DIR, txtIndex = {};
 if (txtDir) for (const l of readFileSync(path.join(txtDir, "index.txt"), "utf8").split(/\r?\n/)) { const [k, v] = l.split(" "); if (v) txtIndex[v] = path.join(txtDir, k + ".txt"); }
 for (const link of pdfLinks) {
   if (cache[link]) continue;
-  if (txtIndex[link]) { cache[link] = parsePdfText(readFileSync(txtIndex[link], "utf8")); continue; }
+  if (txtIndex[link]) { cache[link] = addPrices(link, parsePdfText(readFileSync(txtIndex[link], "utf8")), txtIndex[link].replace(/\.txt$/, ".pdf")); continue; }
   if (!hasPdftotext) { console.warn("pdftotext tiada; PDF baru dilangkau:", link); continue; }
   try {
     const buf = Buffer.from(await (await get(SITE + link)).arrayBuffer());
     const f = path.join(tmpdir(), "pl-" + Date.now() + ".pdf"); writeFileSync(f, buf);
-    const txt = execFileSync("pdftotext", ["-layout", f, "-"], { encoding: "utf8" }); unlinkSync(f);
-    cache[link] = parsePdfText(txt);
+    const txt = execFileSync("pdftotext", ["-layout", f, "-"], { encoding: "utf8" });
+    cache[link] = addPrices(link, parsePdfText(txt), f); unlinkSync(f);
     console.log("PDF dibaca:", link, cache[link].rows.length, "warna, lajur:", cache[link].cols.join(" | "));
   } catch (e) { console.warn("PDF gagal:", link, e.message); }
 }
 for (const k of Object.keys(cache)) if (k !== "__v" && !pdfLinks.has(k)) delete cache[k];
+// Semakan: warna bertanda bintang dalam PDF = ada harga tambahan
+for (const [k, v] of Object.entries(cache)) if (k !== "__v") for (const r of v.rows) if (r.star && !r.price) colourProblems.push("Warna bertanda bintang tiada harga: " + r.name + " (" + k + ")");
 
 /* ---------- 4. Warna + gambar ikut varian ---------- */
 const pageCache = new Map();
@@ -337,6 +359,7 @@ out.updatedAt = same ? prevData.updatedAt : today;
 out.checkedAt = today;
 const ordered = { updatedAt: out.updatedAt, checkedAt: out.checkedAt, source: out.source, rebateSource: out.rebateSource, rebateMonth: out.rebateMonth, models: out.models };
 mkdirSync(path.dirname(CACHE), { recursive: true });
+for (const k of noPrice) delete cache[k]; // cuba semula pada larian seterusnya
 writeFileSync(CACHE, JSON.stringify(cache, null, 1) + "\n");
 writeFileSync(DATA, "// Dijana oleh scripts/update.mjs — jangan sunting tangan\nwindow.TOYOTA = " + JSON.stringify(ordered) + ";\n");
 
@@ -355,3 +378,8 @@ console.log(`${same ? "Tiada perubahan" : "DIKEMAS KINI"} · ${out.models.length
 console.log("Warna berbayar:", paid.join("; ") || "-");
 console.log("Promo tanpa padanan:", unusedTiles.join(", ") || "-");
 console.log("Varian tanpa warna:", out.models.flatMap(m => m.grades.filter(g => !g.cols.length).map(g => g.name)).join(", ") || "-");
+if (colourProblems.length) {
+  for (const p of colourProblems) console.warn("HARGA WARNA:", p);
+  // data tetap diterbitkan; workflow digagalkan di hujung supaya GitHub hantar emel
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "colour_problems=" + colourProblems.length + "\n");
+}
