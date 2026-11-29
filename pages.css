@@ -63,10 +63,8 @@ figcaption{font-size:13px;font-weight:600;margin-top:8px}
 .p-chips li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px}
 .p-chips i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
 .p-chips em{font-style:normal;font-weight:700;color:var(--red)}
-/* warna dengan bayaran tambahan: gradient neon oren -> neon merah */
-.p-chips li.paid{border-color:transparent;background:linear-gradient(90deg,#ff8a00 0%,#ff4d00 50%,#ff1033 100%);color:#140000;font-weight:700;box-shadow:0 0 14px rgba(255,64,0,.5)}
-.p-chips li.paid em{color:#140000;font-weight:900}
-.p-chips li.paid i{width:16px;height:16px;border:2px solid #fff}
+/* jumlah bayaran tambahan warna: tulisan gradient neon oren -> neon merah */
+.p-chips li.paid em{display:inline-block;background-image:linear-gradient(90deg,#ff6a00 0%,#ff3d00 50%,#ff0033 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:900}
 
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:16px}

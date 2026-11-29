@@ -182,16 +182,15 @@ Insurans: masuk dalam loan (±${i})`,
     else show(BASE + m.cut);
     const illus = base || (col && col.illus);
     img.alt = `Toyota ${g.name}${col ? L.colourWord + col.n : ""}${illus ? " (" + L.illus + ")" : ""}`;
-    $("mColName").textContent = col ? col.n + (col.p ? ` (+${rm(col.p)})` : "") + (illus ? ` · ${L.illus}` : "") : L.askColour;
-    // warna berbayar ditanda "paid" (gradient neon oren-merah dalam style.css)
-    ["mColName", "mColNote"].forEach(id => $(id).classList.toggle("paid", !!(col && col.p)));
-    $("mSwatches").innerHTML = g.cols.map((c, i) => { const t = c.n + (c.p ? ` (+${rm(c.p)})` : ""); return `<button type="button" class="${i === cur.c ? "on" : ""}${c.p ? " paid" : ""}" data-i="${i}" style="background:${c.hex}" title="${t}" aria-label="${t}"></button>`; }).join("");
+    const amt = t => `<span class="paid-amt">${t}</span>`; // jumlah bayaran tambahan: gradient neon oren-merah (style.css)
+    $("mColName").innerHTML = col ? col.n + (col.p ? ` (${amt("+" + rm(col.p))})` : "") + (illus ? ` · ${L.illus}` : "") : L.askColour;
+    $("mSwatches").innerHTML = g.cols.map((c, i) => `<button type="button" class="${i === cur.c ? "on" : ""}" data-i="${i}" style="background:${c.hex}" title="${c.n}" aria-label="${c.n}"></button>`).join("");
     const fuels = [...new Set(m.grades.map(x => L.fuel[x.fuel] || x.fuel))].join(" / ");
     $("mSpecs").innerHTML = [[L.specs[0], engineOf(m, g) ? engineOf(m, g) + " L" : L.electric], [L.specs[1], L.fuel[g.fuel] || g.fuel], [L.specs[2], TYPE[m.type] || m.type], [L.specs[3], m.grades.length + " (" + fuels + ")"]]
       .map(([k, v]) => `<dl><dt>${k}</dt><dd>${v}</dd></dl>`).join("");
     $("mPrice").textContent = rm(g.price);
     $("mReb").textContent = g.rebate ? L.rebNote(MONTH, rm(g.rebate)) : "";
-    $("mColNote").textContent = col && col.p ? L.colNote(col.n, rm(col.p)) : L.otrNote;
+    $("mColNote").innerHTML = col && col.p ? L.colNote(col.n, amt(rm(col.p))) : L.otrNote;
     $("mAsk").href = wa(L.ask(g.name, col && col.n));
     $("mBrochure").href = m.url;
   }
@@ -241,7 +240,7 @@ Insurans: masuk dalam loan (±${i})`,
   }
   const colourChips = () => {
     const g = C.m.grades[C.g];
-    $("cColours").innerHTML = g.cols.length ? g.cols.map((c, i) => `<button type="button" data-i="${i}" class="${i === C.c ? "on" : ""}${c.p ? " paid" : ""}"><i style="background:${c.hex}"></i>${c.n}${c.p ? ` <em>+${rm(c.p)}</em>` : ""}</button>`).join("") : `<span class="hint">${L.askColour}</span>`;
+    $("cColours").innerHTML = g.cols.length ? g.cols.map((c, i) => `<button type="button" data-i="${i}" class="${i === C.c ? "on" : ""}"><i style="background:${c.hex}"></i>${c.n}${c.p ? ` <em>+${rm(c.p)}</em>` : ""}</button>`).join("") : `<span class="hint">${L.askColour}</span>`;
   };
   $("cModels").addEventListener("click", e => { const b = e.target.closest("button"); if (b) calcSet(b.dataset.id); });
   $("cGrades").addEventListener("click", e => { const b = e.target.closest("button"); if (b) calcSet(C.m.id, +b.dataset.i); });
