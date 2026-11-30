@@ -29,6 +29,7 @@ const svcId = id => Object.keys(SERVICE).find(k => SERVICE[k].mx === MX[id]) || 
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const rm = n => "RM" + Math.round(n).toLocaleString("en-MY");
 const minColour = g => g.cols && g.cols.length ? Math.min(...g.cols.map(c => c.p || 0)) : 0; // >0 = semua warna berbayar
+const netPrice = g => Math.max(0, g.price - (g.rebate || 0)); // harga OTR tolak rebate (tanpa warna berbayar)
 const monthly = g => { const net = Math.max(0, g.price + minColour(g) - (g.rebate || 0)), loan = net * (1 - DEP / 100); return (loan + loan * RATE / 100 * YEARS) / (YEARS * 12); };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const BM_MONTH = { January: "Januari", February: "Februari", March: "Mac", May: "Mei", June: "Jun", July: "Julai", August: "Ogos", October: "Oktober", December: "Disember" };
@@ -38,7 +39,7 @@ const TXT = {
     dir: "harga", home: "/", locale: "ms-MY", og: "ms_MY",
     privacy: "Laman ni guna Google Analytics (cookies) untuk kira pelawat dan klik butang. Nama atau nombor telefon awak tak dihantar kepada Google Analytics. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">Cara Google guna data</a>.",
     month: s => s.replace(/[A-Za-z]+/, w => BM_MONTH[w] || w),
-    navHome: "Utama", navList: "Rebate & Ansuran", swSheet: "Senarai Harga Rasmi", swLabel: "Pilih paparan harga", navCalc: "Kalkulator Loan", wa: "WhatsApp Wan Jasni",
+    navHome: "Utama", navList: "Harga Promosi", swSheet: "Senarai Harga Rasmi", swLabel: "Pilih paparan harga", navCalc: "Kalkulator Loan", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Salam Wan Jasni, saya nak tanya pasal Toyota ${n}.`, waGeneral: "Salam Wan Jasni, saya nak tanya pasal kereta Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
@@ -52,8 +53,9 @@ const TXT = {
     noRebLead: mo => ` Setakat semakan ini, tiada rebate ${mo} disenaraikan untuk model ni.`,
     fromMonthly: m => ` Anggaran ansuran bermula <b>±${m} sebulan</b>.`,
     h2Price: van => van ? "Harga ikut varian" : "Harga & ansuran ikut varian",
-    th: ["Varian", "Harga OTR tanpa rebate*", "Rebate", "Anggaran sebulan"],
+    th: ["Varian", "Harga OTR tanpa rebate*", "Rebate", "Harga selepas rebate*", "Anggaran sebulan"],
     assume: mo => `Anggaran sebulan: deposit ${DEP}%, loan ${YEARS} tahun, kadar ${RATE.toFixed(2)}% setahun, selepas tolak rebate ${mo} (kalau ada), warna paling murah. Belum masuk insurans. Kelulusan dan kadar sebenar ikut bank.`,
+    netNote: mo => `*Harga selepas rebate = harga OTR tolak nilai rebate ${mo} di laman Toyota Malaysia (Toyota tulis “Promo worth up to” atau “Promo from”, ikut model). Anggaran sahaja: jumlah sebenar ikut varian, stok dan terma, tertakluk pada terma dan syarat. Belum masuk insurans dan warna berbayar.`,
     mustColour: p => `semua warna +${p} ke atas (dah dikira dalam ansuran)`,
     mxLink: "Jadual service Maxcheck",
     calcLbl: "Asas kiraan ansuran:",
@@ -87,7 +89,7 @@ const TXT = {
     dir: "en/price", home: "/en/", locale: "en-MY", og: "en_MY",
     privacy: "This site uses Google Analytics (cookies) to count visitors and button taps. Your name and phone number are not sent to Google Analytics. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">How Google uses data</a>.",
     month: s => s,
-    navHome: "Home", navList: "Rebate & Monthly", swSheet: "Official Price List", swLabel: "Choose a price view", navCalc: "Loan Calculator", wa: "WhatsApp Wan Jasni",
+    navHome: "Home", navList: "Promo Price", swSheet: "Official Price List", swLabel: "Choose a price view", navCalc: "Loan Calculator", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Hi Wan Jasni, I'd like to ask about the Toyota ${n}.`, waGeneral: "Hi Wan Jasni, I'd like to ask about a Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
@@ -101,8 +103,9 @@ const TXT = {
     noRebLead: mo => ` At the time of checking, no ${mo} rebate is listed for this model.`,
     fromMonthly: m => ` Estimated instalments start at <b>±${m} a month</b>.`,
     h2Price: van => van ? "Prices by variant" : "Prices and instalments by variant",
-    th: ["Variant", "OTR price before rebate*", "Rebate", "Estimated monthly"],
+    th: ["Variant", "OTR price before rebate*", "Rebate", "Price after rebate*", "Estimated monthly"],
     assume: mo => `Monthly estimate: ${DEP}% deposit, ${YEARS}-year loan, ${RATE.toFixed(2)}% flat rate per year, after the ${mo} rebate (if any), with the lowest-priced colour. Excludes insurance. Actual rate and approval depend on the bank.`,
+    netNote: mo => `*Price after rebate = OTR price less the ${mo} rebate figure on the Toyota Malaysia website (shown as “Promo worth up to” or “Promo from”, depending on the model). Estimate only: the actual amount depends on the variant, stock and terms, subject to terms and conditions. Excludes insurance and paid colours.`,
     mustColour: p => `every colour adds ${p} or more (included in monthly)`,
     mxLink: "Maxcheck service schedule",
     calcLbl: "Monthly estimate based on:",
@@ -207,7 +210,7 @@ ${scripts}</body>
 const crumbs = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: HOME + url })) });
 const gradeRows = (lang, m) => {
   const T = TXT[lang], van = m.type === "Van";
-  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small>${T.fuel[g.fuel] || esc(g.fuel)}${!van && minColour(g) ? " · " + T.mustColour(rm(minColour(g))) : ""}</small></th><td>${rm(g.price)}</td><td class="p-reb">${g.rebate ? "−" + rm(g.rebate) : "–"}</td>${van ? "" : `<td><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
+  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small>${T.fuel[g.fuel] || esc(g.fuel)}${!van && minColour(g) ? " · " + T.mustColour(rm(minColour(g))) : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
 };
 // nota "asas kiraan" untuk satu model (dipapar di sebelah nama model)
 const calcNote = (lang, m, ctx) => {
@@ -217,8 +220,8 @@ const calcNote = (lang, m, ctx) => {
   return `<p class="p-calc"><b>${T.calcLbl}</b> ${bits.join(" · ")}. <em>${DEP < 10 ? T.calcWarn : T.calcOk}</em></p>`;
 };
 const priceTable = (lang, m, caption) => {
-  const T = TXT[lang], heads = m.type === "Van" ? T.th.slice(0, 3) : T.th;
-  return `<div class="p-table"><table><caption class="p-sr">${esc(caption)}</caption><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
+  const T = TXT[lang], heads = m.type === "Van" ? T.th.slice(0, 4) : T.th;
+  return `<div class="p-table p-prices"><table><caption class="p-sr">${esc(caption)}</caption><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
 ${gradeRows(lang, m)}
 </tbody></table></div>`;
 };
@@ -263,6 +266,7 @@ ${switchBar(lang)}
   <div class="p-mhead"><h2>${T.h2Price(van)}</h2>
     ${calcNote(lang, m, ctx)}</div>
   ${priceTable(lang, m, `Toyota ${n}: ${T.h2Price(van)}`)}
+  <p class="p-note">${T.netNote(ctx.month[lang])}</p>
   ${van ? "" : `<p class="p-note">${T.assume(ctx.month[lang])}</p>`}
   <div class="p-actions">${van ? "" : `<a class="p-btn p-blue" href="${T.home}?model=${m.id}#kalkulator">${T.calcFull}</a>`}<a class="p-btn p-ghost" href="${T.home}?model=${m.id}#model">${T.seePhotos}</a>${REBATE && rebateRows(REBATE, D).some(r => r.model?.id === m.id) ? `<a class="p-btn p-ghost" href="${rebateUrl(lang)}#${rebateRows(REBATE, D).find(r => r.model?.id === m.id).id}">${rebateText(lang, T.month(REBATE.month))}</a>` : ""}${SERVICE[svcId(m.id)] ? `<a class="p-btn p-ghost" href="${serviceUrl(lang, svcId(m.id))}">${serviceLinkText(lang, esc(m.name))}</a>` : ""}${MX[m.id] ? `<a class="p-btn p-ghost" href="/maxcheck/?model=${MX[m.id]}">${T.mxLink}</a>` : ""}${waBtn(T.waMsg(n), T.wa)}</div>
 </section>
@@ -484,6 +488,7 @@ ${D.models.map(m => `<section id="${m.id}">
     ${calcNote(lang, m, ctx)}</div>
   ${priceTable(lang, m, "Toyota " + m.name)}
 </section>`).join("\n")}
+<p class="p-note">${T.netNote(ctx.month[lang])}</p>
 <p class="p-note">${T.assume(ctx.month[lang])}</p>
 <div class="p-actions"><a class="p-btn p-blue" href="${T.home}#kalkulator">${T.calcFull}</a>${REBATE ? `<a class="p-btn p-ghost" href="${rebateUrl(lang)}">${rebateText(lang, T.month(REBATE.month))}</a>` : ""}${waBtn(T.waGeneral, T.wa)}</div>`;
   const listLd = { "@context": "https://schema.org", "@type": "ItemList", name: T.hubH1(ctx.year, ctx.month[lang]), itemListElement: D.models.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: "Toyota " + m.name, url: HOME + urlOf(lang, m.id) })) };
