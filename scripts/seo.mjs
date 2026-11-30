@@ -184,7 +184,7 @@ ${head}${jsonld.map(ld).join("\n")}
   <a class="p-brand" href="${T.home}"><img src="/img/toyota-emblem.svg" alt="Toyota" width="34" height="22"><span>Wan Jasni</span></a>
   <nav class="p-nav"><img class="p-navlogo" src="/img/toyota-emblem.svg" alt="Toyota" width="40" height="26">${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
-  <a class="p-mx" href="/pricelist/"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
+  <a class="p-mx p-price" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
   <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Maxcheck</a>
   <div class="p-lang"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
@@ -229,7 +229,7 @@ ${gradeRows(lang, m)}
 // suis dua paparan di bawah butang Price: helaian rasmi Toyota <-> jadual rebate & ansuran
 const switchBar = lang => {
   const T = TXT[lang];
-  return `<div class="p-switch" role="group" aria-label="${T.swLabel}"><a href="/pricelist/${lang === "ms" ? "?lang=bm" : ""}">${T.swSheet}</a><a href="${urlOf(lang)}" aria-current="true">${T.navList}</a></div>`;
+  return `<div class="p-switch" role="group" aria-label="${T.swLabel}"><a href="${urlOf(lang)}" aria-current="true">${T.navList}</a><a href="/pricelist/${lang === "ms" ? "?lang=bm" : ""}">${T.swSheet}</a></div>`;
 };
 function modelPage(lang, D, m, ctx) {
   const T = TXT[lang], n = m.name, van = m.type === "Van";
@@ -429,7 +429,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
   <nav class="p-nav"><img class="p-navlogo" src="/img/toyota-emblem.svg" alt="Toyota" width="40" height="26">${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}</nav>
   <a class="p-mx p-home" href="/en/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.500v-6h3v6H19v-9.500h3L12 3Z"/></svg><span>Home</span></a>
   <a class="p-mx" href="/brochure/"${cur("br")}>Brochure</a>
-  <a class="p-mx" href="/pricelist/"${cur("pl")}>Price</a>
+  ${A("p-mx p-price", "/en/price/", "/harga/", "Price", "Price", cur("pl"))}
   <a class="p-mx" href="/maxcheck/"${cur("mx")}>Maxcheck</a>
   <div class="p-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
@@ -438,7 +438,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 <main class="p-wrap">
 <nav class="p-crumb" aria-label="Breadcrumb">${A("", "/en/", "/", E.navHome, M.navHome)} › <span>${C.crumb}</span></nav>
 <section id="${C.section}">
-  ${kind === "pl" ? `<div class="p-switch" role="group" aria-label="${E.swLabel}">${A("", "/pricelist/", "/pricelist/?lang=bm", E.swSheet, M.swSheet, ' aria-current="true"')}${A("", "/en/price/", "/harga/", esc(E.navList), esc(M.navList))}</div>` : ""}
+  ${kind === "pl" ? `<div class="p-switch" role="group" aria-label="${E.swLabel}">${A("", "/en/price/", "/harga/", esc(E.navList), esc(M.navList))}${A("", "/pricelist/", "/pricelist/?lang=bm", E.swSheet, M.swSheet, ' aria-current="true"')}</div>` : ""}
   <div class="p-hero">
     <p class="p-eye">${C.eye}${MXD ? ` · ${L(E.updated(dEn), M.updated(dBm))}` : '<span id="brChecked"></span>'}</p>
     <h1>${L(C.h1[0], C.h1[1])}</h1>
