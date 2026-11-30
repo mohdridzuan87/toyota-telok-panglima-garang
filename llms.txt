@@ -68,7 +68,7 @@ Price facts (data checked 1 December 2026):
 
 ## Toyota models
 - [Toyota Vios](https://wanjasni.my/en/price/vios/): Sedan, OTR RM90,600 to RM109,900 (4 variants), November 2026 rebate up to RM14,000. Bahasa Malaysia: https://wanjasni.my/harga/vios/
-- [Toyota Yaris](https://wanjasni.my/en/price/yaris/): Hatchback, OTR RM90,400 to RM96,400 (2 variants). Bahasa Malaysia: https://wanjasni.my/harga/yaris/
+- [Toyota Yaris](https://wanjasni.my/en/price/yaris/): Hatchback, OTR RM90,400 to RM96,400 (2 variants), November 2026 rebate up to RM7,500. Bahasa Malaysia: https://wanjasni.my/harga/yaris/
 - [Toyota Yaris Cross](https://wanjasni.my/en/price/yaris-cross/): SUV, OTR RM99,900 to RM109,900 (2 variants), November 2026 rebate up to RM3,500. Bahasa Malaysia: https://wanjasni.my/harga/yaris-cross/
 - [Toyota Corolla](https://wanjasni.my/en/price/corolla/): Sedan, OTR RM144,800 to RM149,800 (2 variants), November 2026 rebate up to RM18,000. Bahasa Malaysia: https://wanjasni.my/harga/corolla/
 - [Toyota Corolla Cross](https://wanjasni.my/en/price/corolla-cross/): SUV, OTR RM133,800 to RM148,800 (3 variants), November 2026 rebate up to RM13,000. Bahasa Malaysia: https://wanjasni.my/harga/corolla-cross/
