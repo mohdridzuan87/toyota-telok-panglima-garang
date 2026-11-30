@@ -343,6 +343,16 @@ html.theme-stripe .btn-tt{border-color:#000;border-radius:999px}
 .row-lbl:has(.stepper){align-items:center}
 .row-lbl:has(.stepper) .lbl{margin:0}
 .row-lbl:has(.stepper)+input{margin-top:10px}
+/* deposit: boleh taip amaun RM (16px ke atas supaya iPhone tak zum bila tekan) */
+.row-lbl.dep-row{align-items:center;gap:10px}
+.row-lbl.dep-row .lbl{margin:0}
+.row-lbl.dep-row+input{margin-top:12px}
+.dep-edit{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.dep-box{display:inline-flex;align-items:center;gap:6px;border:1px solid #c9c9d1;border-radius:10px;padding:7px 12px;background:#fff;cursor:text}
+.dep-box>span{font-size:14px;color:var(--mute)}
+.dep-box input{border:0;outline:0;background:none;width:7.5ch;min-width:0;text-align:right;font-family:var(--fd);font-weight:800;font-size:17px;color:var(--ink);padding:0}
+.dep-box:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(235,10,30,.14)}
+html.theme-apple .dep-box:focus-within{border-color:var(--a-blue);box-shadow:0 0 0 3px rgba(0,113,227,.18)}
 
 /* responsive */
 @media (max-width:980px){

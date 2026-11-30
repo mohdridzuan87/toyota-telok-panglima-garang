@@ -17,6 +17,7 @@
     locale: "en-MY", from: "from",
     month: s => s, rebNote: (mo, r) => `${mo} rebate: −${r}*`, rebToggle: (mo, r) => r ? `Deduct ${mo} rebate (${r})` : "No rebate this month for this variant",
     wsLbl: c => `Windscreen (cover ${c})`,
+    depCap: n => `The deposit is more than the price after rebate, so it is counted as ${n}.`,
     depTot: p => p == null ? "Total deposit" : `Total deposit (${p}%)`,
     depLines: (b, bal, tot) => `Booking: ${b}\nBalance deposit: ${bal}\nTotal deposit (incl. booking): ${tot}`,
     bookOver: (p, t) => `The booking is more than a ${p}% deposit, so your total deposit follows the booking: ${t}.`,
@@ -59,6 +60,7 @@ Insurance: included in the loan (±${i})`,
     month: s => s.replace("January", "Januari").replace("February", "Februari").replace("March", "Mac").replace("May", "Mei").replace("June", "Jun").replace("July", "Julai").replace("August", "Ogos").replace("October", "Oktober").replace("December", "Disember"),
     rebNote: (mo, r) => `Rebate ${mo}: −${r}*`, rebToggle: (mo, r) => r ? `Tolak rebate ${mo} (${r})` : "Varian ni takde rebate bulan ni",
     wsLbl: c => `Windscreen (cover ${c})`,
+    depCap: n => `Deposit lebih daripada harga selepas rebate, jadi dikira ${n}.`,
     depTot: p => p == null ? "Jumlah deposit" : `Jumlah deposit (${p}%)`,
     depLines: (b, bal, tot) => `Booking: ${b}\nBaki deposit: ${bal}\nJumlah deposit (termasuk booking): ${tot}`,
     bookOver: (p, t) => `Booking lebih daripada deposit ${p}%, jadi jumlah deposit ikut booking: ${t}.`,
@@ -231,7 +233,7 @@ Insurans: masuk dalam loan (±${i})`,
   // Special perils (banjir, ribut, tanah runtuh): anggaran 0.5% nilai kereta (pasaran 0.3%-0.5%). Kedua-dua tambah SST 8%.
   const addons = (id, price) => { const cover = wsCover(id, price); return { cover, ws: cover * 0.15 * 1.08, sp: price * 0.005 * 1.08 }; };
   const NCDS = L.ncd;
-  const C = { m: M[0], g: 0, c: 0, ncd: 0 };
+  const C = { m: M[0], g: 0, c: 0, ncd: 0, depAmt: null }; // depAmt: amaun RM yang ditaip; null = ikut slider %
   const calcModels = M.filter(m => m.type !== "Van");
   const gradeLabel = (m, g) => g.name.replace(m.name === "Innova Zenix" ? "Innova Zenix " : m.name + " ", "");
   const freeCol = g => g.cols.reduce((b, c, i, a) => (c.p || 0) < (a[b].p || 0) ? i : b, 0);
@@ -264,6 +266,14 @@ Insurans: masuk dalam loan (±${i})`,
   });
   $("cNcd").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; C.ncd = +b.dataset.i; calc(); });
   $("cPrice").addEventListener("input", e => { const v = e.target.value.replace(/[^\d]/g, ""); e.target.value = v ? num(+v) : ""; calc(); });
+  // Deposit: taip amaun RM, atau geser slider (geser = balik ikut %). Listener ni mesti sebelum calc.
+  const depBox = $("cDepAmt");
+  $("cDep").addEventListener("input", () => { C.depAmt = null; });
+  depBox.addEventListener("input", () => { const v = depBox.value.replace(/[^\d]/g, "").slice(0, 7); depBox.value = v ? num(+v) : ""; C.depAmt = +v; calc(); });
+  depBox.addEventListener("focus", () => setTimeout(() => depBox.select(), 0));
+  depBox.addEventListener("keydown", e => { if (e.key === "Enter") depBox.blur(); });
+  depBox.addEventListener("blur", () => calc());
+  depBox.parentElement.addEventListener("click", e => { if (e.target !== depBox) depBox.focus(); });
   ["cBook", "cDep", "cYears", "cRate"].forEach(id => $(id).addEventListener("input", calc));
   function calc() {
     const g = C.m.grades[C.g], col = g.cols[C.c];
@@ -273,7 +283,9 @@ Insurans: masuk dalam loan (±${i})`,
     $("cReb").disabled = !reb; $("cRebLbl").textContent = L.rebToggle(MONTH, rm(reb));
     const rebUsed = reb && $("cReb").checked ? reb : 0;
     const net = Math.max(0, price + colP - rebUsed);
-    const depPct = +$("cDep").value, years = +$("cYears").value, rate = +$("cRate").value;
+    const typed = C.depAmt != null;
+    if (typed) $("cDep").value = net ? Math.round(Math.min(C.depAmt, net) / net * 100) : 0;
+    const years = +$("cYears").value, rate = +$("cRate").value;
     const cc = CCN[engineOf(C.m, g)] || 1496, ncdV = NCDS[C.ncd][0];
     // Laras Wan Jasni (25 Nov 2026): anggaran insurans dikurangkan 15%, setiap bahagian dibundarkan ke RM100 terdekat
     const r100 = v => Math.round(v * 0.85 / 100) * 100;
@@ -283,7 +295,9 @@ Insurans: masuk dalam loan (±${i})`,
     const insLoan = $("cInsLoan").checked ? ins : 0;
     // Booking (RM0 - RM5,000, lalai RM500) = SEBAHAGIAN daripada deposit (pilihan Wan, 30 Nov 2026).
     // Jumlah deposit = yang lebih besar antara deposit % dan booking, jadi booking tetap kurangkan loan walaupun deposit 0%.
-    const book = +$("cBook").value, dep = net * depPct / 100, paid = Math.min(net, Math.max(dep, book));
+    const dep = typed ? Math.min(C.depAmt, net) : net * +$("cDep").value / 100;
+    const depPct = typed ? (net ? +(dep / net * 100).toFixed(1) : 0) : +$("cDep").value;
+    const book = +$("cBook").value, paid = Math.min(net, Math.max(dep, book));
     const balDep = Math.max(0, paid - book), byBook = price > 0 && book > Math.round(dep);
     const loan = net - paid + insLoan, interest = loan * rate / 100 * years, total = loan + interest;
     const monthly = years ? total / (years * 12) : 0;
@@ -295,7 +309,10 @@ Insurans: masuk dalam loan (±${i})`,
     $("rBook").textContent = rm(book);
     $("rBookOver").hidden = !byBook; $("rBookOver").textContent = byBook ? L.bookOver(depPct, rm(paid)) : "";
     $("rDepTotLbl").textContent = L.depTot(byBook ? null : depPct); $("rDepTot").textContent = rm(paid);
-    $("cDepOut").textContent = `${depPct}% (${rm(dep)})`;
+    $("cDepOut").textContent = depPct + "%";
+    if (document.activeElement !== depBox) depBox.value = num(dep); // jangan kacau masa pelanggan tengah menaip
+    const capped = typed && price > 0 && C.depAmt > net;
+    $("cDepCap").hidden = !capped; $("cDepCap").textContent = capped ? L.depCap(rm(net)) : "";
     $("cYearsOut").textContent = L.years(years);
     $("cRateOut").textContent = rate.toFixed(2) + "%";
     $("cNcdOut").textContent = ncdV + "%";

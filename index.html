@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1nudrzo-full2">
+<link rel="stylesheet" href="style.css?v=tkmw8w">
 <link rel="stylesheet" href="theme-stripe.css?v=2">
 <link rel="stylesheet" href="theme-apple.css?v=1">
 <link rel="stylesheet" href="/search.css?v=2tvkk0">
@@ -250,8 +250,10 @@
         <div class="row-lbl"><label class="lbl" for="cBook">Booking</label><output id="cBookOut"></output></div>
         <input type="range" id="cBook" min="0" max="5000" step="500" value="500">
         <p class="hint">Booking ni sebahagian daripada deposit, jadi ia turut kurangkan loan. Awak cuma tambah baki deposit saja.</p>
-        <div class="row-lbl"><label class="lbl" for="cDep">Deposit</label><output id="cDepOut"></output></div>
+        <div class="row-lbl dep-row"><label class="lbl" for="cDep">Deposit</label><span class="dep-edit"><output id="cDepOut"></output><span class="dep-box"><span aria-hidden="true">RM</span><input type="text" id="cDepAmt" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Jumlah deposit dalam RM"></span></span></div>
         <input type="range" id="cDep" min="0" max="90" step="1" value="10">
+        <p class="hint">Boleh geser slider, atau taip terus jumlah deposit (dah termasuk booking).</p>
+        <p class="hint" id="cDepCap" hidden></p>
         <div class="row-lbl"><label class="lbl" for="cYears">Berapa tahun loan</label><output id="cYearsOut"></output></div>
         <input type="range" id="cYears" min="1" max="9" step="1" value="9">
         <div class="row-lbl"><label class="lbl" for="cRate">Kadar faedah setahun</label><span class="stepper"><button type="button" class="step-btn" data-step="-1" aria-label="Kurang 0.01%">−</button><output id="cRateOut"></output><button type="button" class="step-btn" data-step="1" aria-label="Tambah 0.01%">+</button></span></div>
@@ -443,7 +445,7 @@
 </a>
 
 <script src="data.js?v=5"></script>
-<script src="app.js?v=1do2dz1"></script>
+<script src="app.js?v=o6bzra"></script>
 <script src="theme-stripe.js?v=2"></script>
 <script src="theme-apple.js?v=1"></script>
 <script src="/search.js?v=1rpbty7" defer></script>
