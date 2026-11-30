@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { promoMonth } from "./promo-month.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.toyota.com.my";
@@ -75,12 +76,12 @@ const gradeCount = [...models.values()].reduce((a, m) => a + m.grades.size, 0);
 if (models.size < 8 || gradeCount < 15) throw new Error(`Terlalu sedikit model/varian (${models.size}/${gradeCount}); data.js tidak diubah.`);
 
 /* ---------- 2. Rebate bulanan ---------- */
-let rebateMonth = "", rebateSrc = PROMO; const tiles = [];
+let rebateMonth = "", rebateSrc = PROMO, monthMissing = false; const tiles = [];
 try {
   const html = await (await get(PROMO)).text();
   for (const m of html.matchAll(/window\.component_promotion_tiles__\d+\s*=\s*(\{[\s\S]*?\});\s*<\/script>/g)) { try { tiles.push(...(JSON.parse(m[1]).lists || [])); } catch { } }
-  const mm = html.match(/\/promotions\/([a-z]+)-(\d{4})\//i);
-  if (mm) rebateMonth = mm[1][0].toUpperCase() + mm[1].slice(1).toLowerCase() + " " + mm[2];
+  rebateMonth = promoMonth(html); // daripada tajuk laman, bukan nama folder gambar
+  if (!rebateMonth) { monthMissing = true; rebateMonth = prevData?.rebateMonth || ""; } // kekalkan label lama dan lapor
 } catch (e) { console.warn("Rebate gagal dibaca:", e.message); }
 const normT = s => String(s || "").toUpperCase().replace(/\b(ALL-NEW|NEW)\b/g, " ").replace(/HYBRID ELECTRIC/g, "HEV").replace(/\bGR-S\b/g, "GR SPORT").replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 const rebateTiles = new Map();
@@ -379,6 +380,7 @@ const paid = out.models.flatMap(m => m.grades.flatMap(g => g.cols.filter(c => c.
 const unusedTiles = [...rebateTiles.keys()].filter(k => !usedTiles.has(k));
 // Semakan silang: setiap promo di halaman /rebate/ (data/rebate.json, rebate.mjs) mesti sampai ke harga model, kecuali baucar
 const promoProblems = [];
+if (monthMissing) promoProblems.push("tajuk bulan promo tak dijumpai pada laman Toyota; label bulan lama dikekalkan");
 try {
   const R = JSON.parse(readFileSync(path.join(ROOT, "data", "rebate.json"), "utf8"));
   if (tiles.length && R.month === rebateMonth) for (const t of R.tiles) {

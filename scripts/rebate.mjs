@@ -4,6 +4,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promoMonth } from "./promo-month.mjs";
 
 const PROMO = "https://www.toyota.com.my/en/promotions/monthly-promo.html";
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "rebate.json");
@@ -15,8 +16,7 @@ if (!r.ok) throw new Error("Laman promosi HTTP " + r.status);
 const html = await r.text();
 const lists = [];
 for (const m of html.matchAll(/window\.component_promotion_tiles__\d+\s*=\s*(\{[\s\S]*?\});\s*<\/script>/g)) { try { lists.push(...(JSON.parse(m[1]).lists || [])); } catch { } }
-const mm = html.match(/\/promotions\/([a-z]+)-(\d{4})\//i);
-const month = mm ? mm[1][0].toUpperCase() + mm[1].slice(1).toLowerCase() + " " + mm[2] : "";
+const month = promoMonth(html); // daripada tajuk "DECEMBER PROMO"; kosong = gagal (data lama dikekalkan, emel dihantar)
 
 const tiles = [], seen = new Set();
 for (const l of lists) {
