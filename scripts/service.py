@@ -233,8 +233,8 @@ def parse_page(page):
         if pack:
             need(0 < pack[i] <= ala[i] + 0.01 and pack[i] > ala[i] * 0.85, "%s: package price %.2f pelik (ala carte %.2f)" % (labels[i], pack[i], ala[i]))
 
-    # kalau lebih separuh pakej tak sepadan, bacaan tak boleh dipercayai
-    need(len(odd) <= len(keys) // 2, "%s: jumlah alat ganti bertanda %.2f != Total Parts %.2f" % ((odd[0]["name"], odd[0]["ticked"], odd[0]["parts"]) if odd else ("", 0, 0)))
+    # arahan Wan (30 Nov 2026): satu pakej pun tak sepadan -> seluruh jadual dipapar sebagai gambar, bukan teks
+    need(not odd, "%s: jumlah alat ganti bertanda %.2f != Total Parts %.2f" % ((odd[0]["name"], odd[0]["ticked"], odd[0]["parts"]) if odd else ("", 0, 0)))
 
     y_req = next(((w[1] + w[3]) / 2 for w in sorted(words, key=lambda w: w[1]) if w[4] == "Requirement:"), page.rect.height)
     full = []
@@ -266,7 +266,7 @@ def parse_page(page):
               **({"ev": ev[i]} if y_ev else {}),
               "ala": ala[i], "price": pack[i] if pack else None, "full": [f["prices"][i] for f in full]} for i, k in enumerate(keys)]
     return {"effective": "%s %s %s" % d.groups(), "base": base, "packages": packs, "items": items,
-            "fullLabels": [f["label"] for f in full], "notes": notes, "extras": tables, "odd": odd}
+            "fullLabels": [f["label"] for f in full], "notes": notes, "extras": tables}
 
 
 def parse_extras(words):
@@ -378,7 +378,7 @@ def main():
     mx = json.loads((ROOT / "maxcheck" / "data.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
     old = load(OUT, {}).get("models", {})
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat()
-    out, failed, as_image, odd_list, text_ok = {}, [], [], [], 0
+    out, failed, as_image, text_ok = {}, [], [], 0
     for g in mx["groups"]:
         for m in g["models"]:
             sid = SLUGS.get(m["id"], m["id"])
@@ -394,11 +394,6 @@ def main():
                         v = parse_page(doc[no - 1])
                         v["ok"] = True
                         text_ok += 1
-                        if v["odd"]:
-                            line = "%s muka %d (%s): tanda tak sepadan Total Parts (%s)" % (m["id"], no, p["code"], ", ".join(o["name"] for o in v["odd"]))
-                            odd_list.append(line)
-                            if (p["code"], p["label"]) in before:
-                                failed.append("dulu bersih, sekarang bermasalah: " + line)
                     except Exception as e:  # tak lulus semakan: halaman papar gambar jadual rasmi, bukan angka teks
                         v = {"ok": False, "reason": str(e)[:200]}
                         as_image.append("%s muka %d (%s): %s" % (m["id"], no, p["code"], e))
@@ -419,8 +414,6 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({"models": out}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     print("Harga service: %d model, %d jadual teks disemak, %d jadual dipapar sebagai gambar" % (len(out), text_ok, len(as_image)))
-    for line in odd_list:
-        print("  amaran:", line[:220])
     for line in as_image:
         print("  gambar:", line[:220])
     if failed:

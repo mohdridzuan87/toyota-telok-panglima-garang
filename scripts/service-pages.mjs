@@ -36,7 +36,6 @@ const S = {
     related: "Model Berkaitan",
     imgOnly: "Untuk kod model ini, sila rujuk jadual rasmi Toyota di bawah. Angka dalam PDF tak lulus semakan automatik kami, jadi kami tak taip semula harganya.",
     zoom: "Tekan gambar untuk besarkan", sheetAlt: (n, code) => `Jadual service Maxcheck Toyota ${n} ${code}`,
-    odd: (pk, ticked, parts) => `Dalam PDF Toyota, item bertanda ✓ untuk ${pk} berjumlah ${ticked}, tetapi Total Parts Amount ditulis ${parts}. Harga di sini ikut angka dalam PDF. Untuk senarai alat ganti, rujuk jadual rasmi di bawah dan sahkan dengan Service Advisor.`,
     extraImg: "Rujuk bahagian “Other Service Requirement” dalam jadual rasmi di bawah.",
     applies: "Nota Toyota: untuk",
     leadAla: (n, label, code, lo, hi, eff) => `Untuk <b>${label}${code}</b>, Total Ala Carte Price service berkala dari <b>${lo}</b> hingga <b>${hi}</b> ikut jarak. Jadual Toyota berkuat kuasa ${eff}.`,
@@ -82,7 +81,6 @@ const S = {
     related: "Related Models",
     imgOnly: "For this model code, please see Toyota's official sheet below. The figures in the PDF did not pass our automatic checks, so we have not retyped them.",
     zoom: "Tap the image to enlarge", sheetAlt: (n, code) => `Toyota ${n} ${code} Maxcheck service schedule`,
-    odd: (pk, ticked, parts) => `In Toyota's PDF, the items ticked for ${pk} add up to ${ticked}, but the Total Parts Amount is printed as ${parts}. The prices here follow the PDF. For the parts list, see the official sheet below and confirm with your Service Advisor.`,
     extraImg: "See “Other Service Requirement” on the official sheet below.",
     applies: "Toyota's note: applies to",
     leadAla: (n, label, code, lo, hi, eff) => `For the <b>${label}${code}</b>, the periodic service Total Ala Carte Price ranges from <b>${lo}</b> to <b>${hi}</b> depending on kilometres (km). Toyota's schedule is effective ${eff}.`,
@@ -134,7 +132,7 @@ function variantBlock(lang, name, v, esc) {
   const T = S[lang];
   const applies = v.note ? `<p class="sv-applies">${T.applies} <span lang="en">${esc(v.note)}</span></p>` : "";
   if (!v.ok) return `${applies}<p class="sv-warn">${T.imgOnly}</p>\n${sheetImg(T, name, v, esc)}\n<p class="sv-final">${T.final}</p>`;
-  const hasPk = v.packages[0].price != null, odd = v.odd || [];
+  const hasPk = v.packages[0].price != null;
   const fullHeads = v.fullLabels.map(l => `<th scope="col">${esc(l)}</th>`).join("");
   const byKm = mileageRows(v).map(({ m, k, p }) => `<tr><th scope="row">${km(k)}<small>${T.mths(m)}</small></th><td><span class="sv-tag sv-${p.key}">${esc(p.name)}</span></td><td><b>${money(priceOf(p))}</b></td>${p.full.map(f => `<td>${money(f)}</td>`).join("")}</tr>`).join("\n");
   const packs = [...v.packages].sort((a, b) => ORDER[a.key] - ORDER[b.key]);
@@ -143,7 +141,7 @@ function variantBlock(lang, name, v, esc) {
     const n = it.per && it.per[at(p)];
     return it.on[at(p)] ? `<td class="sv-y"><span aria-hidden="true">✓</span><span class="p-sr">${T.yes}</span>${n ? `<small>×${n}</small>` : ""}</td>` : `<td class="sv-n"><span aria-hidden="true">–</span><span class="p-sr">${T.no}</span></td>`;
   };
-  const items = odd.length ? "" : v.items.map(it => `<tr><th scope="row">${esc(it.name)}<small>${T.thUnit} ${cents(it.unit)} · ${T.thQty} ${it.qty}</small></th>${packs.map(p => tick(it, p)).join("")}</tr>`).join("\n");
+  const items = v.items.map(it => `<tr><th scope="row">${esc(it.name)}<small>${T.thUnit} ${cents(it.unit)} · ${T.thQty} ${it.qty}</small></th>${packs.map(p => tick(it, p)).join("")}</tr>`).join("\n");
   const sum = (label, f, cls = "") => `<tr class="sv-sum ${cls}"><th scope="row">${label}</th>${packs.map(p => `<td>${f(p)}</td>`).join("")}</tr>`;
   const totals = [
     sum("Total Parts Amount", p => cents(p.parts)),
@@ -155,7 +153,6 @@ function variantBlock(lang, name, v, esc) {
     ...v.fullLabels.map((l, i) => sum(esc(l), p => money(p.full[i])))
   ].join("\n");
   const gaps = hasPk ? v.packages.filter(p => p.ala - p.price > GAP).map(p => `<p class="sv-warn">${T.gap(esc(p.name), money(p.price), cents(p.ala))}</p>`).join("") : "";
-  const odds = odd.map(o => `<p class="sv-warn">${T.odd(esc(o.name), cents(o.ticked), cents(o.parts))}</p>`).join("");
   return `${applies}<p class="sv-sheetbtn"><button type="button" data-sheet="${esc(v.img)}">${T.sheetThis}</button></p>
 <h3>${T.byKm}</h3>
 <p class="p-note">${T.byKmHint}</p>
@@ -163,15 +160,14 @@ function variantBlock(lang, name, v, esc) {
 ${byKm}
 </tbody></table></div>
 <p class="sv-final">${T.final}</p>
-${gaps}${odds}
+${gaps}
 <h3>${T.inside}</h3>
 <p class="p-note sv-swipe">${T.swipe}</p>
 <div class="p-table sv-in"><table><thead><tr><th scope="col">${T.thItem}</th>${packs.map(p => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead><tbody>
 ${items}
 ${totals}
 </tbody></table></div>
-${odd.length ? sheetImg(T, name, v, esc) : ""}
-${extrasBlock(T, name, v, esc, odd.length > 0)}`;
+${extrasBlock(T, name, v, esc, false)}`;
 }
 
 export const serviceNote = lang => ({ h: S[lang].noteH, p: S[lang].note });
