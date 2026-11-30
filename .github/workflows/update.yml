@@ -62,6 +62,11 @@ jobs:
         run: |
           echo "::error::Promosi bulanan tak dapat disemak; halaman /rebate/ masih guna data lama."
           exit 1
+      - name: Lapor jika promo tak sampai ke halaman harga
+        if: always() && steps.update.outputs.promo_problems != ''
+        run: |
+          echo "::error::Ada promo di halaman /rebate/ yang tak muncul di halaman harga. Lihat baris 'PROMO:' dalam langkah 'Ambil data terkini'."
+          exit 1
       - name: Lapor jika ada harga warna tak dapat dibaca
         if: always() && steps.update.outputs.colour_problems != ''
         run: |

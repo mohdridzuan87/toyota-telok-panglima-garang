@@ -86,9 +86,11 @@ const normT = s => String(s || "").toUpperCase().replace(/\b(ALL-NEW|NEW)\b/g, "
 const rebateTiles = new Map();
 for (const l of tiles) {
   let amount = rmNum(l.discountAmount);
+  // Toyota kadang letak nilai promo dalam ruang ansuran (cth. NEW YARIS, Dis 2026). "Service Voucher" (Hiace) bukan potongan harga.
+  if (!amount && !/voucher/i.test(l.discountAmount || "") && /worth|promo from/i.test(l.installmentsLabel || "")) amount = rmNum(l.installmentsAmount);
   const cash = [...String(l.conditionsText || "").matchAll(/RM\s?([\d,]+)\s*(?:cash\s*)?rebate/gi)].map(x => +x[1].replace(/,/g, ""));
   if (cash.length) amount = Math.max(...cash);
-  rebateTiles.set(normT(l.title), amount);
+  if (amount || !rebateTiles.has(normT(l.title))) rebateTiles.set(normT(l.title), amount); // jubin kosong tak padam nilai
 }
 const promoKey = (m, g) => normT(m.name + (g.fuel === "HEV" ? " HEV" : "") + (g.fuel === "EV" && !EV_SEG.has(m.id) ? " BEV" : "") + (/GR Sport/i.test(g.name) ? " GR SPORT" : "") + (/single cab/i.test(g.name) ? " SINGLE CAB" : ""));
 const usedTiles = new Set();
@@ -375,9 +377,23 @@ buildSeo(ROOT, ordered);
 
 const paid = out.models.flatMap(m => m.grades.flatMap(g => g.cols.filter(c => c.p).map(c => `${g.name}: ${c.n} +RM${c.p}`)));
 const unusedTiles = [...rebateTiles.keys()].filter(k => !usedTiles.has(k));
+// Semakan silang: setiap promo di halaman /rebate/ (data/rebate.json, rebate.mjs) mesti sampai ke harga model, kecuali baucar
+const promoProblems = [];
+try {
+  const R = JSON.parse(readFileSync(path.join(ROOT, "data", "rebate.json"), "utf8"));
+  if (tiles.length && R.month === rebateMonth) for (const t of R.tiles) {
+    if (/voucher/i.test(t.extra || "")) continue;
+    const k = normT(t.title);
+    if (!(rebateTiles.get(k) > 0 && usedTiles.has(k))) promoProblems.push(`${t.title} RM${t.amount} ada di halaman /rebate/ tetapi tak sampai ke halaman harga`);
+  }
+} catch (e) { console.warn("Semakan silang promo dilangkau:", e.message); }
 console.log(`${same ? "Tiada perubahan" : "DIKEMAS KINI"} · ${out.models.length} model · ${gradeCount} varian · rebate ${rebateMonth || "-"} · gambar baru ${newImg}`);
 console.log("Warna berbayar:", paid.join("; ") || "-");
 console.log("Promo tanpa padanan:", unusedTiles.join(", ") || "-");
+if (promoProblems.length) {
+  for (const p of promoProblems) console.warn("PROMO:", p);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "promo_problems=" + promoProblems.length + "\n");
+}
 console.log("Varian tanpa warna:", out.models.flatMap(m => m.grades.filter(g => !g.cols.length).map(g => g.name)).join(", ") || "-");
 if (colourProblems.length) {
   for (const p of colourProblems) console.warn("HARGA WARNA:", p);
