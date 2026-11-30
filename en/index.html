@@ -199,7 +199,7 @@
         </div>
         <div class="row-lbl"><label class="lbl" for="cBook">Booking</label><output id="cBookOut"></output></div>
         <input type="range" id="cBook" min="0" max="5000" step="500" value="500">
-        <p class="hint">The booking is paid on top of the deposit and comes off your loan amount.</p>
+        <p class="hint">The booking is part of your deposit, so it also reduces your loan. You only top up the balance deposit.</p>
         <div class="row-lbl"><label class="lbl" for="cDep">Deposit</label><output id="cDepOut"></output></div>
         <input type="range" id="cDep" min="0" max="90" step="1" value="10">
         <div class="row-lbl"><label class="lbl" for="cYears">Loan tenure</label><output id="cYearsOut"></output></div>
@@ -219,7 +219,8 @@
           <div id="rRebRow"><dt id="rRebLbl">Rebate</dt><dd id="rReb"></dd></div>
           <div><dt>Price after rebate</dt><dd id="rNet"></dd></div>
           <div><dt>Booking</dt><dd id="rBook"></dd></div>
-          <div><dt>Deposit</dt><dd id="rDep"></dd></div>
+          <div><dt>Balance deposit</dt><dd id="rDep"></dd></div>
+          <div><dt id="rDepTotLbl">Total deposit</dt><dd id="rDepTot"></dd></div>
           <div id="rInsLoanRow" hidden><dt>Insurance added to loan</dt><dd id="rInsLoan"></dd></div>
           <div><dt>Loan amount</dt><dd id="rLoan"></dd></div>
           <div><dt>Total interest</dt><dd id="rInt"></dd></div>
@@ -228,7 +229,7 @@
           <div class="minor"><dt>Comprehensive cover</dt><dd id="rInsBase"></dd></div>
           <div class="minor"><dt id="rWsLbl">Windscreen</dt><dd id="rWs"></dd></div>
           <div class="minor"><dt>Special perils (flood, storm, landslide)</dt><dd id="rSp"></dd></div>
-          <div><dt id="rUpLbl">Upfront (booking + deposit + insurance)</dt><dd id="rUpfront"></dd></div>
+          <div><dt id="rUpLbl">Upfront (deposit incl. booking + insurance)</dt><dd id="rUpfront"></dd></div>
         </dl>
         <p class="fine" id="rBookOver" hidden></p>
         <a class="btn btn-wa wide" id="rSend" target="_blank" rel="noopener" href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg><span>Send calculation to Wan Jasni</span></a>
@@ -393,7 +394,7 @@
 
 <script>window.SITE_BASE = "../";</script>
 <script src="../data.js?v=5"></script>
-<script src="../app.js?v=1jbfmn2"></script>
+<script src="../app.js?v=1do2dz1"></script>
 <script src="../theme-stripe.js?v=2"></script>
 <script src="../theme-apple.js?v=1"></script>
 <script src="/search.js?v=1rpbty7" defer></script>
