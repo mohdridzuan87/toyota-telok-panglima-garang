@@ -1,11 +1,12 @@
 name: Kemas kini senarai harga rasmi (pricelist)
 
-# Setiap minggu (Isnin 10:30 pagi waktu Malaysia): baca laman price-list Toyota Malaysia, jana semula gambar
+# Setiap minggu (Isnin 7:15 pagi waktu Malaysia): baca laman price-list Toyota Malaysia, jana semula gambar
 # senarai harga yang berubah, dan terbitkan. Boleh juga dijalankan manual (Run workflow).
 on:
   workflow_dispatch:
   schedule:
-    - cron: "30 2 * * 1"
+    - cron: "15 7 * * 1"
+      timezone: "Asia/Kuala_Lumpur"
 
 permissions:
   contents: write
@@ -13,12 +14,15 @@ permissions:
 concurrency:
   group: update-data
   cancel-in-progress: false
+  queue: max   # simpan semua run yang menunggu giliran; jangan batalkan
 
 jobs:
   pricelist:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # kod terkini bila giliran bermula
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

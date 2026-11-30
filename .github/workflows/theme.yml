@@ -25,6 +25,7 @@ permissions:
 concurrency:
   group: update-data
   cancel-in-progress: false
+  queue: max   # simpan semua run yang menunggu giliran; jangan batalkan
 
 env:
   HARI_GILIRAN: 10
@@ -37,6 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: ${{ github.ref_name }}   # kod terkini bila giliran bermula
           fetch-depth: 0   # perlu sejarah penuh untuk tahu bila gaya terakhir ditukar
       - name: Tentukan gaya
         id: pilih
