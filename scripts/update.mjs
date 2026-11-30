@@ -34,7 +34,7 @@ const jsonVar = (html, name) => { const m = html.match(new RegExp("window\\." + 
 const rmNum = s => { const m = String(s || "").match(/RM\s?([\d,]+)(?:\.\d+)?/i); return m ? Math.round(+m[1].replace(/,/g, "")) : 0; };
 const titleCase = s => s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\b(Hev|Slwb|Gr|Vrz|Srz|At|Mt)\b/g, w => w.toUpperCase());
 const prevData = (() => { try { const c = { window: {} }; vm.runInNewContext(readFileSync(DATA, "utf8"), c); return c.window.TOYOTA; } catch { return null; } })();
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // tarikh waktu Malaysia (run 7:15 pagi = semalam dalam UTC)
 
 /* ---------- 1. Model, varian, harga ---------- */
 const plHtml = await (await get(PRICE_LIST)).text();
