@@ -277,7 +277,7 @@ Insurans: masuk dalam loan (±${i})`,
     const ad = { cover: ad0.cover, ws: r100(ad0.ws), sp: r100(ad0.sp) }, ins = base + ad.ws + ad.sp;
     // Pilihan: insurans tahun pertama dimasukkan dalam loan (deposit tetap dikira dari harga kereta)
     const insLoan = $("cInsLoan").checked ? ins : 0;
-    // Booking (RM500 - RM5,000) = bayaran tambahan atas deposit, ditolak daripada loan (pilihan Wan, 30 Nov 2026)
+    // Booking (RM0 - RM5,000, lalai RM500) = bayaran tambahan atas deposit, ditolak daripada loan (pilihan Wan, 30 Nov 2026)
     const book = +$("cBook").value, dep = net * depPct / 100, paid = Math.min(net, dep + book);
     const loan = net - paid + insLoan, interest = loan * rate / 100 * years, total = loan + interest;
     const monthly = years ? total / (years * 12) : 0;
