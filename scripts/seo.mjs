@@ -185,7 +185,7 @@ ${head}${jsonld.map(ld).join("\n")}
   <nav class="p-nav"><img class="p-navlogo" src="/img/toyota-emblem.svg" alt="Toyota" width="40" height="26">${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
   <a class="p-mx p-price" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
-  <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Maxcheck</a>
+  <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>
   <div class="p-lang"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
   ${waBtn(waMsg, `<span class="p-hide">${T.wa}</span>`, "p-top-wa")}
@@ -430,7 +430,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
   <a class="p-mx p-home" href="/en/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.500v-6h3v6H19v-9.500h3L12 3Z"/></svg><span>Home</span></a>
   <a class="p-mx" href="/brochure/"${cur("br")}>Brochure</a>
   ${A("p-mx p-price", "/en/price/", "/harga/", "Price", "Price", cur("pl"))}
-  <a class="p-mx" href="/maxcheck/"${cur("mx")}>Maxcheck</a>
+  <a class="p-mx" href="/maxcheck/"${cur("mx")}>Service Price</a>
   <div class="p-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
   ${waTop}

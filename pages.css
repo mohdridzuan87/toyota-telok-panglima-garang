@@ -175,3 +175,5 @@ main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
 .p-switch a,.p-switch a:hover{background:var(--sws);color:#1d1d1f}
 .p-switch a[aria-current],.p-switch a[aria-current]:hover{background:var(--sw);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16)}
 @media (forced-colors:active){.p-top .p-mx,.p-top .p-nav a{background:none;-webkit-text-fill-color:currentColor;border-color:currentColor}}
+/* butang header Service Price: dua baris di skrin sempit (lebih kecil daripada satu baris) */
+@media (max-width:600px){.p-top .p-mx[href*="/maxcheck"]{width:min-content;white-space:normal;text-align:center;line-height:1.05}}
