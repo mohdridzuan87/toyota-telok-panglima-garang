@@ -177,5 +177,6 @@ main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
 
 .p-reb .p-gift{display:block;margin-top:2px;font-size:.78em;font-weight:500;line-height:1.3;white-space:normal}
 
-/* logo Toyota di kiri header Maxcheck/Brochure/Pricelist pada desktop (Wan 1 Dis 2026); <=960px guna p-navlogo dalam baris nav, jadi sorok yang ini supaya tak berganda */
-@media (max-width:960px){body.mx-page .p-top .p-brand img{display:none}}
+/* logo Toyota di kiri header hanya pada desktop (>960px) (Wan 1 Dis 2026); mobile (<=960px) tiada logo di header */
+@media (max-width:960px){.p-top .p-brand img,.p-top .p-nav .p-navlogo{display:none}}
+@media (max-width:760px){body:not(.mx-page) .p-top a.p-brand{display:none}}
