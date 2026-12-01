@@ -2,7 +2,7 @@
 
 > Wan Jasni is a Toyota Sales Advisor at Panglima City Motor Sdn Bhd, Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor, Malaysia. Wan Jasni covers the whole of Peninsular Malaysia. WhatsApp: +60 16-331 3607. TikTok: https://www.tiktok.com/@wan.jasni. This is a personal sales advisor website, not an official UMW Toyota Motor website.
 
-Price facts (data checked 1 December 2026):
+Price facts (data checked 2 December 2026):
 - Prices are Toyota Malaysia on-the-road (Individual Private) prices for Peninsular Malaysia, including SST, excluding insurance, before any rebate.
 - Rebates are the December 2026 rebates listed on the Toyota Malaysia website, subject to terms and conditions.
 - Monthly instalment figures on the model pages are estimates (10% deposit, 9 years, 2.30% flat rate per year). Bank approval and actual rates vary.
@@ -76,11 +76,11 @@ Price facts (data checked 1 December 2026):
 - [Toyota Veloz](https://wanjasni.my/en/price/veloz/): MPV, OTR RM95,000 (1 variant), December 2026 rebate up to RM5,000. Bahasa Malaysia: https://wanjasni.my/harga/veloz/
 - [Toyota Innova Zenix](https://wanjasni.my/en/price/zenix/): MPV, OTR RM165,000 to RM202,000 (2 variants), December 2026 rebate up to RM11,000. Bahasa Malaysia: https://wanjasni.my/harga/zenix/
 - [Toyota Fortuner](https://wanjasni.my/en/price/fortuner/): SUV, OTR RM195,880 to RM241,880 (3 variants), December 2026 rebate up to RM11,000. Bahasa Malaysia: https://wanjasni.my/harga/fortuner/
-- [Toyota Hilux](https://wanjasni.my/en/price/hilux/): Pickup, OTR RM104,880 to RM226,300 (7 variants), December 2026 rebate up to RM14,000. Bahasa Malaysia: https://wanjasni.my/harga/hilux/
+- [Toyota Hilux](https://wanjasni.my/en/price/hilux/): Pickup, OTR RM104,880 to RM226,300 (7 variants), December 2026 rebate up to RM80,000. Bahasa Malaysia: https://wanjasni.my/harga/hilux/
 - [Toyota Hiace](https://wanjasni.my/en/price/hiace/): Van, OTR RM127,800 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/hiace/
 - [Toyota Hiace SLWB](https://wanjasni.my/en/price/hiace-slwb/): Van, OTR RM172,000 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/hiace-slwb/
 - [Toyota Harrier](https://wanjasni.my/en/price/harrier/): SUV, OTR RM289,000 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/harrier/
-- [Toyota bZ4X](https://wanjasni.my/en/price/bz4x/): SUV, OTR RM220,000 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/bz4x/
+- [Toyota bZ4X](https://wanjasni.my/en/price/bz4x/): SUV, OTR RM220,000 (1 variant), December 2026 rebate up to RM40,000. Bahasa Malaysia: https://wanjasni.my/harga/bz4x/
 - [Toyota Urban Cruiser](https://wanjasni.my/en/price/urban-cruiser/): SUV, OTR RM198,000 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/urban-cruiser/
 - [Toyota Alphard](https://wanjasni.my/en/price/alphard/): MPV, OTR RM548,000 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/alphard/
 - [Toyota Vellfire](https://wanjasni.my/en/price/vellfire/): MPV, OTR RM448,000 to RM549,900 (2 variants). Bahasa Malaysia: https://wanjasni.my/harga/vellfire/
