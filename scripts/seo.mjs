@@ -53,7 +53,7 @@ const TXT = {
     noRebLead: mo => ` Setakat semakan ini, tiada rebate ${mo} disenaraikan untuk model ni.`,
     fromMonthly: m => ` Anggaran ansuran bermula <b>±${m} sebulan</b>.`,
     h2Price: van => van ? "Harga ikut varian" : "Harga & ansuran ikut varian",
-    voucher: "Baucar service",
+    voucher: "Baucar service", gift: a => `Aerokit percuma bernilai ${a}*`,
     th: ["Varian", "Harga OTR tanpa rebate*", "Rebate", "Harga selepas rebate*", "Anggaran sebulan"],
     assume: mo => `Anggaran sebulan: deposit ${DEP}%, loan ${YEARS} tahun, kadar ${RATE.toFixed(2)}% setahun, selepas tolak rebate ${mo} (kalau ada), warna paling murah. Belum masuk insurans. Kelulusan dan kadar sebenar ikut bank.`,
     netNote: mo => `*Harga selepas rebate = harga OTR tolak nilai rebate ${mo} di laman Toyota Malaysia (Toyota tulis “Promo worth up to” atau “Promo from”, ikut model). Anggaran sahaja: jumlah sebenar ikut varian, stok dan terma, tertakluk pada terma dan syarat. Belum masuk insurans dan warna berbayar.`,
@@ -104,7 +104,7 @@ const TXT = {
     noRebLead: mo => ` At the time of checking, no ${mo} rebate is listed for this model.`,
     fromMonthly: m => ` Estimated instalments start at <b>±${m} a month</b>.`,
     h2Price: van => van ? "Prices by variant" : "Prices and instalments by variant",
-    voucher: "Service voucher",
+    voucher: "Service voucher", gift: a => `Free aerokit worth ${a}*`,
     th: ["Variant", "OTR price before rebate*", "Rebate", "Price after rebate*", "Estimated monthly"],
     assume: mo => `Monthly estimate: ${DEP}% deposit, ${YEARS}-year loan, ${RATE.toFixed(2)}% flat rate per year, after the ${mo} rebate (if any), with the lowest-priced colour. Excludes insurance. Actual rate and approval depend on the bank.`,
     netNote: mo => `*Price after rebate = OTR price less the ${mo} rebate figure on the Toyota Malaysia website (shown as “Promo worth up to” or “Promo from”, depending on the model). Estimate only: the actual amount depends on the variant, stock and terms, subject to terms and conditions. Excludes insurance and paid colours.`,
@@ -212,7 +212,7 @@ ${scripts}</body>
 const crumbs = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: HOME + url })) });
 const gradeRows = (lang, m) => {
   const T = TXT[lang], van = m.type === "Van";
-  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small>${T.fuel[g.fuel] || esc(g.fuel)}${!van && minColour(g) ? " · " + T.mustColour(rm(minColour(g))) : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) + "*" : g.voucher ? `<small>${T.voucher}</small> ${rm(g.voucher)}` : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
+  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small>${T.fuel[g.fuel] || esc(g.fuel)}${!van && minColour(g) ? " · " + T.mustColour(rm(minColour(g))) : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) + "*" + (g.gift ? `<small class="p-gift">+ ${T.gift(rm(g.gift))}</small>` : "") : g.voucher ? `<small>${T.voucher}</small> ${rm(g.voucher)}` : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
 };
 // nota "asas kiraan" untuk satu model (dipapar di sebelah nama model)
 const calcNote = (lang, m, ctx) => {

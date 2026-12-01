@@ -86,7 +86,7 @@ export function rebatePage(lang, R, D, ctx, helpers) {
   const T = S[lang], mo = month(R.month), date = fmtDate(R.checkedAt), rows = rebateRows(R, D);
   const max = rm(rows[0].amount), top = rows.filter(r => r.amount === rows[0].amount).map(r => r.name).join(", ");
   const faq = T.faq({ mo, n: rows.length, max, top, date });
-  const worth = r => `${rm(r.amount)}*${r.extra ? ` <small>${esc(r.extra)}</small>` : ""}`;
+  const worth = r => `${rm(r.amount)}*${r.extra ? ` <small>${esc(lang === "en" ? r.extra.replace("Rebate RM5,000 + Aerokit percuma bernilai", "RM5,000 rebate + free aerokit worth") : r.extra)}</small>` : ""}`;
   const summary = rows.map(r => `<tr><th scope="row"><a href="#${r.id}">${esc(r.name)}</a></th><td><small>${T[r.kind]}</small><b>${worth(r)}</b></td></tr>`).join("\n");
   const cards = rows.map(r => `<article class="rb-card" id="${r.id}">
   <div class="rb-head">${r.model ? `<img src="/${esc(r.model.cut)}" alt="Toyota ${esc(r.name)}" loading="lazy" width="300" height="125">` : ""}

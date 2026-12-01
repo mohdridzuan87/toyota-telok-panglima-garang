@@ -12,7 +12,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { promoMonth } from "./promo-month.mjs";
-import { promoOverride, VOUCHER } from "./promo-override.mjs";
+import { promoOverride, VOUCHER, GIFT } from "./promo-override.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.toyota.com.my";
@@ -354,7 +354,7 @@ const out = {
   models: await Promise.all([...models.values()].sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99)).map(async m => {
     const cutFile = path.join(ROOT, "img", "cut", m.id + ".webp");
     if (!existsSync(cutFile)) await exploreCut(m, cutFile); // gambar potongan rasmi Toyota (explore thumbnail) jika ada
-    const grades = [...m.grades.values()].sort((a, b) => a.price - b.price).map(g => ({ name: g.name, fuel: g.fuel, price: g.price, rebate: g.rebate || 0, ...(VOUCHER[m.id] ? { voucher: VOUCHER[m.id] } : {}), cols: g.cols || [] }));
+    const grades = [...m.grades.values()].sort((a, b) => a.price - b.price).map(g => ({ name: g.name, fuel: g.fuel, price: g.price, rebate: g.rebate || 0, ...(VOUCHER[m.id] ? { voucher: VOUCHER[m.id] } : {}), ...(GIFT[m.id] && g.rebate ? { gift: GIFT[m.id].amount } : {}), cols: g.cols || [] }));
     const firstImg = (grades.flatMap(g => g.cols).find(c => c.img) || {}).img || (await image(m.img)) || "";
     return { id: m.id, name: m.name, type: m.type, url: m.url, cut: existsSync(cutFile) ? "img/cut/" + m.id + ".webp" : firstImg, grades };
   }))

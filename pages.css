@@ -177,3 +177,5 @@ main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
 @media (forced-colors:active){.p-top .p-mx,.p-top .p-nav a{background:none;-webkit-text-fill-color:currentColor;border-color:currentColor}}
 /* butang header Service Price: dua baris di skrin sempit (lebih kecil daripada satu baris) */
 @media (max-width:600px){.p-top .p-mx[href*="/maxcheck"]{width:min-content;white-space:normal;text-align:center;line-height:1.05}}
+
+.p-reb .p-gift{display:block;margin-top:2px;font-size:.78em;font-weight:500;line-height:1.3;white-space:normal}

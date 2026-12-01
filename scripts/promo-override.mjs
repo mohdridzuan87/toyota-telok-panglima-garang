@@ -2,7 +2,7 @@
 // Hanya rebate tunai ditolak daripada harga. Pembetulan hanya terpakai selagi jubin Toyota masih bernilai `tile`;
 // kalau Toyota ubah angka, pembetulan dilepaskan supaya laman kembali ikut Toyota.
 export const PROMO_OVERRIDE = {
-  "NEW YARIS": { tile: 7500, cash: 5000, extra: "Rebate RM5,000 + Aerokit percuma bernilai RM2,500" },
+  "NEW YARIS": { tile: 7500, cash: 5000, extra: "Rebate RM5,000 + Aerokit percuma bernilai RM2,500*" },
 };
 const norm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 export function promoOverride(title, amount) {
@@ -16,3 +16,6 @@ export const VOUCHER = { hiace: 3100, "hiace-slwb": 3700 };
 export const EXTRA_TILES = [
   { title: "HIACE SLWB", amount: 3700, kind: "upto", label: "Promo worth up to", extra: "Service Voucher", note: "" },
 ];
+
+// Hadiah percuma bersama rebate (Wan, 1 Dis 2026): New Yaris dapat aerokit percuma bernilai RM2,500. Dipapar di lajur Rebate, TIDAK ditolak daripada harga.
+export const GIFT = { yaris: { name: "aerokit", amount: 2500 } };
