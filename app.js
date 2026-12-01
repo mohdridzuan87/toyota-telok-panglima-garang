@@ -210,9 +210,36 @@ Insurans: masuk dalam loan (±${i})`,
   /* ---------- JALUR MODEL BERGERAK (ala logo pelanggan stripe.com); senarai ikut data auto-kemas kini ---------- */
   const mq = $("marquee");
   if (mq) {
-    const item = (m, dup) => `<button type="button" class="mq-item" data-id="${m.id}"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}><img src="${BASE + m.cut}" alt="${dup ? "" : "Toyota " + m.name}" loading="lazy"><span>${m.name}</span></button>`;
+    // Tayar berputar (Wan 1 Dis 2026, ilham rivian.com): kedudukan tayar setiap gambar img/cut/<fail>.webp, ditanda tangan.
+    // ar = lebar/tinggi gambar; w = [pusat x (pecahan lebar), pusat y (pecahan tinggi), jejari (pecahan tinggi)]. Gambar baharu tanpa data = tiada putaran.
+    // Pusat disemak tayar demi tayar dengan zoom 6x pada hub & tepi rim (1 Dis 2026). Nilai ke-4 (pilihan) = saiz bulatan rim berputar (lalai RIM).
+    // gr86: gambar sisi dijana ChatGPT (Toyota MY tiada gambar sisi "cut" GR86).
+    const WHEELS = {"alphard":{"ar":2.55,"w":[[0.1777,0.7875,0.1938],[0.7929,0.7907,0.1938]]},"bz4x":{"ar":2.8533,"w":[[0.1811,0.75,0.2167],[0.8166,0.75,0.2167]]},"camry":{"ar":3.2424,"w":[[0.1671,0.7727,0.2386],[0.7967,0.7652,0.2386]]},"corolla-cross":{"ar":2.7125,"w":[[0.1993,0.7844,0.2062],[0.8168,0.7844,0.2062]]},"corolla":{"ar":3.0845,"w":[[0.1815,0.7887,0.2148],[0.7991,0.7782,0.2148]]},"fortuner":{"ar":2.525,"w":[[0.1869,0.7844,0.2],[0.802,0.7844,0.2]]},"gr-corolla":{"ar":2.9306,"w":[[0.1979,0.7604,0.2049,0.8],[0.8318,0.7674,0.2049,0.8]]},"gr-yaris":{"ar":2.5362,"w":[[0.2,0.7486,0.175,0.74],[0.8586,0.7065,0.1957,0.8]]},"harrier":{"ar":2.8158,"w":[[0.2009,0.773,0.2039],[0.7932,0.773,0.2039]]},"hiace-slwb":{"ar":2.5714,"w":[[0.1412,0.8185,0.1607,0.76],[0.8183,0.8452,0.1458,0.84]]},"hiace":{"ar":2.2593,"w":[[0.2131,0.7963,0.1451],[0.7787,0.7994,0.1451]]},"hilux":{"ar":2.7949,"w":[[0.1628,0.7756,0.1891],[0.7695,0.7404,0.2051]]},"urban-cruiser":{"ar":2.5542,"w":[[0.1693,0.768,0.19,0.86],[0.8263,0.777,0.185,0.86]]},"vellfire":{"ar":2.5625,"w":[[0.1732,0.7656,0.1938],[0.7927,0.7719,0.1938]]},"veloz":{"ar":2.5616,"w":[[0.1671,0.7568,0.2055],[0.803,0.7618,0.2]]},"vios":{"ar":2.8289,"w":[[0.1756,0.7566,0.2039],[0.7977,0.7697,0.2039]]},"yaris-cross":{"ar":2.4815,"w":[[0.1828,0.75,0.2037],[0.8259,0.7654,0.2037]]},"yaris":{"ar":2.6076,"w":[[0.1917,0.7595,0.193],[0.841,0.7627,0.193]]},"zenix":{"ar":2.4699,"w":[[0.1756,0.7681,0.1837],[0.8085,0.756,0.1837]]},"gr86":{"ar":2.9625,"w":[[0.1836,0.7343,0.2313],[0.8291,0.7343,0.2313]]}};
+    // jalur model mesti gambar sisi: model tanpa gambar "cut" Toyota guna gambar sisi sendiri
+    const MQ_SRC = { gr86: "img/cut/gr86.png" };
+    const srcOf = m => MQ_SRC[m.id] || m.cut || "";
+    const RIM = 0.76;
+    const pct = n => +(n * 100).toFixed(3) + "%";
+    const keyOf = m => srcOf(m).split("/").pop().replace(".webp", "").replace(".png", "");
+    const wheelsOf = m => {
+      const d = WHEELS[keyOf(m)]; if (!d) return "";
+      return d.w.map(([cx, cy, r0, k = RIM]) => {
+        // putar RIM sahaja (lalai 76% jejari tayar): getah tayar, lengkung roda & bayang tak ikut berpusing, jadi tiada goyangan di tepi
+        const r = r0 * k, w = 2 * r / d.ar, h = 2 * r, l = cx - r / d.ar, t = cy - r; // pecahan kotak kereta
+        return `<i class="mq-wh" aria-hidden="true" data-r="${r0}" style="left:${pct(l)};top:${pct(t)};width:${pct(w)};height:${pct(h)};background-image:url('${BASE + srcOf(m)}');background-size:${pct(1 / w)} ${pct(1 / h)};background-position:${pct(l / (1 - w))} ${pct(t / (1 - h))}"></i>`;
+      }).join("");
+    };
+    const carOf = m => { const d = WHEELS[keyOf(m)]; return d ? `style="--ar:${d.ar}"` : ""; };
+    const item = (m, dup) => `<button type="button" class="mq-item" data-id="${m.id}"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}><span class="mq-car" ${carOf(m)}><img src="${BASE + srcOf(m)}" alt="${dup ? "" : "Toyota " + m.name}" loading="lazy">${wheelsOf(m)}</span><span>${m.name}</span></button>`;
     mq.innerHTML = M.map(m => item(m, false)).join("") + M.map(m => item(m, true)).join("");
     mq.style.setProperty("--mq-dur", Math.max(40, M.length * 3.2) + "s");
+    // kelajuan putaran = kelajuan jalur / jejari tayar, supaya tayar "bergolek" tanpa tergelincir
+    const spin = () => {
+      const dur = parseFloat(getComputedStyle(mq).getPropertyValue("--mq-dur")) || 64, v = mq.scrollWidth / 2 / dur;
+      if (!v) return;
+      mq.querySelectorAll(".mq-wh").forEach(e => { const h = e.parentNode.offsetHeight * +e.dataset.r; if (h) e.style.animationDuration = (2 * Math.PI * h / v).toFixed(3) + "s"; });
+    };
+    requestAnimationFrame(spin); addEventListener("load", spin); addEventListener("resize", spin);
     mq.addEventListener("click", e => { const b = e.target.closest(".mq-item"); if (!b) return; showModel(b.dataset.id); $("model").scrollIntoView({ behavior: "smooth" }); });
   }
 
