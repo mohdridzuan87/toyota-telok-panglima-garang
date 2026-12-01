@@ -602,3 +602,15 @@ html .calc-out .btn .ico{flex:none}
 html.theme-stripe .mq-item .mq-car{filter:grayscale(1) contrast(1.05);opacity:.7;transition:filter .3s,opacity .3s}
 html.theme-stripe .mq-item .mq-car img{filter:none;opacity:1}
 html.theme-stripe .mq-item:hover .mq-car{filter:none;opacity:1}
+
+/* butang Home laman utama (Wan 2 Dis 2026): desktop paling kiri baris atas, mobile (<=980px) paling kiri baris kedua */
+.top .top-home{margin-right:auto}
+.top .nav a.nav-home{display:none}
+html:not(.theme-racing) .top .nav a.nav-home{background:var(--td-b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;opacity:1}
+html.theme-apple .top .nav a.nav-home,html.theme-stripe .top .nav a.nav-home{background-image:var(--hb-pr)}
+@media (max-width:980px){
+  .top .top-home{display:none}
+  html body .top .nav{justify-content:flex-start;padding-left:4px}
+  html body .top .nav a.nav-home{display:inline-flex;align-items:center;height:34px;padding:0 13px;border:1.5px solid currentColor;border-radius:999px;font-size:12.5px;line-height:1}
+}
+@media (max-width:480px){html body .top .nav a.nav-home{height:32px;padding:0 12px;font-size:11px}}
