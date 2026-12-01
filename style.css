@@ -545,14 +545,10 @@ html:not(.theme-racing) .ap-head h2 b{background:none;-webkit-text-fill-color:in
 
 /* butang header bergradien (Wan 29 Nov 2026) */
 :root{--hb-home:linear-gradient(90deg,#c4007e,#7d12ff);--hb-br:linear-gradient(90deg,#0068e0,#7d12ff);--hb-pr:linear-gradient(90deg,#e0003c,#c43c00);--hb-mx:linear-gradient(90deg,#00803f,#0070c4);--hb-ca:linear-gradient(90deg,#9a0ae0,#e0006c);--hb-sw1:linear-gradient(90deg,#d90046,#9a0ae0);--hb-sw2:linear-gradient(90deg,#0068e0,#00787e);--hb-sw1s:linear-gradient(90deg,#ffd9e6,#ecdcff);--hb-sw2s:linear-gradient(90deg,#d6eaff,#d3f5ea)}
-html:not(.theme-racing) .top .btn-mx{--hin:#161618;--hb:var(--td-a);border-color:transparent;background:var(--hb),linear-gradient(var(--hin),var(--hin)) padding-box,var(--hb) border-box;-webkit-background-clip:text,padding-box,border-box;background-clip:text,padding-box,border-box;-webkit-text-fill-color:transparent}
-html:not(.theme-racing) .top .btn-mx.btn-price{--hb:var(--td-b)}
-html:not(.theme-racing) .top .btn-mx[href*="maxcheck"]{--hb:var(--td-e)}
-html:not(.theme-racing) .top .nav a[href="#kalkulator"]{background:var(--td-d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;opacity:1}
-html.theme-apple .top .btn-mx,html.theme-stripe .top .btn-mx{--hin:#fff;--hb:var(--hb-br)}
-html.theme-apple .top .btn-mx.btn-price,html.theme-stripe .top .btn-mx.btn-price{--hb:var(--hb-pr)}
-html.theme-apple .top .btn-mx[href*="maxcheck"],html.theme-stripe .top .btn-mx[href*="maxcheck"]{--hb:var(--hb-mx)}
-html.theme-apple .top .nav a[href="#kalkulator"],html.theme-stripe .top .nav a[href="#kalkulator"]{background-image:var(--hb-ca)}
+html:not(.theme-racing) .top .btn-mx{--hin:#161618;--hb:var(--td-b);border-color:transparent;background:var(--hb),linear-gradient(var(--hin),var(--hin)) padding-box,var(--hb) border-box;-webkit-background-clip:text,padding-box,border-box;background-clip:text,padding-box,border-box;-webkit-text-fill-color:transparent}
+html:not(.theme-racing) .top .nav a[href="#kalkulator"]{background:var(--td-b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;opacity:1}
+html.theme-apple .top .btn-mx,html.theme-stripe .top .btn-mx{--hin:#fff;--hb:var(--hb-pr)}
+html.theme-apple .top .nav a[href="#kalkulator"],html.theme-stripe .top .nav a[href="#kalkulator"]{background-image:var(--hb-pr)}
 @media (hover:hover){html.theme-apple .top .btn-mx:hover,html.theme-stripe .top .btn-mx:hover{background:var(--hb) border-box;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff}html:not(.theme-racing):not(.theme-apple):not(.theme-stripe) .top .btn-mx:hover{background:var(--hb) border-box;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#111;color:#111}}
 /* blok kawasan tempatan dalam seksyen lokasi */
 .area-block{margin-top:44px}
