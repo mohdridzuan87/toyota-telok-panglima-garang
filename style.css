@@ -612,3 +612,8 @@ html body .top .nav a.nav-home{display:none}
 @media (max-width:359px){html body .top{gap:2px;padding-left:4px;padding-right:4px}html body .top .btn-mx{padding:0 4px;font-size:10px}html body .top .lang a{padding:5px 4px;font-size:10px}html body .top .btn-tt,html body .top .btn-wa{width:30px;height:30px;min-height:30px}}
 @media (max-width:980px){html body .top .btn-wa{width:40px;min-width:0;padding:0;gap:0;justify-content:center;flex:none}html body .top .btn-wa span{display:none}}
 @media (max-width:359px){html body .top .btn-wa{width:30px;height:30px;min-height:30px}}
+/* laman utama mobile: Kalkulator Loan ikut reka butang Brochure/Price/Service Price (Wan 2 Dis 2026) */
+@media (max-width:980px){
+  html:not(.theme-racing) body .top .nav a[href="#kalkulator"]{--hin:#161618;--hb:var(--td-b);border-color:transparent;background:var(--hb),linear-gradient(var(--hin),var(--hin)) padding-box,var(--hb) border-box;-webkit-background-clip:text,padding-box,border-box;background-clip:text,padding-box,border-box;-webkit-text-fill-color:transparent;font-weight:800}
+  html.theme-apple body .top .nav a[href="#kalkulator"],html.theme-stripe body .top .nav a[href="#kalkulator"]{--hin:#fff;--hb:var(--hb-pr)}
+}
