@@ -49,7 +49,7 @@ const TXT = {
     lead: (n, from, to, count, date) => count > 1
       ? `Harga on-the-road Toyota ${n} bermula <b>${from}</b> sampai <b>${to}</b> untuk ${count} varian (Semenanjung, tanpa rebate*, semakan ${date}).`
       : `Harga on-the-road Toyota ${n} ialah <b>${from}</b> (Semenanjung, tanpa rebate*, semakan ${date}).`,
-    rebLead: (mo, max) => ` Rebate ${mo} sampai <b>${max}</b>, tertakluk pada terma dan syarat.`,
+    rebLead: (mo, max) => ` Rebate ${mo} sampai <b>${max}*</b>, tertakluk pada terma dan syarat.`,
     noRebLead: mo => ` Setakat semakan ini, tiada rebate ${mo} disenaraikan untuk model ni.`,
     fromMonthly: m => ` Anggaran ansuran bermula <b>±${m} sebulan</b>.`,
     h2Price: van => van ? "Harga ikut varian" : "Harga & ansuran ikut varian",
@@ -100,7 +100,7 @@ const TXT = {
     lead: (n, from, to, count, date) => count > 1
       ? `The Toyota ${n} on-the-road price ranges from <b>${from}</b> to <b>${to}</b> across ${count} variants (Peninsular Malaysia, before rebate*, checked ${date}).`
       : `The Toyota ${n} on-the-road price is <b>${from}</b> (Peninsular Malaysia, before rebate*, checked ${date}).`,
-    rebLead: (mo, max) => ` The ${mo} rebate is up to <b>${max}</b>, subject to terms and conditions.`,
+    rebLead: (mo, max) => ` The ${mo} rebate is up to <b>${max}*</b>, subject to terms and conditions.`,
     noRebLead: mo => ` At the time of checking, no ${mo} rebate is listed for this model.`,
     fromMonthly: m => ` Estimated instalments start at <b>±${m} a month</b>.`,
     h2Price: van => van ? "Prices by variant" : "Prices and instalments by variant",
@@ -212,7 +212,7 @@ ${scripts}</body>
 const crumbs = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: HOME + url })) });
 const gradeRows = (lang, m) => {
   const T = TXT[lang], van = m.type === "Van";
-  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small>${T.fuel[g.fuel] || esc(g.fuel)}${!van && minColour(g) ? " · " + T.mustColour(rm(minColour(g))) : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) : g.voucher ? `<small>${T.voucher}</small> ${rm(g.voucher)}` : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
+  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small>${T.fuel[g.fuel] || esc(g.fuel)}${!van && minColour(g) ? " · " + T.mustColour(rm(minColour(g))) : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) + "*" : g.voucher ? `<small>${T.voucher}</small> ${rm(g.voucher)}` : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
 };
 // nota "asas kiraan" untuk satu model (dipapar di sebelah nama model)
 const calcNote = (lang, m, ctx) => {

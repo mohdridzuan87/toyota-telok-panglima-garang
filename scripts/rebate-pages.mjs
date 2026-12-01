@@ -16,9 +16,9 @@ const S = {
     desc: (mo, n, max, date) => `Rebate dan promosi Toyota ${mo} di Semenanjung: ${n} pilihan model, nilai promo paling tinggi ${max}, dengan harga OTR setiap varian. Semakan ${date}. Tertakluk pada terma dan syarat.`,
     eye: d => `Semenanjung Malaysia · Dikemas kini: ${d}`,
     h1: mo => `Rebate Toyota ${mo}`,
-    lead: (mo, n, max, top) => `Laman Toyota Malaysia senaraikan promo ${mo} untuk <b>${n} pilihan model</b>. Nilai paling tinggi <b>${max}</b> (${top}).`,
+    lead: (mo, n, max, top) => `Laman Toyota Malaysia senaraikan promo ${mo} untuk <b>${n} pilihan model</b>. Nilai paling tinggi <b>${max}*</b> (${top}).`,
     noteH: "Nota Penting",
-    note: "Angka dan label di sini ikut laman Toyota Malaysia, yang menulisnya sebagai “Promo worth up to” atau “Promo from” (ikut model). Bentuk dan jumlah sebenar ikut model, varian, stok dan terma. Tertakluk pada terma dan syarat, dan boleh berubah bila-bila masa. Sila sahkan dengan Wan Jasni sebelum booking.",
+    note: "* Angka dan label di sini ikut laman Toyota Malaysia, yang menulisnya sebagai “Promo worth up to” atau “Promo from” (ikut model). Bentuk dan jumlah sebenar ikut model, varian, stok dan terma. Tertakluk pada terma dan syarat, dan boleh berubah bila-bila masa. Sila sahkan dengan Wan Jasni sebelum booking.",
     stale: "Bulan sudah bertukar. Promosi di bawah ialah untuk bulan sebelumnya sementara menunggu senarai baharu Toyota.",
     sumH: "Ringkasan Promo Ikut Model", thModel: "Model", worth: "Nilai Promo", upto: "Promo Bernilai Sehingga", from: "Promo Dari",
     toyotaNote: "Syarat di laman Toyota",
@@ -45,9 +45,9 @@ const S = {
     desc: (mo, n, max, date) => `Toyota rebates and promotions for ${mo} in Peninsular Malaysia: ${n} model options, highest promo value ${max}, with OTR prices by variant. Checked ${date}. Terms and conditions apply.`,
     eye: d => `Peninsular Malaysia · Updated: ${d}`,
     h1: mo => `Toyota Rebate ${mo}`,
-    lead: (mo, n, max, top) => `Toyota Malaysia lists ${mo} promotions for <b>${n} model options</b>. The highest value is <b>${max}</b> (${top}).`,
+    lead: (mo, n, max, top) => `Toyota Malaysia lists ${mo} promotions for <b>${n} model options</b>. The highest value is <b>${max}*</b> (${top}).`,
     noteH: "Important Note",
-    note: "The figures and labels here follow the Toyota Malaysia website, which shows them as “Promo worth up to” or “Promo from” (depending on the model). The actual form and amount depend on the model, variant, stock and terms. Subject to terms and conditions and may change at any time. Please confirm with Wan Jasni before booking.",
+    note: "* The figures and labels here follow the Toyota Malaysia website, which shows them as “Promo worth up to” or “Promo from” (depending on the model). The actual form and amount depend on the model, variant, stock and terms. Subject to terms and conditions and may change at any time. Please confirm with Wan Jasni before booking.",
     stale: "A new month has started. The promotions below are for the previous month while Toyota's new list is pending.",
     sumH: "Promo Summary By Model", thModel: "Model", worth: "Promo Value", upto: "Promo Worth Up To", from: "Promo From",
     toyotaNote: "Condition on Toyota's website",
@@ -86,7 +86,7 @@ export function rebatePage(lang, R, D, ctx, helpers) {
   const T = S[lang], mo = month(R.month), date = fmtDate(R.checkedAt), rows = rebateRows(R, D);
   const max = rm(rows[0].amount), top = rows.filter(r => r.amount === rows[0].amount).map(r => r.name).join(", ");
   const faq = T.faq({ mo, n: rows.length, max, top, date });
-  const worth = r => `${rm(r.amount)}${r.extra ? ` <small>${esc(r.extra)}</small>` : ""}`;
+  const worth = r => `${rm(r.amount)}*${r.extra ? ` <small>${esc(r.extra)}</small>` : ""}`;
   const summary = rows.map(r => `<tr><th scope="row"><a href="#${r.id}">${esc(r.name)}</a></th><td><small>${T[r.kind]}</small><b>${worth(r)}</b></td></tr>`).join("\n");
   const cards = rows.map(r => `<article class="rb-card" id="${r.id}">
   <div class="rb-head">${r.model ? `<img src="/${esc(r.model.cut)}" alt="Toyota ${esc(r.name)}" loading="lazy" width="300" height="125">` : ""}

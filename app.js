@@ -15,7 +15,7 @@
   /* ---------- TEKS BM / EN ---------- */
   const L = EN ? {
     locale: "en-MY", from: "from",
-    month: s => s, rebNote: (mo, r) => `${mo} rebate: −${r}*`, rebToggle: (mo, r) => r ? `Deduct ${mo} rebate (${r})` : "No rebate this month for this variant",
+    month: s => s, rebNote: (mo, r) => `${mo} rebate: −${r}*`, rebToggle: (mo, r) => r ? `Deduct ${mo} rebate (${r}*)` : "No rebate this month for this variant",
     wsLbl: c => `Windscreen (cover ${c})`,
     depCap: n => `The deposit is more than the price after rebate, so it is counted as ${n}.`,
     depTot: p => p == null ? "Total deposit" : `Total deposit (${p}%)`,
@@ -58,7 +58,7 @@ Insurance: included in the loan (±${i})`,
   } : {
     locale: "ms-MY", from: "dari",
     month: s => s.replace("January", "Januari").replace("February", "Februari").replace("March", "Mac").replace("May", "Mei").replace("June", "Jun").replace("July", "Julai").replace("August", "Ogos").replace("October", "Oktober").replace("December", "Disember"),
-    rebNote: (mo, r) => `Rebate ${mo}: −${r}*`, rebToggle: (mo, r) => r ? `Tolak rebate ${mo} (${r})` : "Varian ni takde rebate bulan ni",
+    rebNote: (mo, r) => `Rebate ${mo}: −${r}*`, rebToggle: (mo, r) => r ? `Tolak rebate ${mo} (${r}*)` : "Varian ni takde rebate bulan ni",
     wsLbl: c => `Windscreen (cover ${c})`,
     depCap: n => `Deposit lebih daripada harga selepas rebate, jadi dikira ${n}.`,
     depTot: p => p == null ? "Jumlah deposit" : `Jumlah deposit (${p}%)`,
@@ -302,7 +302,7 @@ Insurans: masuk dalam loan (±${i})`,
     const loan = net - paid + insLoan, interest = loan * rate / 100 * years, total = loan + interest;
     const monthly = years ? total / (years * 12) : 0;
     $("rColRow").hidden = !colP; $("rColLbl").textContent = L.colLbl(col ? col.n : ""); $("rCol").textContent = "+" + rm(colP);
-    $("rRebRow").hidden = !rebUsed; $("rRebLbl").textContent = "Rebate " + MONTH; $("rReb").textContent = "−" + rm(rebUsed);
+    $("rRebRow").hidden = !rebUsed; $("rRebLbl").textContent = "Rebate " + MONTH; $("rReb").textContent = "−" + rm(rebUsed) + "*";
     $("rNet").textContent = rm(net);
     ["cBook", "cDep", "cYears", "cRate"].forEach(id => fill($(id)));
     $("cBookOut").textContent = rm(book);
