@@ -142,7 +142,8 @@ function variantBlock(lang, name, v, esc) {
     return it.on[at(p)] ? `<td class="sv-y"><span aria-hidden="true">✓</span><span class="p-sr">${T.yes}</span>${n ? `<small>×${n}</small>` : ""}</td>` : `<td class="sv-n"><span aria-hidden="true">–</span><span class="p-sr">${T.no}</span></td>`;
   };
   const items = v.items.map(it => `<tr><th scope="row">${esc(it.name)}<small>${T.thUnit} ${cents(it.unit)} · ${T.thQty} ${it.qty}</small></th>${packs.map(p => tick(it, p)).join("")}</tr>`).join("\n");
-  const sum = (label, f, cls = "") => `<tr class="sv-sum ${cls}"><th scope="row">${label}</th>${packs.map(p => `<td>${f(p)}</td>`).join("")}</tr>`;
+  let zi = 0; // zebra baris jumlah (Wan 1 Dis 2026): setiap baris kedua kelabu gelap, kecuali baris harga pakej (hitam)
+  const sum = (label, f, cls = "") => `<tr class="sv-sum ${cls}${/sv-pk/.test(cls) ? "" : (zi++ % 2 ? " sv-z" : "")}"><th scope="row">${label}</th>${packs.map(p => `<td>${f(p)}</td>`).join("")}</tr>`;
   const totals = [
     sum("Total Parts Amount", p => cents(p.parts)),
     sum("Labour Amount", p => (p.labour ? cents(p.labour) : "Free")),

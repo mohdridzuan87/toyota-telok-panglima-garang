@@ -106,3 +106,8 @@ main .sv-var{scroll-margin-top:0}
 /* model yang kongsi satu jadual (cth. Vios HEV & Vios HEV GR Sport) */
 .sv-shared{display:inline-block;max-width:640px;margin:12px auto 0;padding:9px 16px;border:1px solid #b9d4f5;border-radius:999px;background:#eef5ff;color:#0a3f87;font-size:14px;font-weight:700;line-height:1.45}
 @media (max-width:620px){.sv-shared{border-radius:14px}}
+
+/* baris zebra semua jadual service: ikut km, isi pakej, keperluan lain (Wan 1 Dis 2026): baris genap kelabu cerah */
+.sv-km tbody tr:nth-child(even)>th,.sv-km tbody tr:nth-child(even)>td,.sv-in tbody tr:nth-child(even):not(.sv-sum)>th,.sv-in tbody tr:nth-child(even):not(.sv-sum)>td,.sv-extra tbody tr:nth-child(even):not(.sv-sum)>th,.sv-extra tbody tr:nth-child(even):not(.sv-sum)>td{background:#f1f1f4}
+/* baris jumlah zebra kelabu gelap (Wan 1 Dis 2026) */
+.sv-in tbody tr.sv-sum.sv-z>th,.sv-in tbody tr.sv-sum.sv-z>td{background:#d9d9df}
