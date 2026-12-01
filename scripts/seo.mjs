@@ -210,9 +210,17 @@ ${scripts}</body>
 }
 
 const crumbs = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: HOME + url })) });
+// pil bahan api bergradien + ikon (Wan 1 Dis 2026): HEV biru, Petrol merah-oren, Diesel hitam-kelabu, EV hijau; tulisan putih >=4.5:1
+const FUEL_ICON = {
+  HEV: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+  Petrol: '<path d="M12 3s6 6.2 6 10.500A6 6 0 0 1 6 13.500C6 9.200 12 3 12 3Z"/>',
+  Diesel: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2 21h14M4 10h10M14 8h2.500a1.500 1.500 0 0 1 1.500 1.500v6.500a1.500 1.500 0 0 0 3 0V9L19 6.500"/>',
+  EV: '<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/>'
+};
+const fuelPill = (fuel, label) => `<span class="p-fuel f-${FUEL_ICON[fuel] ? fuel.toLowerCase() : "x"}"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${FUEL_ICON[fuel] || ""}</svg>${label}</span>`;
 const gradeRows = (lang, m) => {
   const T = TXT[lang], van = m.type === "Van";
-  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small>${T.fuel[g.fuel] || esc(g.fuel)}${!van && minColour(g) ? " · " + T.mustColour(rm(minColour(g))) : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) + "*" + (g.gift ? `<small class="p-gift">+ ${T.gift(rm(g.gift))}</small>` : "") : g.voucher ? `<small>${T.voucher}</small> ${rm(g.voucher)}` : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
+  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small class="p-fuelrow">${fuelPill(g.fuel, T.fuel[g.fuel] || esc(g.fuel))}${!van && minColour(g) ? `<span class="p-fnote">${T.mustColour(rm(minColour(g)))}</span>` : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) + "*" + (g.gift ? `<small class="p-gift">+ ${T.gift(rm(g.gift))}</small>` : "") : g.voucher ? `<small>${T.voucher}</small> ${rm(g.voucher)}` : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
 };
 // nota "asas kiraan" untuk satu model (dipapar di sebelah nama model)
 const calcNote = (lang, m, ctx) => {
