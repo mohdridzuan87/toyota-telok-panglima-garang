@@ -191,10 +191,6 @@ main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
 .p-fuel.f-ev{background:linear-gradient(90deg,#0b5f46,#0f7a5a)}
 .p-fnote{font-size:11px;font-weight:500;color:var(--grey)}
 
-/* butang Home (Wan 2 Dis 2026): ganti logo Toyota & "Wan Jasni". Desktop = paling kiri baris atas; mobile (<=960px) = paling kiri baris kedua */
+/* butang Home (Wan 2 Dis 2026): ganti logo Toyota & "Wan Jasni". Desktop & mobile = paling kiri baris atas (Wan: mobile pun baris pertama) */
 .p-top .p-nav a.p-nhome{display:none}
-@media (max-width:960px){
-  .p-top a.p-hhome{display:none}
-  .p-top .p-nav{justify-content:flex-start;padding-left:4px}
-  .p-top .p-nav a.p-nhome{display:inline-flex}
-}
+.p-top a.p-hhome{margin-right:auto}
