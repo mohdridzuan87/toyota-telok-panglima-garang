@@ -42,10 +42,16 @@ jobs:
           fetch-depth: 0   # perlu sejarah penuh untuk tahu bila gaya terakhir ditukar
       - name: Tentukan gaya
         id: pilih
+        env:
+          GAYA_PILIHAN: ${{ inputs.gaya }}   # jangan tampal input terus dalam skrip
         run: |
           cur=$(sed -n 's/^window.SITE_THEME = "\(.*\)";/\1/p' site-config.js)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "gaya=${{ inputs.gaya }}" >> "$GITHUB_OUTPUT"
+            case "$GAYA_PILIHAN" in
+              asal|stripe|apple) ;;
+              *) echo "::error::Gaya tak dikenali"; exit 1 ;;
+            esac
+            echo "gaya=$GAYA_PILIHAN" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           last=$(git log -1 --format=%ct -- site-config.js)
