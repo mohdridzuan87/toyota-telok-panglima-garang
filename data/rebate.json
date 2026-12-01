@@ -29,10 +29,10 @@
   },
   {
    "title": "NEW YARIS",
-   "amount": 7500,
+   "amount": 5000,
    "kind": "upto",
    "label": "Promo worth up to",
-   "extra": "",
+   "extra": "Rebate RM5,000 + Aerokit percuma bernilai RM2,500",
    "note": ""
   },
   {
@@ -166,6 +166,14 @@
   {
    "title": "HIACE",
    "amount": 3100,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "Service Voucher",
+   "note": ""
+  },
+  {
+   "title": "HIACE SLWB",
+   "amount": 3700,
    "kind": "upto",
    "label": "Promo worth up to",
    "extra": "Service Voucher",

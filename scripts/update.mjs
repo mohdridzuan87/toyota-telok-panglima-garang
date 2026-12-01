@@ -12,6 +12,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { promoMonth } from "./promo-month.mjs";
+import { promoOverride, VOUCHER } from "./promo-override.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.toyota.com.my";
@@ -89,6 +90,7 @@ for (const l of tiles) {
   let amount = rmNum(l.discountAmount);
   // Toyota kadang letak nilai promo dalam ruang ansuran (cth. NEW YARIS, Dis 2026). "Service Voucher" (Hiace) bukan potongan harga.
   if (!amount && !/voucher/i.test(l.discountAmount || "") && /worth|promo from/i.test(l.installmentsLabel || "")) amount = rmNum(l.installmentsAmount);
+  { const ov = promoOverride(l.title, amount); if (ov) amount = ov.cash; }
   const cash = [...String(l.conditionsText || "").matchAll(/RM\s?([\d,]+)\s*(?:cash\s*)?rebate/gi)].map(x => +x[1].replace(/,/g, ""));
   if (cash.length) amount = Math.max(...cash);
   if (amount || !rebateTiles.has(normT(l.title))) rebateTiles.set(normT(l.title), amount); // jubin kosong tak padam nilai
@@ -352,7 +354,7 @@ const out = {
   models: await Promise.all([...models.values()].sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99)).map(async m => {
     const cutFile = path.join(ROOT, "img", "cut", m.id + ".webp");
     if (!existsSync(cutFile)) await exploreCut(m, cutFile); // gambar potongan rasmi Toyota (explore thumbnail) jika ada
-    const grades = [...m.grades.values()].sort((a, b) => a.price - b.price).map(g => ({ name: g.name, fuel: g.fuel, price: g.price, rebate: g.rebate || 0, cols: g.cols || [] }));
+    const grades = [...m.grades.values()].sort((a, b) => a.price - b.price).map(g => ({ name: g.name, fuel: g.fuel, price: g.price, rebate: g.rebate || 0, ...(VOUCHER[m.id] ? { voucher: VOUCHER[m.id] } : {}), cols: g.cols || [] }));
     const firstImg = (grades.flatMap(g => g.cols).find(c => c.img) || {}).img || (await image(m.img)) || "";
     return { id: m.id, name: m.name, type: m.type, url: m.url, cut: existsSync(cutFile) ? "img/cut/" + m.id + ".webp" : firstImg, grades };
   }))

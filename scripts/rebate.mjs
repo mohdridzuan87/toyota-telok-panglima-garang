@@ -5,6 +5,7 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promoMonth } from "./promo-month.mjs";
+import { promoOverride, EXTRA_TILES } from "./promo-override.mjs";
 
 const PROMO = "https://www.toyota.com.my/en/promotions/monthly-promo.html";
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "rebate.json");
@@ -25,6 +26,8 @@ for (const l of lists) {
   if (!amount && /worth/i.test(l.installmentsLabel || "")) { // cth. Hiace: nilai + "Service Voucher"
     amount = rmNum(l.installmentsAmount); label = clean(l.installmentsLabel); extra = clean(l.discountAmount);
   }
+  const ov = promoOverride(title, amount); // jubin gabungan rebate + hadiah: guna rebate tunai sahaja
+  if (ov) { amount = ov.cash; extra = ov.extra; }
   if (!title || !amount || seen.has(title)) continue;
   if (!/worth up to|^promo from$/i.test(label)) throw new Error(`Label promosi tak dikenali untuk ${title}: "${label}"`);
   if (amount < 500 || amount > 60000) throw new Error(`Nilai promosi pelik untuk ${title}: ${amount}`);
@@ -32,6 +35,7 @@ for (const l of lists) {
   // label Toyota berbeza ikut model: "Promo worth up to" atau "Promo from" (Hilux)
   tiles.push({ title, amount, kind: /from/i.test(label) ? "from" : "upto", label, extra, note: clean(l.conditionsText) });
 }
+for (const t of EXTRA_TILES) if (!seen.has(t.title)) tiles.push(t);
 if (!month || tiles.length < 5) throw new Error(`Promosi tak lengkap (bulan "${month}", ${tiles.length} jubin); data lama dikekalkan.`);
 
 const checkedAt = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
