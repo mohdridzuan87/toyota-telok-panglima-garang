@@ -194,3 +194,7 @@ main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
 /* butang Home (Wan 2 Dis 2026): ganti logo Toyota & "Wan Jasni". Desktop & mobile = paling kiri baris atas (Wan: mobile pun baris pertama) */
 .p-top .p-nav a.p-nhome{display:none}
 .p-top a.p-hhome{margin-right:auto}
+
+/* Wan 2 Dis 2026: pautan "Click to View Image" di bawah nama model (halaman senarai harga) */
+.p-mhead .p-viewimg{flex:0 0 100%;margin:-6px 0 0;font-size:14px;font-weight:600;color:#eb0a1e;text-decoration:none}
+.p-mhead .p-viewimg:hover{text-decoration:underline}
