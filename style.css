@@ -673,3 +673,5 @@ html body .top .nav a.nav-home{display:none}
 .vhero-wan{height:var(--ph)}
 .vhero-t{inset:auto auto 0 calc(var(--ph)*.75 + 6px);right:auto;align-items:flex-start;text-align:left;padding:0 0 clamp(18px,3vh,32px) 0;justify-content:flex-end}
 @media (max-width:760px){.vhero{--vh-h:min(82svh,720px);--ph:calc(var(--vh-h)*.3)}.vhero-t{padding:0 0 16px 0}}
+/* Wan 2 Dis 16:13: jarak gambar-tulisan 3px */
+.vhero-t{left:calc(var(--ph)*.75 + 3px)}
