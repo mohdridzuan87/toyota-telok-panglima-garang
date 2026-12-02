@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=pose2">
+<link rel="stylesheet" href="../style.css?v=rot1">
 <link rel="stylesheet" href="../theme-stripe.css?v=ios1">
 <link rel="stylesheet" href="../theme-apple.css?v=ios1">
 <link rel="stylesheet" href="/search.css?v=2tvkk0">
@@ -106,10 +106,8 @@
 <main>
 <!-- HERO -->
 <section class="vhero" aria-label="Wan Jasni, Toyota Sales Advisor">
-  <video class="vhero-vid" autoplay muted loop playsinline preload="auto" poster="../img/hero/gr-yaris-hero.webp?v=4" aria-hidden="true">
-    <source src="../img/hero/gr-yaris-hero-m.mp4?v=5" type="video/mp4" media="(max-width: 760px)">
-    <source src="../img/hero/gr-yaris-hero.mp4?v=5" type="video/mp4">
-  </video>
+  <video class="vhero-vid" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <script class="vhero-pick">(function(){var P="../img/hero/",L=[["gr-yaris","?v=5","?v=4"],["gr-corolla","?v=1","?v=1"]],E=Date.UTC(2026,11,2)/864e5,d=Math.floor((Date.now()+288e5)/864e5)-E,i=Math.floor(d/2),q=/[?&]hero=([0-9]+)/.exec(location.search);i=q?+q[1]:i;i=((i%L.length)+L.length)%L.length;var k=L[i],v=document.querySelector(".vhero-vid");v.poster=P+k[0]+"-hero.webp"+k[2];[[k[0]+"-hero-m.mp4","(max-width: 760px)"],[k[0]+"-hero.mp4",""]].forEach(function(s){var e=document.createElement("source");e.src=P+s[0]+k[1];e.type="video/mp4";if(s[1])e.media=s[1];v.appendChild(e)});v.load()})()</script>
   <script class="vhero-rm">(function(){var v=document.querySelector(".vhero-vid");if(!v)return;v.muted=true;v.defaultMuted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}go();v.addEventListener("loadedmetadata",go);v.addEventListener("canplay",go);document.addEventListener("visibilitychange",function(){if(!document.hidden)go()});["touchstart","click","scroll"].forEach(function(e){addEventListener(e,function(){if(v.paused)go()},{passive:true,once:true})})})()</script>
   <div class="vhero-shade" aria-hidden="true"></div>
   <div class="vhero-in">
