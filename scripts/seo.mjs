@@ -494,7 +494,7 @@ ${switchBar(lang)}
 </section>
 ${D.models.map(m => `<section id="${m.id}">
   <div class="p-mhead"><h2><a href="${urlOf(lang, m.id)}">Toyota ${esc(m.name)} ›</a></h2>
-    <a class="p-viewimg" href="/pricelist/?model=${m.id}${lang === "ms" ? "&amp;lang=bm" : ""}">↑ Click to View Image</a>
+    <a class="p-viewimg" href="${urlOf(lang, m.id)}">↑ Click to View Image</a>
     ${calcNote(lang, m, ctx)}</div>
   ${priceTable(lang, m, "Toyota " + m.name)}
 </section>`).join("\n")}
