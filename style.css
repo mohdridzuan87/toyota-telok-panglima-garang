@@ -677,4 +677,6 @@ html body .top .nav a.nav-home{display:none}
 .vhero-t{left:calc(var(--ph)*.75 + 3px)}
 /* Wan 2 Dis 16:17: tablet lipat/skrin hampir segi empat - logo GR YARIS di kanan atas video jangan terpotong */
 @media (max-aspect-ratio:8/5){.vhero-vid{object-position:90% 50%}}
-@media (max-aspect-ratio:3/4){.vhero-vid{object-position:97% 50%}}
+@media (max-aspect-ratio:3/4){.vhero-vid{object-position:50% 50%}}
+/* Wan 2 Dis 16:25: iPhone nampak kereta - hero telefon lebih rendah (video kurang dipotong), kereta di tengah */
+@media (max-width:760px){.vhero{--vh-h:min(54svh,460px);height:var(--vh-h);min-height:380px}.vhero-vid{object-position:50% 50%}.vhero-t{padding-bottom:12px}}
