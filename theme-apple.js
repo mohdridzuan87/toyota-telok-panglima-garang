@@ -36,7 +36,7 @@
 
   const imgs = [...sec.querySelectorAll(".ap-stage img")], dots = [...sec.querySelectorAll(".ap-dots button")];
   const glow = sec.querySelector(".ap-glow"), lbl = sec.querySelector("#apCol"), stage = sec.querySelector(".ap-stage");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false;
   let cur = -1;
   const setCol = i => {
     if (i === cur) return; cur = i;

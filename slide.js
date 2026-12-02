@@ -4,7 +4,7 @@
 (() => {
   const root = document.documentElement;
   if (!root.matches(".theme-stripe,.theme-apple,.theme-racing")) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  
   // ambil selepas skrip tema lain menambah seksyen (Apple "Lihat lebih dekat", jalur petikan Racing)
   const items = [...document.querySelectorAll("main > section")]
     .filter(s => !s.matches(".hero, .vhero, .marquee"))

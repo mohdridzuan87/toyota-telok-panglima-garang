@@ -265,7 +265,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .float-wa svg{width:28px;height:28px;fill:#fff}
 
 /* kesan skrol: GSAP ScrollTrigger (motion.js); tanpa JS laman kekal statik */
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .w>span{display:inline-block;will-change:transform}
 .scroll-progress{position:fixed;left:0;right:0;top:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;z-index:70;pointer-events:none}
@@ -315,7 +314,7 @@ html.theme-stripe .hero-bg{display:none}
 .mq-item:hover{transform:translateY(-3px)}
 .mq-item img{display:block;height:54px;width:150px;object-fit:contain;object-position:50% 100%}
 .mq-item span{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.marquee{overflow-x:auto}}
+/* Wan 2 Dis: marquee 20 model kekal bergerak (iPhone Reduce Motion sebelum ini hentikan) */
 
 /* butang TikTok (tema TikTok): ikon sahaja, klik terus ke akaun @wan.jasni */
 .btn-tt{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:12px;background:#000;border:1px solid #2a2a2e;transition:transform .2s,border-color .2s}
@@ -455,7 +454,6 @@ html.theme-apple .quiz.jodoh{--jd-card:#fff;--jd-line:var(--a-line);--jd-text:va
   .quiz.jodoh .opts button{min-height:128px;font-size:14px}
   .quiz.jodoh .opts button:last-child:nth-child(odd){grid-column:1/-1}
 }
-@media (prefers-reduced-motion:reduce){.quiz.jodoh *,.jd-res *,.jd-match,.jd-pulse{animation:none!important;transition:none!important}}
 /* Kad keputusan sentiasa gelap: teks putih dalam semua tema (tema Apple/Stripe tukar warna teks seksyen kepada gelap) */
 html.theme-apple .pick,html.theme-stripe .pick{color:#f5f5f7}
 
@@ -570,7 +568,6 @@ html.theme-apple .top .nav a[href="#kalkulator"],html.theme-stripe .top .nav a[h
 html.theme-apple .tabs .tab-car,html.theme-stripe .tabs .tab-car,html.theme-racing .tabs .tab-car{background:none}
 html.theme-apple .tabs .tab-car img,html.theme-stripe .tabs .tab-car img,html.theme-racing .tabs .tab-car img{opacity:1}
 @media (max-width:620px){.tabs .tab-car{width:124px;height:52px;margin-bottom:8px}}
-@media (prefers-reduced-motion:reduce){.tabs .tab-car img{transition:none}}
 /* butang WhatsApp sama tinggi dengan Waze & Google Maps di seksyen Lokasi */
 #lokasi .hero-cta .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
 #lokasi .hero-cta .btn-wa{padding-top:12px;padding-bottom:12px;padding-left:22px;padding-right:22px}
@@ -598,7 +595,7 @@ html .calc-out .btn .ico{flex:none}
 .mq-wh{position:absolute;display:block;border-radius:50%;background-repeat:no-repeat;animation:mqwh 1s linear infinite;will-change:transform}
 @keyframes mqwh{to{transform:rotate(-360deg)}}
 .marquee:hover .mq-wh,.marquee:focus-within .mq-wh{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.mq-wh{animation:none}}
+/* roda berputar kekal */
 html.theme-stripe .mq-item .mq-car{filter:grayscale(1) contrast(1.05);opacity:.7;transition:filter .3s,opacity .3s}
 html.theme-stripe .mq-item .mq-car img{filter:none;opacity:1}
 html.theme-stripe .mq-item:hover .mq-car{filter:none;opacity:1}

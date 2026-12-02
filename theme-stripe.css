@@ -41,8 +41,6 @@ html.theme-stripe .wave-in{position:absolute;inset:-30%;
     linear-gradient(120deg,#ff4d3d,#ffb347);
   filter:saturate(1.1);animation:wave 18s ease-in-out infinite alternate}
 @keyframes wave{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(-6%,4%) rotate(8deg) scale(1.08)}100%{transform:translate(5%,-3%) rotate(-6deg) scale(1.04)}}
-@media (prefers-reduced-motion:reduce){html.theme-stripe .wave-in{animation:none}
-}
 html.theme-stripe .hero-grid{position:relative;z-index:1;padding-top:360px}
 @media (max-width:620px){html.theme-stripe .hero-grid{padding-top:330px}
 }

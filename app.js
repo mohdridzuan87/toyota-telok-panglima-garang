@@ -383,7 +383,7 @@ Insurans: masuk dalam loan (±${i})`,
   const A = {};
   /* "Cari Jodoh": satu soalan satu skrin -> saat mencari -> keputusan. Tanpa JS, ketiga-tiga soalan kekal dipaparkan. */
   const quiz = $("quiz"), pick = $("pick"), QS = [...quiz.querySelectorAll(".q")];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = false; /* iOS Reduce Motion tidak lagi hentikan animasi (Wan 2 Dis 2026) */
   const ICON = {
     "pax-2": '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M17.5 14c2.1.3 3.5 2 3.5 4.3"/>',
     "pax-5": '<circle cx="7" cy="6.5" r="2.6"/><circle cx="17" cy="6.5" r="2.6"/><circle cx="12" cy="13" r="2"/><path d="M2.5 17c0-3 2-5 4.5-5 1.2 0 2.2.4 3 1.1M21.5 17c0-3-2-5-4.5-5-1.2 0-2.2.4-3 1.1M8.5 20.5c0-2.2 1.5-3.8 3.5-3.8s3.5 1.6 3.5 3.8"/>',

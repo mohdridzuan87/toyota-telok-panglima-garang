@@ -181,10 +181,6 @@ html.theme-apple .ap-cta{justify-self:end}
   html.theme-apple .ap-cta{justify-self:center}
   html.theme-apple .ap-stage{width:100vw}
 }
-@media (prefers-reduced-motion:reduce){
-  html.theme-apple .hero-car,html.theme-apple .hero-copy>*{animation:none}
-  html.theme-apple .ap-stage img{transition:none}
-}
 /* gambar warna di kad model: larutkan latar putih ke kad kelabu */
 html.theme-apple .stage-car{mix-blend-mode:multiply}
 html.theme-apple .stage-car img{filter:none}

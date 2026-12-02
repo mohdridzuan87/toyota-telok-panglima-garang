@@ -32,7 +32,7 @@
 
   // Tema Apple: kereta hero membesar & naik sedikit ikut skrol (ala halaman produk apple.com)
   const car = root.classList.contains("theme-apple") && document.querySelector(".hero-car img");
-  if (car && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (car && true) {
     let tick = 0;
     const zoom = () => { tick = 0; const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.9)));
       car.style.transform = `translateY(${(p * -24).toFixed(1)}px) scale(${(1 + p * 0.12).toFixed(3)})`; car.style.opacity = String(1 - p * 0.35); };

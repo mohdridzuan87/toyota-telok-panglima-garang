@@ -29,7 +29,7 @@
   };
 
   const mm = gsap.matchMedia();
-  mm.add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 981px)" }, ctx => {
+  mm.add({ motion: "(min-width: 0px)", desktop: "(min-width: 981px)" }, ctx => {
     const { motion, desktop } = ctx.conditions;
     if (!motion) return;
 
