@@ -655,3 +655,21 @@ html body .top .nav a.nav-home{display:none}
 .vh-name{font-weight:700;font-size:clamp(78px,13vw,200px)}
 .vh-role{font-weight:600;margin-top:.18em}
 .vh-loc{font-weight:600;margin-top:.2em}
+/* Wan 2 Dis 16:10: tulisan di tengah bahagian bawah video */
+.vhero-t{justify-content:flex-end;padding-bottom:clamp(36px,7vh,72px)}
+@media (max-width:760px){.vhero-t{padding-bottom:calc(30% + 14px)}}
+.vhero{height:min(calc(100svh - 72px),880px)}
+@media (max-width:760px){.vhero{height:min(82svh,720px)}.vhero-t{padding-bottom:calc(min(82svh,720px)*.3 + 12px)}}
+/* Wan 2 Dis 16:10: semua font hero video kecil 30% */
+.vh-name{font-size:clamp(55px,9.1vw,140px)}
+.vh-role{font-size:clamp(21px,3.08vw,46px)}
+.vh-loc{font-size:clamp(17px,2.24vw,34px)}
+@media (max-width:760px){.vh-role{font-size:clamp(15px,4.48vw,24px)}.vh-loc{font-size:clamp(13px,3.5vw,20px)}}
+/* Wan 2 Dis 16:11: tulisan paling bawah, sebelah gambar Wan */
+.vhero-t{padding-bottom:clamp(18px,3vh,32px)}
+@media (max-width:760px){.vhero-t{padding:0 8px 16px calc(min(82svh,720px)*.3*.75 + 4px)}.vh-name{font-size:clamp(40px,12vw,56px)}}
+/* Wan 2 Dis 16:12: tulisan rapat betul-betul di sebelah kanan gambar Wan */
+.vhero{--vh-h:min(calc(100svh - 72px),880px);--ph:min(calc(var(--vh-h)*.44),360px)}
+.vhero-wan{height:var(--ph)}
+.vhero-t{inset:auto auto 0 calc(var(--ph)*.75 + 6px);right:auto;align-items:flex-start;text-align:left;padding:0 0 clamp(18px,3vh,32px) 0;justify-content:flex-end}
+@media (max-width:760px){.vhero{--vh-h:min(82svh,720px);--ph:calc(var(--vh-h)*.3)}.vhero-t{padding:0 0 16px 0}}
