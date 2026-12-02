@@ -1,4 +1,4 @@
-// Promosi bulanan Toyota Malaysia untuk halaman /rebate/: tulis data/rebate.json.
+﻿// Promosi bulanan Toyota Malaysia untuk halaman /rebate/: tulis data/rebate.json.
 // Angka & syarat disalin ikut jubin di laman rasmi (Toyota menulisnya "Promo worth up to", bukan semestinya rebate tunai).
 // Dijalankan update.yml sebelum scripts/update.mjs. Gagal = data lama dikekalkan dan skrip keluar dengan ralat.
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
@@ -30,7 +30,7 @@ for (const l of lists) {
   if (ov) { amount = ov.cash; extra = ov.extra; }
   if (!title || !amount || seen.has(title)) continue;
   if (!/worth up to|^promo from$/i.test(label)) throw new Error(`Label promosi tak dikenali untuk ${title}: "${label}"`);
-  if (amount < 500 || amount > 60000) throw new Error(`Nilai promosi pelik untuk ${title}: ${amount}`);
+  if (amount < 500 || amount > 100000) throw new Error(`Nilai promosi pelik untuk ${title}: ${amount}`);
   seen.add(title);
   // label Toyota berbeza ikut model: "Promo worth up to" atau "Promo from" (Hilux)
   tiles.push({ title, amount, kind: /from/i.test(label) ? "from" : "upto", label, extra, note: clean(l.conditionsText) });

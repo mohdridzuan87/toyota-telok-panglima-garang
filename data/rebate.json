@@ -1,6 +1,6 @@
 {
  "month": "December 2026",
- "checkedAt": "2026-12-01",
+ "checkedAt": "2026-12-02",
  "source": "https://www.toyota.com.my/en/promotions/monthly-promo.html",
  "tiles": [
   {
@@ -84,6 +84,14 @@
    "note": "Contact your nearest Toyota dealer for details."
   },
   {
+   "title": "ALL-NEW HILUX BEV",
+   "amount": 80000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
    "title": "ALL-NEW YARIS CROSS HYBRID ELECTRIC",
    "amount": 4000,
    "kind": "upto",
@@ -158,6 +166,14 @@
   {
    "title": "CAMRY HEV",
    "amount": 12000,
+   "kind": "upto",
+   "label": "Promo worth up to",
+   "extra": "",
+   "note": ""
+  },
+  {
+   "title": "ALL-NEW bZ4X",
+   "amount": 40000,
    "kind": "upto",
    "label": "Promo worth up to",
    "extra": "",
