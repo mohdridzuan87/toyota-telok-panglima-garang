@@ -80,8 +80,8 @@ h3{font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing
   linear-gradient(115deg,transparent 0 58%,rgba(255,255,255,.04) 58% 62%,transparent 62%),
   linear-gradient(180deg,#0b0b0c,#141417)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center}
-.hero h1{font-family:var(--fd);font-weight:700;font-size:clamp(42px,7.4vw,86px);line-height:1;letter-spacing:-.025em}
-.hero h1 span{display:block;font-weight:400;font-size:.52em;letter-spacing:.02em;color:#d7d7dc;margin-top:10px}
+.hero .hero-h{font-family:var(--fd);font-weight:700;font-size:clamp(42px,7.4vw,86px);line-height:1;letter-spacing:-.025em}
+.hero .hero-h span{display:block;font-weight:400;font-size:.52em;letter-spacing:.02em;color:#d7d7dc;margin-top:10px}
 .lead{margin-top:22px;color:#c4c4cb;max-width:520px;font-size:16px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .sa-card{display:flex;align-items:center;gap:14px;margin-top:32px;padding:12px 18px 12px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);width:max-content;max-width:100%}
@@ -279,9 +279,9 @@ html.gsap body{background:var(--ink)}
 
 /* teks tebal bergradien ala apple.com (merah Toyota -> oren -> amber; versi lebih gelap di latar cerah) */
 :root{--grad-dark:linear-gradient(90deg,#ff3b47 0%,#ff7a1a 55%,#ffc25c 100%);--grad-light:linear-gradient(90deg,#c4001a 0%,#e43a0c 55%,#ee7400 100%)}
-.hero h1,.sec h2 b,.price,.big #rMonthly,.stage-head h3,.pick-empty h3,.pick-res h3,.check-card h3,.step-detail .num,.step-detail h3{--g:var(--grad-light);background-image:var(--g);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.hero h1,.dark h2 b,.calc-out .big #rMonthly,.pick h3,.step-detail .num,.step-detail h3{--g:var(--grad-dark)}
-.hero h1 span{background:none;-webkit-text-fill-color:#d7d7dc;color:#d7d7dc}
+.hero .hero-h,.sec h2 b,.price,.big #rMonthly,.stage-head h3,.pick-empty h3,.pick-res h3,.check-card h3,.step-detail .num,.step-detail h3{--g:var(--grad-light);background-image:var(--g);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero .hero-h,.dark h2 b,.calc-out .big #rMonthly,.pick h3,.step-detail .num,.step-detail h3{--g:var(--grad-dark)}
+.hero .hero-h span{background:none;-webkit-text-fill-color:#d7d7dc;color:#d7d7dc}
 /* tajuk yang dipecah perkataan (animasi): gradien diletak pada setiap perkataan, dijajar supaya bersambung sepanjang frasa */
 .sec h2 b.split{background-image:none}
 .sec h2 b .w>span{background-image:var(--g);background-repeat:no-repeat;background-size:var(--gw,100%) 100%;background-position:var(--gx,0) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
@@ -617,3 +617,41 @@ html body .top .nav a.nav-home{display:none}
   html:not(.theme-racing) body .top .nav a[href="#kalkulator"]{--hin:#161618;--hb:var(--td-b);border-color:transparent;background:var(--hb),linear-gradient(var(--hin),var(--hin)) padding-box,var(--hb) border-box;-webkit-background-clip:text,padding-box,border-box;background-clip:text,padding-box,border-box;-webkit-text-fill-color:transparent;font-weight:800}
   html.theme-apple body .top .nav a[href="#kalkulator"],html.theme-stripe body .top .nav a[href="#kalkulator"]{--hin:#fff;--hb:var(--hb-pr)}
 }
+
+/* HERO VIDEO (Wan 2 Dis 2026, ilham charlesleclerc.com): video GR Yaris penuh (Toyota Malaysia), foto kecil Wan di kiri depan, tajuk 3 baris */
+.vhero{position:relative;height:min(100svh,880px);min-height:520px;overflow:hidden;background:#000;color:#fff}
+.vhero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vhero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.3) 100%),linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 50%)}
+.vhero-in{position:relative;height:100%;max-width:1240px;margin:0 auto;padding:0 32px;display:flex;align-items:flex-end;gap:clamp(12px,3vw,40px)}
+.vhero-wan{display:block;height:min(44%,360px);width:auto;flex:none;filter:drop-shadow(0 12px 32px rgba(0,0,0,.55))}
+.vhero-t{margin:0 0 clamp(36px,9vh,110px);display:flex;flex-direction:column;font-family:"League Gothic","Oswald","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.01em;color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.5)}
+.vhero-t span{display:block}
+.vh-name{font-size:clamp(68px,11.5vw,176px)}
+.vh-role{font-size:clamp(30px,4.4vw,66px);margin-top:.12em}
+.vh-loc{font-size:clamp(24px,3.2vw,48px);margin-top:.14em;color:#ff4d4d}
+@media (max-width:760px){
+  .vhero{height:min(82svh,720px);min-height:460px}
+  .vhero-in{padding:0 14px;gap:8px}
+  .vhero-wan{height:30%}
+  .vhero-t{margin-bottom:34px}
+  .vh-name{font-size:clamp(50px,15vw,84px)}
+  .vh-role{font-size:clamp(22px,6.4vw,34px)}
+  .vh-loc{font-size:clamp(18px,5vw,28px)}
+}
+/* hero video sudah ada nama + gambar: sorok logo Toyota lama di hero bawah */
+.vhero~.hero .hero-logo{display:none}
+/* Wan 2 Dis: gambar lebih kecil (kiri bawah), 3 baris tajuk di tengah-tengah video */
+.vhero-in{display:block}
+.vhero-wan{position:absolute;left:32px;bottom:0;z-index:1;height:min(34%,280px)}
+.vhero-t{position:absolute;inset:0;z-index:2;margin:0;align-items:center;justify-content:center;text-align:center;padding:0 16px}
+.vhero-shade{background:radial-gradient(ellipse at center,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.35) 100%),linear-gradient(0deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 40%)}
+@media (max-width:760px){.vhero-wan{left:12px;height:24%}}
+/* Wan 2 Dis 16:06: gambar besar semula, rapat ke kiri sekali skrin */
+.vhero-in{position:static}
+.vhero-wan{left:0;height:min(44%,360px)}
+@media (max-width:760px){.vhero-wan{left:0;height:30%}}
+/* Wan 2 Dis 16:07: font ala charlesleclerc.com (LeclercSans/Coign berlesen) -> Big Shoulders Display (Google Fonts, percuma) */
+.vhero-t{font-family:"Big Shoulders Display","League Gothic","Arial Narrow",sans-serif;line-height:.86;letter-spacing:0}
+.vh-name{font-weight:700;font-size:clamp(78px,13vw,200px)}
+.vh-role{font-weight:600;margin-top:.18em}
+.vh-loc{font-weight:600;margin-top:.2em}

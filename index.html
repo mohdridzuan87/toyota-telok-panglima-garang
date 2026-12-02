@@ -28,9 +28,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=meae5z">
-<link rel="stylesheet" href="theme-stripe.css?v=2">
-<link rel="stylesheet" href="theme-apple.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=vh5">
+<link rel="stylesheet" href="theme-stripe.css?v=vh1">
+<link rel="stylesheet" href="theme-apple.css?v=vh1">
 <link rel="stylesheet" href="/search.css?v=2tvkk0">
 <script src="site-config.js?v=1795624103"></script>
 <script>(function(){var t=window.SITE_THEME||"asal";try{var q=new URLSearchParams(location.search).get("gaya");var ok={asal:1,stripe:1,apple:1};if(ok[q])sessionStorage.setItem("gaya",q);var s=sessionStorage.getItem("gaya");if(ok[s])t=s;else sessionStorage.removeItem("gaya");}catch(e){}if(t!=="asal"&&ok[t])document.documentElement.classList.add("theme-"+t);})();</script>
@@ -154,15 +155,26 @@
 
 <main>
 <!-- HERO -->
+<section class="vhero" aria-label="Wan Jasni, Toyota Sales Advisor">
+  <video class="vhero-vid" autoplay muted loop playsinline preload="metadata" poster="img/hero/gr-yaris-hero.webp" aria-hidden="true">
+    <source src="img/hero/gr-yaris-hero-720.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="img/hero/gr-yaris-hero.mp4" type="video/mp4">
+  </video>
+  <script class="vhero-rm">if(matchMedia("(prefers-reduced-motion: reduce)").matches){var v=document.currentScript.previousElementSibling;v.removeAttribute("autoplay");v.pause()}</script>
+  <div class="vhero-shade" aria-hidden="true"></div>
+  <div class="vhero-in">
+    <img class="vhero-wan" src="img/wan-hero.webp" alt="Wan Jasni" width="300" height="400" fetchpriority="high">
+    <h1 class="vhero-t"><span class="vh-name">Wan Jasni</span><span class="vh-role">Toyota Sales Advisor</span><span class="vh-loc">Telok Panglima Garang</span></h1>
+  </div>
+</section>
 <section class="hero">
   <img class="hero-logo" src="img/toyota-emblem.svg" alt="Toyota" width="76" height="49">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wave" aria-hidden="true"><div class="wave-in"></div></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <figure class="hero-wan"><img src="img/wan-hero-full.webp" alt="Wan Jasni, Sales Advisor Toyota di Telok Panglima Garang" width="720" height="1153" fetchpriority="high"></figure>
       <p class="eyebrow light">Sales Advisor Toyota · Panglima City Motor</p>
-      <h1>TOYOTA<br><span>TELOK PANGLIMA GARANG</span></h1>
+      <h2 class="hero-h">TOYOTA<br><span>TELOK PANGLIMA GARANG</span></h2>
       <p class="lead">Semua pasal Toyota ada kat sini: harga, kira loan, dan model mana yang sesuai dengan awak. Dah jumpa yang berkenan? WhatsApp je Wan Jasni untuk harga terkini, rebate bulan ni dan stok warna.</p>
       <div class="hero-cta">
         <a class="btn btn-red" href="#kalkulator">Kira ansuran</a>
@@ -451,9 +463,9 @@
 <script src="theme-stripe.js?v=2"></script>
 <script src="theme-apple.js?v=1"></script>
 <script src="/search.js?v=1rpbty7" defer></script>
-<script src="slide.js?v=1"></script>
+<script src="slide.js?v=vh1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="motion.js?v=15" defer></script>
+<script src="motion.js?v=vh1" defer></script>
 </body>
 </html>

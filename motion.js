@@ -47,7 +47,7 @@
     ScrollTrigger.config({ ignoreMobileResize: true });
     const all = [...document.querySelectorAll("main > section, footer.foot")];
     all.forEach((s, i) => { s.classList.add("panel"); s.style.zIndex = String(i + 1); });
-    const panels = all.filter(s => !s.classList.contains("trust") && !s.classList.contains("marquee")); // jalur trust terlalu nipis untuk dipin; ia meluncur bersama
+    const panels = all.filter(s => !s.classList.contains("trust") && !s.classList.contains("marquee") && !s.classList.contains("vhero")); // jalur trust terlalu nipis untuk dipin; ia meluncur bersama
     // Tinggi sebenar kandungan (bukan tinggi tetap yang GSAP letak semasa dipin)
     const contentH = p => Math.max(p.scrollHeight, [...p.children].reduce((a, c) => a + c.offsetHeight, 0));
     // Bila kandungan halaman berubah tinggi (buka jawapan FAQ, keputusan kuiz, langkah lain), kira semula pin:
@@ -73,7 +73,7 @@
 
     /* Halaman meluncur MENDATAR ikut skrol (Wan, 25 Nov 2026): berselang kiri->kanan, kanan->kiri.
        Setiap halaman (kecuali hero & jalur model) masuk dari sisi sambil naik menutup halaman sebelumnya. */
-    all.filter(s => !s.classList.contains("hero") && !s.classList.contains("marquee") && !s.classList.contains("foot")).forEach((s, i) => {
+    all.filter(s => !s.classList.contains("hero") && !s.classList.contains("marquee") && !s.classList.contains("vhero") && !s.classList.contains("foot")).forEach((s, i) => {
       gsap.fromTo(s, { xPercent: i % 2 ? 100 : -100 }, { xPercent: 0, ease: "power2.out",
         scrollTrigger: { trigger: s, start: "top bottom", end: "top 20%", scrub: 0.4, invalidateOnRefresh: true } });
     });

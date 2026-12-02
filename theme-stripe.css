@@ -13,7 +13,7 @@ html.theme-stripe .nav a:hover{color:var(--navy)}
 html.theme-stripe .lang{border-color:var(--line2)}
 html.theme-stripe .lang a{color:var(--slate)}
 html.theme-stripe .lang a[aria-current]{background:var(--navy);color:#fff}
-html.theme-stripe h2,html.theme-stripe .hero h1,html.theme-stripe h3,html.theme-stripe .btn,html.theme-stripe .eyebrow,html.theme-stripe .kicker,html.theme-stripe .lbl,html.theme-stripe .flbl,html.theme-stripe .q-tag,html.theme-stripe .strip b,html.theme-stripe .tabs button b,html.theme-stripe .trust-item strong,html.theme-stripe .progress,html.theme-stripe .step-list button span,html.theme-stripe .specs dt{text-transform:none!important}
+html.theme-stripe h2,html.theme-stripe .hero .hero-h,html.theme-stripe h3,html.theme-stripe .btn,html.theme-stripe .eyebrow,html.theme-stripe .kicker,html.theme-stripe .lbl,html.theme-stripe .flbl,html.theme-stripe .q-tag,html.theme-stripe .strip b,html.theme-stripe .tabs button b,html.theme-stripe .trust-item strong,html.theme-stripe .progress,html.theme-stripe .step-list button span,html.theme-stripe .specs dt{text-transform:none!important}
 html.theme-stripe h2{color:var(--navy)!important;font-weight:650;font-size:clamp(32px,4.6vw,54px);letter-spacing:-.025em;line-height:1.08}
 html.theme-stripe h2 b,html.theme-stripe .dark h2 b{font-weight:700}
 html.theme-stripe .dark h2,html.theme-stripe .dark h2 b{color:var(--navy)}
@@ -46,9 +46,9 @@ html.theme-stripe .wave-in{position:absolute;inset:-30%;
 html.theme-stripe .hero-grid{position:relative;z-index:1;padding-top:360px}
 @media (max-width:620px){html.theme-stripe .hero-grid{padding-top:330px}
 }
-html.theme-stripe .hero h1{font-weight:700;letter-spacing:-.035em;font-size:clamp(46px,7vw,84px)}
-html.theme-stripe .hero h1,html.theme-stripe .hero h1 span{-webkit-text-fill-color:var(--navy)!important;color:var(--navy)!important;background:none!important}
-html.theme-stripe .hero h1 span{font-weight:500;color:var(--slate)!important;-webkit-text-fill-color:var(--slate)!important;font-size:.5em;letter-spacing:-.02em}
+html.theme-stripe .hero .hero-h{font-weight:700;letter-spacing:-.035em;font-size:clamp(46px,7vw,84px)}
+html.theme-stripe .hero .hero-h,html.theme-stripe .hero .hero-h span{-webkit-text-fill-color:var(--navy)!important;color:var(--navy)!important;background:none!important}
+html.theme-stripe .hero .hero-h span{font-weight:500;color:var(--slate)!important;-webkit-text-fill-color:var(--slate)!important;font-size:.5em;letter-spacing:-.02em}
 html.theme-stripe .eyebrow.light{color:var(--accent);text-shadow:none}
 html.theme-stripe .lead{color:var(--slate);font-size:18px}
 html.theme-stripe .hero .btn-ghost{color:var(--accent)!important}

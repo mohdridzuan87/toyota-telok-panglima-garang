@@ -7,7 +7,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // ambil selepas skrip tema lain menambah seksyen (Apple "Lihat lebih dekat", jalur petikan Racing)
   const items = [...document.querySelectorAll("main > section")]
-    .filter(s => !s.matches(".hero, .marquee"))
+    .filter(s => !s.matches(".hero, .vhero, .marquee"))
     .map((el, i) => ({ el, dir: i % 2 ? 1 : -1, done: false })); // genap: dari kiri; ganjil: dari kanan
   if (!items.length) return;
   const ease = t => 1 - Math.pow(1 - t, 3);
