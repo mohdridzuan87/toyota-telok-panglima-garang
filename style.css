@@ -677,3 +677,5 @@ html body .top .nav a.nav-home{display:none}
 @media (max-aspect-ratio:3/4){.vhero-vid{object-position:50% 50%}}
 /* Wan 2 Dis 16:25: iPhone nampak kereta - hero telefon lebih rendah (video kurang dipotong), kereta di tengah */
 @media (max-width:760px){.vhero{--vh-h:min(54svh,460px);height:var(--vh-h);min-height:380px}.vhero-vid{object-position:50% 50%}.vhero-t{padding-bottom:12px}}
+/* Wan 2 Dis 20:45: pose tangan bersilang (gambar baharu nisbah 391x800), tulisan 3px dari gambar */
+.vhero-t{left:calc(var(--ph)*.489 + 3px)}
