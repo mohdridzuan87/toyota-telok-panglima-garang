@@ -30,6 +30,10 @@ const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").re
 const rm = n => "RM" + Math.round(n).toLocaleString("en-MY");
 const minColour = g => g.cols && g.cols.length ? Math.min(...g.cols.map(c => c.p || 0)) : 0; // >0 = semua warna berbayar
 const netPrice = g => Math.max(0, g.price - (g.rebate || 0)); // harga OTR tolak rebate (tanpa warna berbayar)
+// Promo Yaris Cross ikut toyota.com.my (Wan, 3 Dis 2026): bernilai sehingga RM4,000; pilih rebate RM2,000 + service voucher RM2,000, ATAU rebate RM3,500.
+// Harga selepas rebate dan anggaran sebulan dikira dengan pilihan rebate RM3,500 (harga paling rendah).
+const CHOICE = { "yaris-cross": { worth: 4000, rebate: 2000, voucher: 2000, cash: 3500 } };
+const choiceR = c => ({ worth: rm(c.worth), rebate: rm(c.rebate), voucher: rm(c.voucher), cash: rm(c.cash) });
 const monthly = g => { const net = Math.max(0, g.price + minColour(g) - (g.rebate || 0)), loan = net * (1 - DEP / 100); return (loan + loan * RATE / 100 * YEARS) / (YEARS * 12); };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const BM_MONTH = { January: "Januari", February: "Februari", March: "Mac", May: "Mei", June: "Jun", July: "Julai", August: "Ogos", October: "Oktober", December: "Disember" };
@@ -50,6 +54,9 @@ const TXT = {
       ? `Harga on-the-road Toyota ${n} bermula <b>${from}</b> sampai <b>${to}</b> untuk ${count} varian (Semenanjung, tanpa rebate*, semakan ${date}).`
       : `Harga on-the-road Toyota ${n} ialah <b>${from}</b> (Semenanjung, tanpa rebate*, semakan ${date}).`,
     rebLead: (mo, max) => ` Rebate ${mo} sampai <b>${max}*</b>, tertakluk pada terma dan syarat.`,
+    choiceLead: (mo, c) => ` Promo ${mo} bernilai sehingga <b>${c.worth}*</b>: pilih rebate ${c.rebate} + service voucher ${c.voucher}, atau rebate ${c.cash}. Tertakluk pada terma dan syarat.`,
+    choiceAlt: c => `atau rebate ${c.rebate} + service voucher ${c.voucher}`,
+    choiceFaq: (mo, n, c) => `Ada. Promo ${mo} untuk Toyota ${n} bernilai sehingga ${c.worth}: pilih rebate ${c.rebate} + service voucher ${c.voucher}, atau rebate ${c.cash}. Tertakluk pada terma dan syarat.`,
     noRebLead: mo => ` Setakat semakan ini, tiada rebate ${mo} disenaraikan untuk model ni.`,
     fromMonthly: m => ` Anggaran ansuran bermula <b>±${m} sebulan</b>.`,
     h2Price: van => van ? "Harga ikut varian" : "Harga & ansuran ikut varian",
@@ -68,10 +75,10 @@ const TXT = {
     h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.",
     photoAlt: (n, c) => `Toyota ${n} warna ${c}`,
     h2Faq: n => `Soalan pasal Toyota ${n}`,
-    faq: ({ n, y, from, to, count, date, mo, maxReb, minM, minMName, van }) => [
+    faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
       [`Berapa harga Toyota ${n} ${y}?`, count > 1 ? `Harga on-the-road Toyota ${n} dari ${from} sampai ${to} (Semenanjung, tanpa rebate, dah masuk SST, belum masuk insurans), semakan ${date}.` : `Harga on-the-road Toyota ${n} ialah ${from} (Semenanjung, tanpa rebate, dah masuk SST, belum masuk insurans), semakan ${date}.`],
       ...(van ? [] : [[`Berapa ansuran bulanan Toyota ${n}?`, `Anggaran bermula ±${minM} sebulan untuk ${minMName}, dengan deposit ${DEP}%, loan ${YEARS} tahun dan kadar ${RATE.toFixed(2)}% setahun selepas tolak rebate (kalau ada). Belum masuk insurans. Kadar dan kelulusan sebenar ikut bank.`]]),
-      [`Ada rebate untuk Toyota ${n} bulan ni?`, maxReb ? `Ada. Rebate ${mo} untuk Toyota ${n} sampai ${maxReb}, ikut varian dan tertakluk pada terma dan syarat.` : `Setakat semakan ${date}, tiada rebate ${mo} disenaraikan untuk Toyota ${n} di laman Toyota Malaysia. WhatsApp Wan Jasni untuk semak promosi terkini.`],
+      [`Ada rebate untuk Toyota ${n} bulan ni?`, maxReb ? choiceF || `Ada. Rebate ${mo} untuk Toyota ${n} sampai ${maxReb}, ikut varian dan tertakluk pada terma dan syarat.` : `Setakat semakan ${date}, tiada rebate ${mo} disenaraikan untuk Toyota ${n} di laman Toyota Malaysia. WhatsApp Wan Jasni untuk semak promosi terkini.`],
       [`Nak beli Toyota ${n} di Kuala Langat, hubungi siapa?`, `Wan Jasni, Sales Advisor Toyota di Panglima City Motor Sdn Bhd, Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor. WhatsApp 016-331 3607. Wan Jasni cover seluruh Semenanjung Malaysia.`]
     ],
     ctaH: n => `Nak harga penuh Toyota ${n} untuk warna pilihan awak?`, ctaP: "WhatsApp je Wan Jasni. Wan Jasni sediakan pecahan harga, rebate bulan ni dan boleh tolong semak loan dengan bank.",
@@ -101,6 +108,9 @@ const TXT = {
       ? `The Toyota ${n} on-the-road price ranges from <b>${from}</b> to <b>${to}</b> across ${count} variants (Peninsular Malaysia, before rebate*, checked ${date}).`
       : `The Toyota ${n} on-the-road price is <b>${from}</b> (Peninsular Malaysia, before rebate*, checked ${date}).`,
     rebLead: (mo, max) => ` The ${mo} rebate is up to <b>${max}*</b>, subject to terms and conditions.`,
+    choiceLead: (mo, c) => ` The ${mo} promo is worth up to <b>${c.worth}*</b>: choose ${c.rebate} rebate + ${c.voucher} service voucher, or ${c.cash} rebate. Subject to terms and conditions.`,
+    choiceAlt: c => `or ${c.rebate} rebate + ${c.voucher} service voucher`,
+    choiceFaq: (mo, n, c) => `Yes. The ${mo} promo on the Toyota ${n} is worth up to ${c.worth}: choose ${c.rebate} rebate + ${c.voucher} service voucher, or ${c.cash} rebate. Subject to terms and conditions.`,
     noRebLead: mo => ` At the time of checking, no ${mo} rebate is listed for this model.`,
     fromMonthly: m => ` Estimated instalments start at <b>±${m} a month</b>.`,
     h2Price: van => van ? "Prices by variant" : "Prices and instalments by variant",
@@ -119,10 +129,10 @@ const TXT = {
     h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.",
     photoAlt: (n, c) => `Toyota ${n} in ${c}`,
     h2Faq: n => `Toyota ${n} questions`,
-    faq: ({ n, y, from, to, count, date, mo, maxReb, minM, minMName, van }) => [
+    faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
       [`How much is the Toyota ${n} ${y}?`, count > 1 ? `The Toyota ${n} on-the-road price is ${from} to ${to} (Peninsular Malaysia, before rebate, including SST, excluding insurance), checked ${date}.` : `The Toyota ${n} on-the-road price is ${from} (Peninsular Malaysia, before rebate, including SST, excluding insurance), checked ${date}.`],
       ...(van ? [] : [[`What is the monthly instalment for a Toyota ${n}?`, `Estimates start at about ${minM} a month for the ${minMName}, with a ${DEP}% deposit over ${YEARS} years at ${RATE.toFixed(2)}% a year, after rebate (if any). Insurance is not included. The actual rate and approval depend on the bank.`]]),
-      [`Is there a rebate on the Toyota ${n} this month?`, maxReb ? `Yes. The ${mo} rebate on the Toyota ${n} is up to ${maxReb}, depending on the variant and subject to terms and conditions.` : `At the time of checking (${date}), no ${mo} rebate is listed for the Toyota ${n} on the Toyota Malaysia website. Message Wan Jasni for the latest promotions.`],
+      [`Is there a rebate on the Toyota ${n} this month?`, maxReb ? choiceF || `Yes. The ${mo} rebate on the Toyota ${n} is up to ${maxReb}, depending on the variant and subject to terms and conditions.` : `At the time of checking (${date}), no ${mo} rebate is listed for the Toyota ${n} on the Toyota Malaysia website. Message Wan Jasni for the latest promotions.`],
       [`Who can I buy a Toyota ${n} from in Kuala Langat?`, `Wan Jasni, Toyota Sales Advisor at Panglima City Motor Sdn Bhd, Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor. WhatsApp +60 16-331 3607. Wan Jasni covers the whole of Peninsular Malaysia.`]
     ],
     ctaH: n => `Want the full Toyota ${n} price for your colour?`, ctaP: "WhatsApp Wan Jasni for a full price breakdown, this month's rebate and help checking your loan with the bank.",
@@ -220,7 +230,7 @@ const FUEL_ICON = {
 const fuelPill = (fuel, label) => `<span class="p-fuel f-${FUEL_ICON[fuel] ? fuel.toLowerCase() : "x"}"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${FUEL_ICON[fuel] || ""}</svg>${label}</span>`;
 const gradeRows = (lang, m) => {
   const T = TXT[lang], van = m.type === "Van";
-  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small class="p-fuelrow">${fuelPill(g.fuel, T.fuel[g.fuel] || esc(g.fuel))}${!van && minColour(g) ? `<span class="p-fnote">${T.mustColour(rm(minColour(g)))}</span>` : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) + "*" + (g.gift ? `<small class="p-gift">+ ${T.gift(rm(g.gift))}</small>` : "") : g.voucher ? `<small>${T.voucher}</small> ${rm(g.voucher)}` : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
+  return m.grades.map(g => `<tr><th scope="row">${esc(g.name)}<small class="p-fuelrow">${fuelPill(g.fuel, T.fuel[g.fuel] || esc(g.fuel))}${!van && minColour(g) ? `<span class="p-fnote">${T.mustColour(rm(minColour(g)))}</span>` : ""}</small></th><td data-l="${T.th[1]}">${rm(g.price)}</td><td class="p-reb" data-l="${T.th[2]}">${g.rebate ? "−" + rm(g.rebate) + "*" + (g.gift ? `<small class="p-gift">+ ${T.gift(rm(g.gift))}</small>` : "") + (CHOICE[m.id] && g.rebate === CHOICE[m.id].cash ? `<small class="p-gift">${T.choiceAlt(choiceR(CHOICE[m.id]))}</small>` : "") : g.voucher ? `<small>${T.voucher}</small> ${rm(g.voucher)}` : "–"}</td><td class="p-net" data-l="${T.th[3]}">${rm(netPrice(g))}</td>${van ? "" : `<td data-l="${T.th[4]}"><b>±${rm(monthly(g))}</b></td>`}</tr>`).join("\n");
 };
 // nota "asas kiraan" untuk satu model (dipapar di sebelah nama model)
 const calcNote = (lang, m, ctx) => {
@@ -246,7 +256,7 @@ function modelPage(lang, D, m, ctx) {
   const prices = m.grades.map(g => g.price), from = rm(Math.min(...prices)), to = rm(Math.max(...prices));
   const maxRebN = Math.max(0, ...m.grades.map(g => g.rebate || 0)), maxReb = maxRebN ? rm(maxRebN) : "";
   const cheapest = [...m.grades].sort((a, b) => monthly(a) - monthly(b))[0];
-  const facts = { n, y: ctx.year, from, to, count: m.grades.length, date: ctx.date[lang], mo: ctx.month[lang], maxReb, minM: rm(monthly(cheapest)), minMName: cheapest.name, van };
+  const facts = { n, y: ctx.year, from, to, count: m.grades.length, date: ctx.date[lang], mo: ctx.month[lang], maxReb, choiceF: CHOICE[m.id] ? T.choiceFaq(ctx.month[lang], n, choiceR(CHOICE[m.id])) : "", minM: rm(monthly(cheapest)), minMName: cheapest.name, van };
   const faq = T.faq(facts);
 
   // Gambar warna: satu setiap nama warna (tanpa gambar ilustrasi keluarga)
@@ -269,7 +279,7 @@ ${switchBar(lang)}
 <section class="p-hero">
   <p class="p-eye">${T.type[m.type] || esc(m.type)} · ${T.updated(ctx.date[lang])}</p>
   <h1>${T.h1(esc(n), ctx.year)}</h1>
-  <p class="p-lead">${T.lead(esc(n), from, to, m.grades.length, ctx.date[lang])}${maxReb ? T.rebLead(ctx.month[lang], maxReb) : T.noRebLead(ctx.month[lang])}${van ? "" : T.fromMonthly(rm(monthly(cheapest)))}</p>
+  <p class="p-lead">${T.lead(esc(n), from, to, m.grades.length, ctx.date[lang])}${maxReb ? (CHOICE[m.id] ? T.choiceLead(ctx.month[lang], choiceR(CHOICE[m.id])) : T.rebLead(ctx.month[lang], maxReb)) : T.noRebLead(ctx.month[lang])}${van ? "" : T.fromMonthly(rm(monthly(cheapest)))}</p>
   <img class="p-car" src="/${esc(m.cut)}" alt="Toyota ${esc(n)} ${ctx.year}" width="720" height="300" fetchpriority="high">
 </section>
 <section>
