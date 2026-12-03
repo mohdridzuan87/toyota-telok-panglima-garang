@@ -8,7 +8,7 @@
   const TOYOTA = "https://www.toyota.com.my", SITE = "https://wanjasni.my/brochure/";
   let EN = !root.classList.contains("bm");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const bmMonth = d => d.replace(/January|February|March|May|June|July|August|October|December/, x => ({ January: "Januari", February: "Februari", March: "Mac", May: "Mei", June: "Jun", July: "Julai", August: "Ogos", October: "Oktober", December: "Disember" })[x]);
+  const bmMonth = d => d; // nama bulan kekal English (Wan, 3 Dis 2026)
   const texts = () => EN ? {
     pick: "Choose a variant", lang: "Brochure language", pages: n => `${n} pages`, full: "Full screen", share: "Share PDF to WhatsApp", pdf: "Open PDF",
     close: "Close", zoom: "Zoom in", fit: "Fit", prev: "Previous page", next: "Next page", covers: "This e-brochure covers:",

@@ -42,7 +42,7 @@ const TXT = {
   ms: {
     dir: "harga", home: "/", locale: "ms-MY", og: "ms_MY",
     privacy: "Laman ni guna Google Analytics (cookies) untuk kira pelawat dan klik butang. Nama atau nombor telefon awak tak dihantar kepada Google Analytics. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">Cara Google guna data</a>.",
-    month: s => s.replace(/[A-Za-z]+/, w => BM_MONTH[w] || w),
+    month: s => s, // nama bulan kekal English (Wan, 3 Dis 2026)
     navHome: "Utama", navList: "Harga Promosi", swSheet: "Senarai Harga Rasmi", swLabel: "Pilih paparan harga", navCalc: "Kalkulator Loan", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Salam Wan Jasni, saya nak tanya pasal Toyota ${n}.`, waGeneral: "Salam Wan Jasni, saya nak tanya pasal kereta Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
@@ -397,7 +397,7 @@ function sheetPage(kind, MXD, ctx, root) {
   const n = MXD ? MXD.groups.reduce((a, g) => a + g.models.length, 0) : 0;
   const cur = k => k === kind ? ' aria-current="page"' : "";
   const day = loc => new Date(MXD.checkedAt + "T00:00:00Z").toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const dEn = MXD ? day("en-GB") : "", dBm = MXD ? day("ms-MY") : "";
+  const dEn = MXD ? day("en-GB") : "", dBm = MXD ? day("en-GB") : "";
   const stamp = f => { const t = readFileSync(path.join(root, f), "utf8").replace(/\r/g, ""); return [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36); };
   // dua bahasa dalam HTML: .l-en dipapar secara lalai, .l-bm bila html.bm
   const L = (en, bm) => `<span class="l-en">${en}</span><span class="l-bm" lang="ms">${bm}</span>`;
@@ -599,7 +599,7 @@ export function buildSeo(root, data) {
   const monthEn = D.rebateMonth || when.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   const cssFile = path.join(root, "pages.css");
   const v = existsSync(cssFile) ? [...readFileSync(cssFile, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
-  const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("ms-MY"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v };
+  const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("en-GB"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v };
   const verOf = f => [...readFileSync(path.join(root, f), "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36);
   const srchCss = "search.css?v=" + verOf("search.css"), srchJs = "search.js?v=" + verOf("search.js");
   SEARCH_HEAD = `<link rel="stylesheet" href="/${srchCss}">\n<script src="/${srchJs}" defer></script>\n`;
@@ -646,7 +646,7 @@ export function buildSeo(root, data) {
   // "Vios" <-> "Vios HEV" <-> "Vios GR Sport": satu keluarga
   const family = n => n.toUpperCase().replace(/\b(HEV|BEV|HYBRID|GR[- ]?SPORT|GR[- ]?S|ALL[- ]NEW)\b/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
   for (const lang of ["ms", "en"]) {
-    const T = TXT[lang], fmtDate = s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const T = TXT[lang], fmtDate = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     const common = { shell, esc, crumbs, waMsg: T.waGeneral, home: T.home, navHome: T.navHome, css: stampOf("service.css"), fmtDate,
       assets: { mxCss: stampOf("maxcheck.css"), ui: stampOf("maxcheck-ui.js"), data: stampOf("maxcheck/data.js") } };
     for (const [id, m] of Object.entries(SERVICE)) {
@@ -673,7 +673,7 @@ export function buildSeo(root, data) {
     write(rebateUrl(lang).slice(1) + "index.html", rebatePage(lang, REBATE, D, ctx, {
       shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, month: s => T.month(s), priceUrl: id => urlOf(lang, id), listUrl: urlOf(lang),
       css: [...readFileSync(f, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36),
-      fmtDate: s => new Date(s + "T00:00:00Z").toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      fmtDate: s => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     })); pages++;
   }
   const found = buildSearch(root, { models: D.models }); // selepas semua halaman siap ditulis

@@ -56,8 +56,8 @@ Insurance: included in the loan (±${i})`,
       ["Handover & first service", "Delivery day. The car is checked with you and every feature is explained.", ["Car and document check with you", "Feature walkthrough and phone pairing", "First free inspection at 1,000 km; Wan Jasni reminds you of the service schedule"], "Wan Jasni stays your one number to call"]
     ]
   } : {
-    locale: "ms-MY", from: "dari",
-    month: s => s.replace("January", "Januari").replace("February", "Februari").replace("March", "Mac").replace("May", "Mei").replace("June", "Jun").replace("July", "Julai").replace("August", "Ogos").replace("October", "Oktober").replace("December", "Disember"),
+    locale: "en-GB", from: "dari",
+    month: s => s,
     rebNote: (mo, r) => `Rebate ${mo}: −${r}*`, rebToggle: (mo, r) => r ? `Tolak rebate ${mo} (${r}*)` : "Varian ni takde rebate bulan ni",
     wsLbl: c => `Windscreen (cover ${c})`,
     depCap: n => `Deposit lebih daripada harga selepas rebate, jadi dikira ${n}.`,

@@ -12,7 +12,7 @@
   const BASE = PL ? "/pricelist/" : "/maxcheck/", SITE = "https://wanjasni.my", root = document.documentElement;
   let EN = ONE ? root.lang === "en" : !root.classList.contains("bm");
   const day = (loc, iso) => new Date(iso + "T00:00:00Z").toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const bmMonth = d => d.replace(/January|February|March|May|June|July|August|October|December/, x => ({ January: "Januari", February: "Februari", March: "Mac", May: "Mei", June: "Jun", July: "Julai", August: "Ogos", October: "Oktober", December: "Disember" })[x]);
+  const bmMonth = d => d; // nama bulan kekal English (Wan, 3 Dis 2026)
   const texts = () => {
     const t = EN ? {
       variant: PL ? "Choose the buyer type" : "Choose your variant (check the model code in your vehicle grant)", code: "Code", noteFor: "for",
@@ -41,7 +41,7 @@
       inApp: "Gambar dah di-download. Tak jumpa? Kalau awak dalam app TikTok, buka halaman ni di Chrome atau Safari.",
       failed: "Gambar tak dapat disediakan. Semak internet dan cuba lagi.",
       caption: (m, v, eff) => PL ? `Senarai harga rasmi Toyota ${m} (Semenanjung), ${v}${eff ? `, berkuat kuasa ${eff}` : ""}. Harga boleh berubah.` : `Jadual service Maxcheck Toyota ${m}, ${v}. Tertakluk pada perubahan oleh Toyota.`,
-      date: iso => day("ms-MY", iso)
+      date: iso => day("en-GB", iso)
     };
     // nama pilihan: jenis pembeli (senarai harga) atau tajuk varian (Maxcheck)
     t.label = p => PL ? (t.types[p.types.join("+")] || p.types.map(x => t.types[x]).join(" & ")) + (p.no ? ` · ${t.page(p.no)}` : "") : p.label;
