@@ -72,7 +72,7 @@ const TXT = {
     calcOk: "Anggaran sahaja, ikut kelulusan bank.",
     calcVan: "Tiada anggaran ansuran untuk van.",
     calcFull: "Kira ansuran penuh", seePhotos: "Tukar warna & tengok gambar",
-    h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.", colTap: "Sentuh kereta untuk tukar warna",
+    h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.", colTap: "Sentuh kereta untuk tukar warna", colNote: "Harga OTR tanpa rebate*, Semenanjung, dah masuk caj warna kalau ada. Gambar ikut gambar rasmi Toyota.", colPaid: "warna", colOther: "Warna lain (belum ada gambar): ",
     photoAlt: (n, c) => `Toyota ${n} warna ${c}`,
     h2Faq: n => `Soalan pasal Toyota ${n}`,
     faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
@@ -126,7 +126,7 @@ const TXT = {
     calcOk: "Estimate only, subject to bank approval.",
     calcVan: "No monthly estimate for vans.",
     calcFull: "Full instalment calculator", seePhotos: "Switch colours & see photos",
-    h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.", colTap: "Tap the car to change colour",
+    h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.", colTap: "Tap the car to change colour", colNote: "OTR price without rebate*, Peninsular Malaysia, colour surcharge included where it applies. Pictures from Toyota's official images.", colPaid: "colour", colOther: "Other colours (no picture yet): ",
     photoAlt: (n, c) => `Toyota ${n} in ${c}`,
     h2Faq: n => `Toyota ${n} questions`,
     faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
@@ -270,7 +270,22 @@ function modelPage(lang, D, m, ctx) {
     (groups.get(key) || groups.set(key, { names: [], cols: g.cols }).get(key)).names.push(g.name);
   }
   const colourBlocks = [...groups.values()].map(gr => `<div class="p-colgroup"><h3>${gr.names.map(esc).join(" · ")}</h3><ul class="p-chips">${gr.cols.map(c => `<li${c.p ? ' class="paid"' : ""}><i style="background:${esc(c.hex || "#999")}"></i>${esc(c.n)}${c.p ? ` <em>+${rm(c.p)}</em>` : ""}</li>`).join("")}</ul></div>`).join("\n");
-  const gallery = [...shots.values()].slice(0, 8).map(c => `<figure data-hex="${esc(c.hex || "#999")}"><img src="/${esc(c.img)}" alt="${esc(T.photoAlt(n, c.n))}" loading="lazy" width="900" height="450"><figcaption>${esc(c.n)}</figcaption></figure>`).join("");
+  // Penayang warna di hero: sentuh kereta = warna seterusnya; disusun ikut harga warna (percuma dahulu); nama warna + harga tiap varian di bawah tayar
+  const shortG = g => (g.name.startsWith(n + " ") ? g.name.slice(n.length + 1) : g.name);
+  const colList = [...shots.values()].map((c, i) => {
+    const rows = m.grades.filter(g => (g.cols || []).some(x => x.n === c.n)).map(g => ({ g, p: g.cols.find(x => x.n === c.n).p || 0 }));
+    return { c, rows, minP: Math.min(...rows.map(r => r.p)), i };
+  }).sort((a, b) => a.minP - b.minP || a.i - b.i);
+  const hasView = colList.length >= 2;
+  const allNames = [...new Set(m.grades.flatMap(g => (g.cols || []).map(c => c.n)))];
+  const noPhoto = allNames.filter(x => !shots.has(x));
+  const colView = hasView ? `<div class="p-colview" data-tap="${esc(T.colTap)}">
+    <button type="button" class="p-colcar" aria-label="${esc(T.colTap)}"><span class="p-colstage">${colList.map((x, k) => `<img src="/${esc(x.c.img)}" alt="${esc(T.photoAlt(n, x.c.n))}" width="900" height="450"${k === 0 ? ' class="on" fetchpriority="high"' : ' loading="lazy"'}>`).join("")}</span></button>
+    <div class="p-colinfos">${colList.map((x, k) => `<div class="p-colinfo${k === 0 ? " on" : ""}" data-hex="${esc(x.c.hex || "#999")}"><b class="p-colname">${esc(x.c.n)}</b><ul class="p-colrows">${x.rows.map(r => `<li><span>${esc(shortG(r.g))}</span><strong>${rm(r.g.price + r.p)}</strong>${r.p ? `<em>+${rm(r.p)} ${T.colPaid}</em>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
+    <div class="p-colfoot"><span class="p-colcount"></span><div class="p-coldots" role="group">${colList.map((x, k) => `<button type="button" style="--c:${esc(x.c.hex || "#999")}" aria-label="${esc(x.c.n)}"${k === 0 ? ' class="on"' : ""}></button>`).join("")}</div></div>
+    <p class="p-note p-coltap">${esc(T.colTap)}. ${T.colNote}${noPhoto.length ? ` ${T.colOther}${noPhoto.map(esc).join(", ")}.` : ""}</p>
+  </div>
+  <script src="/colview.js?v=${ctx.cv}" defer></script>` : "";
 
   const others = D.models.filter(x => x.id !== m.id).map(x => `<a href="${urlOf(lang, x.id)}"><img src="/${esc(x.cut)}" alt="" loading="lazy" width="150" height="60"><b>${esc(x.name)}</b><span>${T.fromW} ${rm(Math.min(...x.grades.map(g => g.price)))}*</span></a>`).join("");
 
@@ -280,7 +295,7 @@ ${switchBar(lang)}
   <p class="p-eye">${T.type[m.type] || esc(m.type)} · ${T.updated(ctx.date[lang])}</p>
   <h1>${T.h1(esc(n), ctx.year)}</h1>
   <p class="p-lead">${T.lead(esc(n), from, to, m.grades.length, ctx.date[lang])}${maxReb ? (CHOICE[m.id] ? T.choiceLead(ctx.month[lang], choiceR(CHOICE[m.id])) : T.rebLead(ctx.month[lang], maxReb)) : T.noRebLead(ctx.month[lang])}${van ? "" : T.fromMonthly(rm(monthly(cheapest)))}</p>
-  <img class="p-car" src="/${esc(m.cut)}" alt="Toyota ${esc(n)} ${ctx.year}" width="720" height="300" fetchpriority="high">
+  ${colView || `<img class="p-car" src="/${esc(m.cut)}" alt="Toyota ${esc(n)} ${ctx.year}" width="720" height="300" fetchpriority="high">`}
 </section>
 <section>
   <div class="p-mhead"><h2>${T.h2Price(van)}</h2>
@@ -290,10 +305,8 @@ ${switchBar(lang)}
   ${van ? "" : `<p class="p-note">${T.assume(ctx.month[lang])}</p>`}
   <div class="p-actions">${van ? "" : `<a class="p-btn p-blue" href="${T.home}?model=${m.id}#kalkulator">${T.calcFull}</a>`}<a class="p-btn p-ghost" href="${T.home}?model=${m.id}#model">${T.seePhotos}</a>${REBATE && rebateRows(REBATE, D).some(r => r.model?.id === m.id) ? `<a class="p-btn p-ghost" href="${rebateUrl(lang)}#${rebateRows(REBATE, D).find(r => r.model?.id === m.id).id}">${rebateText(lang, T.month(REBATE.month))}</a>` : ""}${SERVICE[svcId(m.id)] ? `<a class="p-btn p-ghost" href="${serviceUrl(lang, svcId(m.id))}">${serviceLinkText(lang, esc(m.name))}</a>` : ""}${MX[m.id] ? `<a class="p-btn p-ghost" href="/maxcheck/?model=${MX[m.id]}">${T.mxLink}</a>` : ""}${waBtn(T.waMsg(n), T.wa)}</div>
 </section>
-${colourBlocks ? `<section>
+${!hasView && colourBlocks ? `<section>
   <h2>${T.h2Colour(esc(n))}</h2>
-  ${gallery ? `<div class="p-gallery" data-tap="${esc(T.colTap)}">${gallery}</div><p class="p-note">${T.colourNote}</p>
-  <script src="/colview.js?v=${ctx.cv}" defer></script>` : ""}
   ${colourBlocks}
 </section>` : ""}
 <section>

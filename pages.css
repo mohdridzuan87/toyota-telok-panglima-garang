@@ -60,24 +60,31 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 figure{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
 figure img{width:100%;aspect-ratio:2/1;object-fit:contain}
 figcaption{font-size:13px;font-weight:600;margin-top:8px}
-/* Warna: sentuh kereta terus tukar warna (colview.js) */
-.p-colview{--c:#888;position:relative;border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;padding:8px 12px 16px}
-.p-colview::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 46%,color-mix(in srgb,var(--c) 42%,transparent),transparent 74%);opacity:.5;transition:background .6s ease}
+/* Warna di hero: sentuh kereta terus tukar warna; nama warna + harga tiap varian di bawah tayar (colview.js) */
+.p-colview{--c:#888;position:relative;margin:14px auto 0;max-width:680px;text-align:center}
 .p-colcar{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.p-colstage{display:block;position:relative;width:min(100%,760px);margin:0 auto;aspect-ratio:2/1}
+.p-colcar::before{content:"";position:absolute;inset:8% 2% 0;pointer-events:none;background:radial-gradient(52% 50% at 50% 56%,color-mix(in srgb,var(--c) 40%,transparent),transparent 74%);opacity:.5;transition:background .6s ease}
+.p-colstage{display:block;position:relative;width:min(100%,640px);margin:0 auto;aspect-ratio:2/1}
 .p-colstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.985);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .p-colstage img.on{opacity:1;transform:none}
 .p-colcar:active .p-colstage img.on{transform:scale(.985)}
 .p-colcar:focus-visible{outline:3px solid #0066cc;outline-offset:2px;border-radius:16px}
-.p-coltap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(29,29,31,.82);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;transition:opacity .3s}
-.p-colview.used .p-coltap{opacity:0}
-.p-colfoot{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin-top:6px;text-align:center}
-.p-colname{font-size:16px;font-weight:800}
+.p-colinfo{display:none}
+.p-colinfo.on{display:block}
+.p-colname{display:block;font-size:20px;font-weight:800;margin-top:2px}
+.p-colrows{list-style:none;margin:8px auto 0;padding:0;max-width:440px;text-align:left}
+.p-colrows li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.p-colrows li:last-child{border-bottom:0}
+.p-colrows li span{flex:1 1 auto;color:#3a3a3f}
+.p-colrows li strong{font-weight:800;font-variant-numeric:tabular-nums}
+.p-colrows li em{flex:0 0 100%;text-align:right;font-style:normal;font-size:12px;font-weight:900;background-image:linear-gradient(90deg,#ff6a00 0%,#ff3d00 50%,#ff0033 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.p-colfoot{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}
 .p-colcount{font-size:12.5px;color:var(--grey);font-weight:600}
-.p-coldots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;margin-top:6px}
+.p-coldots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
 .p-coldots button{width:28px;height:28px;border-radius:50%;border:0;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);outline:2px solid transparent;outline-offset:3px;cursor:pointer;transition:outline-color .25s,transform .25s}
 .p-coldots button.on{outline-color:#0066cc;transform:scale(1.08)}
-@media (max-width:760px){.p-colview{border-radius:18px;padding:6px 6px 14px}.p-coldots button{width:30px;height:30px}}
+.p-colview .p-coltap{max-width:520px;margin:12px auto 0}
+@media (max-width:760px){.p-coldots button{width:30px;height:30px}.p-colname{font-size:18px}}
 .p-colgroup{margin-top:18px}
 .p-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .p-chips li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px}
