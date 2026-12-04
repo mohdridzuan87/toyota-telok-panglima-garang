@@ -231,18 +231,18 @@ main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
 @property --wg{syntax:"<angle>";inherits:true;initial-value:0deg}
 @keyframes wa-orbit{to{--wg:360deg}}
 @keyframes wa-run{from{offset-distance:0%}to{offset-distance:100%}}
-.btn-wa,.p-wa,.float-wa,.btn-tt,.btn-tiktok,.p-tt{position:relative;isolation:isolate;--gc:#39ff14;--gl:#d7ffc9;--gs:57,255,20;--gr:12px;box-shadow:0 0 7px rgba(var(--gs),.4)}
+.btn-wa,.p-wa,.float-wa,.mx-wa,.btn-tt,.btn-tiktok,.p-tt{position:relative;isolation:isolate;--gc:#39ff14;--gl:#d7ffc9;--gs:57,255,20;--gr:12px;box-shadow:0 0 7px rgba(var(--gs),.4)}
 .btn-tt,.btn-tiktok,.p-tt{--gc:#ffd400;--gl:#fff3a0;--gs:255,212,0}
 html.theme-racing .btn-wa,html.theme-racing .btn-tt,html.theme-racing .btn-tiktok{--gr:10px}
-html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,html.theme-stripe .btn-wa,html.theme-stripe .btn-tt,html.theme-stripe .btn-tiktok,.btn-wa.sm,.btn-tiktok.sm,.p-wa,.p-tt,.float-wa{--gr:999px}
+html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,html.theme-stripe .btn-wa,html.theme-stripe .btn-tt,html.theme-stripe .btn-tiktok,.btn-wa.sm,.btn-tiktok.sm,.p-wa,.p-tt,.float-wa,.mx-wa{--gr:999px}
 @supports (offset-path:inset(0 round 10px)){
-  .btn-wa::before,.btn-wa::after,.p-wa::before,.p-wa::after,.float-wa::before,.float-wa::after,.btn-tt::before,.btn-tt::after,.btn-tiktok::before,.btn-tiktok::after,.p-tt::before,.p-tt::after{content:"";position:absolute;left:0;top:0;width:50px;height:9px;pointer-events:none;background:radial-gradient(ellipse 50% 40% at 50% 100%,var(--gl),transparent 100%),radial-gradient(ellipse 50% 100% at 50% 100%,var(--gc),transparent 100%);offset-path:inset(0 round var(--gr));offset-rotate:auto;offset-anchor:50% 100%;animation:wa-run 14.7s linear infinite}
-  .btn-wa::after,.p-wa::after,.float-wa::after,.btn-tt::after,.btn-tiktok::after,.p-tt::after{animation-delay:-7.35s}
+  .btn-wa::before,.btn-wa::after,.p-wa::before,.p-wa::after,.float-wa::before,.mx-wa::before,.float-wa::after,.mx-wa::after,.btn-tt::before,.btn-tt::after,.btn-tiktok::before,.btn-tiktok::after,.p-tt::before,.p-tt::after{content:"";position:absolute;left:0;top:0;width:50px;height:9px;pointer-events:none;background:radial-gradient(ellipse 50% 40% at 50% 100%,var(--gl),transparent 100%),radial-gradient(ellipse 50% 100% at 50% 100%,var(--gc),transparent 100%);offset-path:inset(0 round var(--gr));offset-rotate:auto;offset-anchor:50% 100%;animation:wa-run 14.7s linear infinite}
+  .btn-wa::after,.p-wa::after,.float-wa::after,.mx-wa::after,.btn-tt::after,.btn-tiktok::after,.p-tt::after{animation-delay:-7.35s}
   .btn-tt::before,.btn-tiktok::before,.p-tt::before{animation-direction:reverse;animation-delay:-3.67s}
   .btn-tt::after,.btn-tiktok::after,.p-tt::after{animation-direction:reverse;animation-delay:-11.02s}
 }
 @supports not (offset-path:inset(0 round 10px)){
-  .btn-wa,.p-wa,.float-wa,.btn-tt,.btn-tiktok,.p-tt{--wg:0deg;animation:wa-orbit 3.2s linear infinite}
-  .btn-wa::before,.p-wa::before,.float-wa::before,.btn-tt::before,.btn-tiktok::before,.p-tt::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--wg),transparent 0 25%,var(--gc) 39%,var(--gl) 46%,transparent 50%,transparent 75%,var(--gc) 89%,var(--gl) 96%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .btn-wa,.p-wa,.float-wa,.mx-wa,.btn-tt,.btn-tiktok,.p-tt{--wg:0deg;animation:wa-orbit 3.2s linear infinite}
+  .btn-wa::before,.p-wa::before,.float-wa::before,.mx-wa::before,.btn-tt::before,.btn-tiktok::before,.p-tt::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--wg),transparent 0 25%,var(--gc) 39%,var(--gl) 46%,transparent 50%,transparent 75%,var(--gc) 89%,var(--gl) 96%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 }
-@media (prefers-reduced-motion:reduce){.btn-wa::before,.btn-wa::after,.p-wa::before,.p-wa::after,.float-wa::before,.float-wa::after,.btn-tt::before,.btn-tt::after,.btn-tiktok::before,.btn-tiktok::after,.p-tt::before,.p-tt::after{animation:none;display:none}}
+@media (prefers-reduced-motion:reduce){.btn-wa::before,.btn-wa::after,.p-wa::before,.p-wa::after,.float-wa::before,.mx-wa::before,.float-wa::after,.mx-wa::after,.btn-tt::before,.btn-tt::after,.btn-tiktok::before,.btn-tiktok::after,.p-tt::before,.p-tt::after{animation:none;display:none}}
