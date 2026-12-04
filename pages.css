@@ -225,3 +225,11 @@ main section:nth-of-type(7n+8) h2{background-image:var(--tl-a)}
 /* Wan 2 Dis 2026: pautan "Click to View Image" di bawah nama model (halaman senarai harga) */
 .p-mhead .p-viewimg{flex:0 0 100%;margin:-6px 0 0;font-size:14px;font-weight:600;color:#eb0a1e;text-decoration:none}
 .p-mhead .p-viewimg:hover{text-decoration:underline}
+
+/* WhatsApp: cahaya hijau neon bergerak mengelilingi ikon (gaya huly.io) */
+@property --wg{syntax:"<angle>";inherits:true;initial-value:0deg}
+@keyframes wa-orbit{to{--wg:360deg}}
+.top .btn-wa,.p-top-wa,.float-wa{position:relative;isolation:isolate;--wg:0deg;animation:wa-orbit 3.2s linear infinite;box-shadow:0 0 14px rgba(57,255,20,.45)}
+.top .btn-wa::before,.p-top-wa::before,.float-wa::before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:3px;pointer-events:none;background:conic-gradient(from var(--wg),transparent 0 50%,#39ff14 78%,#d7ffc9 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.top .btn-wa::after,.p-top-wa::after,.float-wa::after{content:"";position:absolute;inset:-7px;border-radius:inherit;z-index:-1;pointer-events:none;background:conic-gradient(from var(--wg),transparent 0 45%,#39ff14 80%,transparent 100%);filter:blur(10px);opacity:.8}
+@media (prefers-reduced-motion:reduce){.top .btn-wa,.p-top-wa,.float-wa{animation:none}}
