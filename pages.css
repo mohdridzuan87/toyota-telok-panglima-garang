@@ -82,6 +82,7 @@ figcaption{font-size:13px;font-weight:600;margin-top:8px}
 .p-colcount{font-size:12.5px;color:var(--grey);font-weight:600}
 .p-coldots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
 .p-coldots button{width:28px;height:28px;border-radius:50%;border:0;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);outline:2px solid transparent;outline-offset:3px;cursor:pointer;transition:outline-color .25s,transform .25s}
+.p-coldots button.two{background:linear-gradient(135deg,var(--c) 0 50%,var(--r) 50% 100%)}
 .p-coldots button.on{outline-color:#0066cc;transform:scale(1.08)}
 .p-colview .p-coltap{max-width:520px;margin:12px auto 0}
 @media (max-width:760px){.p-coldots button{width:30px;height:30px}.p-colname{font-size:18px}}

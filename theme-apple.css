@@ -173,6 +173,7 @@ html.theme-apple .ap-name strong{display:block;font-size:17px;font-weight:600}
 html.theme-apple .ap-name span{display:block;font-size:14px;color:var(--a-grey);min-height:1.4em}
 html.theme-apple .ap-dots{display:flex;gap:12px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 2px 12px rgba(0,0,0,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 html.theme-apple .ap-dots button{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);outline:2px solid transparent;outline-offset:3px;transition:outline-color .25s,transform .25s}
+html.theme-apple .ap-dots button.two{background:linear-gradient(135deg,var(--c) 0 50%,var(--r) 50% 100%)}
 html.theme-apple .ap-dots button.on{outline-color:var(--a-blue);transform:scale(1.06)}
 html.theme-apple .ap-cta{justify-self:end}
 @media (max-width:760px){

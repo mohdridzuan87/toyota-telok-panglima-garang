@@ -17,6 +17,14 @@
   for (const id of order) { const m = D.models.find(x => x.id === id); const p = m && pickGrade(m); if (p && p.cols.length >= 3) { pick = { m, ...p }; break; } }
   if (!pick) return;
   const cols = pick.cols.slice(0, 10), n = cols.length; // semua warna yang ada untuk model (had 10)
+  // 2-tone: titik dua warna (badan + bumbung hitam); hex badan dari warna asas
+  const baseHex = new Map();
+  D.models.forEach(mm => mm.grades.forEach(g => (g.cols || []).forEach(c => { if (c.hex && !/2-?tone|roof/i.test(c.n) && !baseHex.has(c.n.toLowerCase())) baseHex.set(c.n.toLowerCase(), c.hex); })));
+  cols.forEach(c => {
+    if (!/2-?tone|with black roof/i.test(c.n)) return;
+    const base = c.n.replace(/^2-?tone +/i, "").replace(/ +with black roof$/i, "").trim().toLowerCase();
+    c.two = true; c.body = baseHex.get(base) || (base === "blue metallic" ? "#203079" : c.hex);
+  });
 
   const sec = document.createElement("section");
   sec.className = "ap-show"; sec.style.setProperty("--n", n);
@@ -26,7 +34,7 @@
     <div class="ap-stage" role="button" tabindex="0" aria-label="${T.tap}">${cols.map((c, i) => `<img src="${BASE + c.img}" alt="Toyota ${pick.m.name} ${c.n}" ${i ? 'loading="lazy"' : ""} data-i="${i}">`).join("")}</div>
     <div class="wrap ap-foot">
       <div class="ap-name"><strong>${pick.g.name}</strong><span id="apCol"></span></div>
-      <div class="ap-dots" role="group" aria-label="${T.eye}">${cols.map((c, i) => `<button type="button" data-i="${i}" style="--c:${c.hex}" aria-label="${c.n}"></button>`).join("")}</div>
+      <div class="ap-dots" role="group" aria-label="${T.eye}">${cols.map((c, i) => `<button type="button" data-i="${i}" style="--c:${c.two ? c.body : c.hex}${c.two ? ";--r:#0b0d10" : ""}"${c.two ? ' class="two"' : ""} aria-label="${c.n}"></button>`).join("")}</div>
       <div class="ap-cta"><a class="btn btn-red" href="#kalkulator" id="apCalc">${T.cta}</a></div>
     </div>
   </div>`;
@@ -43,7 +51,7 @@
     imgs.forEach((im, k) => im.classList.toggle("on", k === i));
     dots.forEach((d, k) => d.classList.toggle("on", k === i));
     const c = cols[i]; lbl.textContent = c.n + (c.p ? ` · ${T.extra(c.p)}` : "");
-    glow.style.setProperty("--c", c.hex);
+    glow.style.setProperty("--c", c.two ? c.body : c.hex);
   };
   // Kemajuan skrol dalam seksyen: 0 -> 1. 15% pertama = kereta masuk; selebihnya dibahagi sama rata ikut warna.
   const prog = () => { const r = sec.getBoundingClientRect(), len = r.height - innerHeight; return len > 0 ? Math.min(1, Math.max(0, -r.top / len)) : 0; };

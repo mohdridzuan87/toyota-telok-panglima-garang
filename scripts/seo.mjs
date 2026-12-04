@@ -272,17 +272,26 @@ function modelPage(lang, D, m, ctx) {
   const colourBlocks = [...groups.values()].map(gr => `<div class="p-colgroup"><h3>${gr.names.map(esc).join(" · ")}</h3><ul class="p-chips">${gr.cols.map(c => `<li${c.p ? ' class="paid"' : ""}><i style="background:${esc(c.hex || "#999")}"></i>${esc(c.n)}${c.p ? ` <em>+${rm(c.p)}</em>` : ""}</li>`).join("")}</ul></div>`).join("\n");
   // Penayang warna di hero: sentuh kereta = warna seterusnya; disusun ikut harga warna (percuma dahulu); nama warna + harga tiap varian di bawah tayar
   const shortG = g => (g.name.startsWith(n + " ") ? g.name.slice(n.length + 1) : g.name);
+  // 2-tone: badan + bumbung hitam; hex badan dicari dari warna asas (nama tanpa "2-tone"/"with Black Roof")
+  const baseHex = new Map();
+  for (const mm of D.models) for (const g of mm.grades) for (const c of g.cols || []) if (c.hex && !/2-?tone|roof/i.test(c.n) && !baseHex.has(c.n.toLowerCase())) baseHex.set(c.n.toLowerCase(), c.hex);
+  const twoTone = c => {
+    if (!/2-?tone|with black roof/i.test(c.n)) return null;
+    const base = c.n.replace(/^2-?tone +/i, "").replace(/ +with black roof$/i, "").trim().toLowerCase();
+    const body = baseHex.get(base) || (base === "blue metallic" ? "#203079" : /^2-?tone/i.test(c.n) ? c.hex : "#888");
+    return { body, roof: "#0b0d10" };
+  };
   const colList = [...shots.values()].map((c, i) => {
     const rows = m.grades.filter(g => (g.cols || []).some(x => x.n === c.n)).map(g => ({ g, p: g.cols.find(x => x.n === c.n).p || 0 }));
-    return { c, rows, minP: Math.min(...rows.map(r => r.p)), i };
+    return { c, rows, minP: Math.min(...rows.map(r => r.p)), i, tt: twoTone(c) };
   }).sort((a, b) => a.minP - b.minP || a.i - b.i);
   const hasView = colList.length >= 2;
   const allNames = [...new Set(m.grades.flatMap(g => (g.cols || []).map(c => c.n)))];
   const noPhoto = allNames.filter(x => !shots.has(x));
   const colView = hasView ? `<div class="p-colview" data-tap="${esc(T.colTap)}">
     <button type="button" class="p-colcar" aria-label="${esc(T.colTap)}"><span class="p-colstage">${colList.map((x, k) => `<img src="/${esc(x.c.img)}" alt="${esc(T.photoAlt(n, x.c.n))}" width="900" height="450"${k === 0 ? ' class="on" fetchpriority="high"' : ' loading="lazy"'}>`).join("")}</span></button>
-    <div class="p-colinfos">${colList.map((x, k) => `<div class="p-colinfo${k === 0 ? " on" : ""}" data-hex="${esc(x.c.hex || "#999")}"><b class="p-colname">${esc(x.c.n)}</b><ul class="p-colrows">${x.rows.map(r => `<li><span>${esc(shortG(r.g))}</span><strong>${rm(r.g.price + r.p)}</strong>${r.p ? `<em>+${rm(r.p)} ${T.colPaid}</em>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
-    <div class="p-colfoot"><span class="p-colcount"></span><div class="p-coldots" role="group">${colList.map((x, k) => `<button type="button" style="--c:${esc(x.c.hex || "#999")}" aria-label="${esc(x.c.n)}"${k === 0 ? ' class="on"' : ""}></button>`).join("")}</div></div>
+    <div class="p-colinfos">${colList.map((x, k) => `<div class="p-colinfo${k === 0 ? " on" : ""}" data-hex="${esc((x.tt && x.tt.body) || x.c.hex || "#999")}"><b class="p-colname">${esc(x.c.n)}</b><ul class="p-colrows">${x.rows.map(r => `<li><span>${esc(shortG(r.g))}</span><strong>${rm(r.g.price + r.p)}</strong>${r.p ? `<em>+${rm(r.p)} ${T.colPaid}</em>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
+    <div class="p-colfoot"><span class="p-colcount"></span><div class="p-coldots" role="group">${colList.map((x, k) => `<button type="button" style="--c:${esc((x.tt && x.tt.body) || x.c.hex || "#999")}${x.tt ? `;--r:${x.tt.roof}` : ""}" aria-label="${esc(x.c.n)}"${(x.tt || k === 0) ? ` class="${[x.tt ? "two" : "", k === 0 ? "on" : ""].filter(Boolean).join(" ")}"` : ""}></button>`).join("")}</div></div>
     <p class="p-note p-coltap">${esc(T.colTap)}. ${T.colNote}${noPhoto.length ? ` ${T.colOther}${noPhoto.map(esc).join(", ")}.` : ""}</p>
   </div>
   <script src="/colview.js?v=${ctx.cv}" defer></script>` : "";
