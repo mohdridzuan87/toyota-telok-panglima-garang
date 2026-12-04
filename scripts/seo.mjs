@@ -72,7 +72,7 @@ const TXT = {
     calcOk: "Anggaran sahaja, ikut kelulusan bank.",
     calcVan: "Tiada anggaran ansuran untuk van.",
     calcFull: "Kira ansuran penuh", seePhotos: "Tukar warna & tengok gambar",
-    h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.", colTap: "Sentuh kereta untuk tukar warna", colNote: "Harga OTR tanpa rebate*, Semenanjung, dah masuk caj warna kalau ada. Gambar ikut gambar rasmi Toyota.", colPaid: "warna", colOther: "Warna lain (belum ada gambar): ",
+    h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.", colTap: "Sentuh kereta untuk tukar warna", colMark: "*Sentuh Kereta Untuk Tukar Warna", colNote: "Harga OTR tanpa rebate*, Semenanjung, dah masuk caj warna kalau ada. Gambar ikut gambar rasmi Toyota.", colPaid: "warna", colOther: "Warna lain (belum ada gambar): ",
     photoAlt: (n, c) => `Toyota ${n} warna ${c}`,
     h2Faq: n => `Soalan pasal Toyota ${n}`,
     faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
@@ -126,7 +126,7 @@ const TXT = {
     calcOk: "Estimate only, subject to bank approval.",
     calcVan: "No monthly estimate for vans.",
     calcFull: "Full instalment calculator", seePhotos: "Switch colours & see photos",
-    h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.", colTap: "Tap the car to change colour", colNote: "OTR price without rebate*, Peninsular Malaysia, colour surcharge included where it applies. Pictures from Toyota's official images.", colPaid: "colour", colOther: "Other colours (no picture yet): ",
+    h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.", colTap: "Tap the car to change colour", colMark: "*Tap The Car To Change Colour", colNote: "OTR price without rebate*, Peninsular Malaysia, colour surcharge included where it applies. Pictures from Toyota's official images.", colPaid: "colour", colOther: "Other colours (no picture yet): ",
     photoAlt: (n, c) => `Toyota ${n} in ${c}`,
     h2Faq: n => `Toyota ${n} questions`,
     faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
@@ -290,9 +290,10 @@ function modelPage(lang, D, m, ctx) {
   const noPhoto = allNames.filter(x => !shots.has(x));
   const colView = hasView ? `<div class="p-colview" data-tap="${esc(T.colTap)}">
     <button type="button" class="p-colcar" aria-label="${esc(T.colTap)}"><span class="p-colstage">${colList.map((x, k) => `<img src="/${esc(x.c.img)}" alt="${esc(T.photoAlt(n, x.c.n))}" width="900" height="450"${k === 0 ? ' class="on" fetchpriority="high"' : ' loading="lazy"'}>`).join("")}</span></button>
+    <p class="p-colmark">${T.colMark}</p>
     <div class="p-colinfos">${colList.map((x, k) => `<div class="p-colinfo${k === 0 ? " on" : ""}" data-hex="${esc((x.tt && x.tt.body) || x.c.hex || "#999")}"><b class="p-colname">${esc(x.c.n)}</b><ul class="p-colrows">${x.rows.map(r => `<li><span>${esc(shortG(r.g))}</span><strong>${rm(r.g.price + r.p)}</strong>${r.p ? `<em>+${rm(r.p)} ${T.colPaid}</em>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
     <div class="p-colfoot"><span class="p-colcount"></span><div class="p-coldots" role="group">${colList.map((x, k) => `<button type="button" style="--c:${esc((x.tt && x.tt.body) || x.c.hex || "#999")}${x.tt ? `;--r:${x.tt.roof}` : ""}" aria-label="${esc(x.c.n)}"${(x.tt || k === 0) ? ` class="${[x.tt ? "two" : "", k === 0 ? "on" : ""].filter(Boolean).join(" ")}"` : ""}></button>`).join("")}</div></div>
-    <p class="p-note p-coltap">${esc(T.colTap)}. ${T.colNote}${noPhoto.length ? ` ${T.colOther}${noPhoto.map(esc).join(", ")}.` : ""}</p>
+    <p class="p-note p-coltap">${T.colNote}${noPhoto.length ? ` ${T.colOther}${noPhoto.map(esc).join(", ")}.` : ""}</p>
   </div>
   <script src="/colview.js?v=${ctx.cv}" defer></script>` : "";
 
