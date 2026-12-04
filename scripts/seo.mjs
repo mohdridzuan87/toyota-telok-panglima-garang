@@ -72,7 +72,7 @@ const TXT = {
     calcOk: "Anggaran sahaja, ikut kelulusan bank.",
     calcVan: "Tiada anggaran ansuran untuk van.",
     calcFull: "Kira ansuran penuh", seePhotos: "Tukar warna & tengok gambar",
-    h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.", colTap: "Sentuh kereta untuk tukar warna", promoTag: mo => `Promo ${mo}`, colMark: "*Sentuh Kereta Untuk Tukar Warna", colNote: "Harga OTR tanpa rebate*, Semenanjung, dah masuk caj warna kalau ada. Gambar ikut gambar rasmi Toyota.", colPaid: "warna", colOther: "Warna lain (belum ada gambar): ",
+    h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.", colTap: "Sentuh kereta untuk tukar warna", colMark: "*Sentuh Kereta Untuk Tukar Warna", colNote: "Harga OTR tanpa rebate*, Semenanjung, dah masuk caj warna kalau ada. Gambar ikut gambar rasmi Toyota.", colPaid: "warna", colOther: "Warna lain (belum ada gambar): ",
     photoAlt: (n, c) => `Toyota ${n} warna ${c}`,
     h2Faq: n => `Soalan pasal Toyota ${n}`,
     faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
@@ -126,7 +126,7 @@ const TXT = {
     calcOk: "Estimate only, subject to bank approval.",
     calcVan: "No monthly estimate for vans.",
     calcFull: "Full instalment calculator", seePhotos: "Switch colours & see photos",
-    h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.", colTap: "Tap the car to change colour", promoTag: mo => `${mo} promo`, colMark: "*Tap The Car To Change Colour", colNote: "OTR price without rebate*, Peninsular Malaysia, colour surcharge included where it applies. Pictures from Toyota's official images.", colPaid: "colour", colOther: "Other colours (no picture yet): ",
+    h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.", colTap: "Tap the car to change colour", colMark: "*Tap The Car To Change Colour", colNote: "OTR price without rebate*, Peninsular Malaysia, colour surcharge included where it applies. Pictures from Toyota's official images.", colPaid: "colour", colOther: "Other colours (no picture yet): ",
     photoAlt: (n, c) => `Toyota ${n} in ${c}`,
     h2Faq: n => `Toyota ${n} questions`,
     faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
@@ -251,10 +251,6 @@ const switchBar = lang => {
   const T = TXT[lang];
   return `<div class="p-switch" role="group" aria-label="${T.swLabel}"><a href="${urlOf(lang)}" aria-current="true">${T.navList}</a><a href="/pricelist/${lang === "ms" ? "?lang=bm" : ""}">${T.swSheet}</a></div>`;
 };
-// Kad promo bulanan dengan sempadan petir elektrik (filter SVG feTurbulence + feDisplacementMap, CSS dalam pages.css)
-function promoCard(lang, mo, text, T) {
-  return `<div class="p-promo"><svg class="p-bolt-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="p-bolt" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency="0.035 0.05" numOctaves="3" seed="3" result="t"><animate attributeName="baseFrequency" values="0.035 0.05;0.05 0.035;0.035 0.05" dur="3.4s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="p-bolt2" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency="0.05 0.03" numOctaves="3" seed="9" result="t"><animate attributeName="baseFrequency" values="0.05 0.03;0.03 0.055;0.05 0.03" dur="2.7s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="12" xChannelSelector="G" yChannelSelector="R"/></filter></svg><i class="p-bolt-glow"></i><i class="p-bolt p-bolt2"></i><i class="p-bolt"></i><span class="p-promo-tag">${esc(T.promoTag(mo))}</span><p>${text}</p></div>`;
-}
 function modelPage(lang, D, m, ctx) {
   const T = TXT[lang], n = m.name, van = m.type === "Van";
   const prices = m.grades.map(g => g.price), from = rm(Math.min(...prices)), to = rm(Math.max(...prices));
@@ -308,8 +304,7 @@ ${switchBar(lang)}
 <section class="p-hero">
   <p class="p-eye">${T.type[m.type] || esc(m.type)} · ${T.updated(ctx.date[lang])}</p>
   <h1>${T.h1(esc(n), ctx.year)}</h1>
-  <p class="p-lead">${T.lead(esc(n), from, to, m.grades.length, ctx.date[lang])}${maxReb ? "" : T.noRebLead(ctx.month[lang])}${van ? "" : T.fromMonthly(rm(monthly(cheapest)))}</p>
-  ${maxReb ? promoCard(lang, ctx.month[lang], (CHOICE[m.id] ? T.choiceLead(ctx.month[lang], choiceR(CHOICE[m.id])) : T.rebLead(ctx.month[lang], maxReb)).trim(), T) : ""}
+  <p class="p-lead">${T.lead(esc(n), from, to, m.grades.length, ctx.date[lang])}${maxReb ? (CHOICE[m.id] ? T.choiceLead(ctx.month[lang], choiceR(CHOICE[m.id])) : T.rebLead(ctx.month[lang], maxReb)) : T.noRebLead(ctx.month[lang])}${van ? "" : T.fromMonthly(rm(monthly(cheapest)))}</p>
   ${colView || `<img class="p-car" src="/${esc(m.cut)}" alt="Toyota ${esc(n)} ${ctx.year}" width="720" height="300" fetchpriority="high">`}
 </section>
 <section>
