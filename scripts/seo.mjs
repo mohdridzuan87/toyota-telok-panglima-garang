@@ -72,7 +72,7 @@ const TXT = {
     calcOk: "Anggaran sahaja, ikut kelulusan bank.",
     calcVan: "Tiada anggaran ansuran untuk van.",
     calcFull: "Kira ansuran penuh", seePhotos: "Tukar warna & tengok gambar",
-    h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.",
+    h2Colour: n => `Warna Toyota ${n}`, colourNote: "Gambar sekadar ilustrasi, ikut gambar rasmi Toyota.", colTap: "Sentuh kereta untuk tukar warna",
     photoAlt: (n, c) => `Toyota ${n} warna ${c}`,
     h2Faq: n => `Soalan pasal Toyota ${n}`,
     faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
@@ -126,7 +126,7 @@ const TXT = {
     calcOk: "Estimate only, subject to bank approval.",
     calcVan: "No monthly estimate for vans.",
     calcFull: "Full instalment calculator", seePhotos: "Switch colours & see photos",
-    h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.",
+    h2Colour: n => `Toyota ${n} colours`, colourNote: "Pictures are for illustration, from Toyota's official images.", colTap: "Tap the car to change colour",
     photoAlt: (n, c) => `Toyota ${n} in ${c}`,
     h2Faq: n => `Toyota ${n} questions`,
     faq: ({ n, y, from, to, count, date, mo, maxReb, choiceF, minM, minMName, van }) => [
@@ -270,7 +270,7 @@ function modelPage(lang, D, m, ctx) {
     (groups.get(key) || groups.set(key, { names: [], cols: g.cols }).get(key)).names.push(g.name);
   }
   const colourBlocks = [...groups.values()].map(gr => `<div class="p-colgroup"><h3>${gr.names.map(esc).join(" · ")}</h3><ul class="p-chips">${gr.cols.map(c => `<li${c.p ? ' class="paid"' : ""}><i style="background:${esc(c.hex || "#999")}"></i>${esc(c.n)}${c.p ? ` <em>+${rm(c.p)}</em>` : ""}</li>`).join("")}</ul></div>`).join("\n");
-  const gallery = [...shots.values()].slice(0, 8).map(c => `<figure><img src="/${esc(c.img)}" alt="${esc(T.photoAlt(n, c.n))}" loading="lazy" width="900" height="450"><figcaption>${esc(c.n)}</figcaption></figure>`).join("");
+  const gallery = [...shots.values()].slice(0, 8).map(c => `<figure data-hex="${esc(c.hex || "#999")}"><img src="/${esc(c.img)}" alt="${esc(T.photoAlt(n, c.n))}" loading="lazy" width="900" height="450"><figcaption>${esc(c.n)}</figcaption></figure>`).join("");
 
   const others = D.models.filter(x => x.id !== m.id).map(x => `<a href="${urlOf(lang, x.id)}"><img src="/${esc(x.cut)}" alt="" loading="lazy" width="150" height="60"><b>${esc(x.name)}</b><span>${T.fromW} ${rm(Math.min(...x.grades.map(g => g.price)))}*</span></a>`).join("");
 
@@ -292,7 +292,8 @@ ${switchBar(lang)}
 </section>
 ${colourBlocks ? `<section>
   <h2>${T.h2Colour(esc(n))}</h2>
-  ${gallery ? `<div class="p-gallery">${gallery}</div><p class="p-note">${T.colourNote}</p>` : ""}
+  ${gallery ? `<div class="p-gallery" data-tap="${esc(T.colTap)}">${gallery}</div><p class="p-note">${T.colourNote}</p>
+  <script src="/colview.js?v=${ctx.cv}" defer></script>` : ""}
   ${colourBlocks}
 </section>` : ""}
 <section>
@@ -601,6 +602,7 @@ export function buildSeo(root, data) {
   const v = existsSync(cssFile) ? [...readFileSync(cssFile, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
   const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("en-GB"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v };
   const verOf = f => [...readFileSync(path.join(root, f), "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36);
+  ctx.cv = verOf("colview.js");
   const srchCss = "search.css?v=" + verOf("search.css"), srchJs = "search.js?v=" + verOf("search.js");
   SEARCH_HEAD = `<link rel="stylesheet" href="/${srchCss}">\n<script src="/${srchJs}" defer></script>\n`;
   const write = (rel, txt) => { const f = path.join(root, rel); mkdirSync(path.dirname(f), { recursive: true }); const old = existsSync(f) ? readFileSync(f, "utf8").replace(/\r\n/g, "\n") : null; if (old !== txt) writeFileSync(f, txt); };

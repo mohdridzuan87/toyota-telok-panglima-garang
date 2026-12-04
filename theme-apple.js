@@ -7,8 +7,8 @@
   const D = window.TOYOTA; if (!D || !D.models) return;
   const EN = root.lang === "en", BASE = window.SITE_BASE || "";
   const T = EN
-    ? { eye: "Colours", h: "Take a closer look.", sub: "Scroll to see every colour, straight from Toyota Malaysia's official pictures.", cta: "Calculate instalment", ask: "Ask Wan Jasni about stock", extra: p => `+RM${p.toLocaleString("en-MY")}` }
-    : { eye: "Warna", h: "Lihat lebih dekat.", sub: "Skrol untuk tengok setiap warna, terus dari gambar rasmi Toyota Malaysia.", cta: "Kira ansuran", ask: "Tanya stok dengan Wan Jasni", extra: p => `+RM${p.toLocaleString("ms-MY")}` };
+    ? { eye: "Colours", h: "Take a closer look.", sub: "Tap the car to change colour, straight from Toyota Malaysia's official pictures.", tap: "Tap the car to change colour", cta: "Calculate instalment", ask: "Ask Wan Jasni about stock", extra: p => `+RM${p.toLocaleString("en-MY")}` }
+    : { eye: "Warna", h: "Lihat lebih dekat.", sub: "Sentuh kereta untuk tukar warna, terus dari gambar rasmi Toyota Malaysia.", tap: "Sentuh kereta untuk tukar warna", cta: "Kira ansuran", ask: "Tanya stok dengan Wan Jasni", extra: p => `+RM${p.toLocaleString("ms-MY")}` };
 
   // Model pameran: pilih varian dengan paling banyak gambar warna (utamakan Corolla Cross)
   const pickGrade = m => (m.grades || []).map(g => ({ g, cols: (g.cols || []).filter(c => c.img && !c.illus) })).sort((a, b) => b.cols.length - a.cols.length)[0];
@@ -16,14 +16,14 @@
   let pick = null;
   for (const id of order) { const m = D.models.find(x => x.id === id); const p = m && pickGrade(m); if (p && p.cols.length >= 3) { pick = { m, ...p }; break; } }
   if (!pick) return;
-  const cols = pick.cols.slice(0, 6), n = cols.length;
+  const cols = pick.cols.slice(0, 10), n = cols.length; // semua warna yang ada untuk model (had 10)
 
   const sec = document.createElement("section");
   sec.className = "ap-show"; sec.style.setProperty("--n", n);
   sec.innerHTML = `<div class="ap-pin">
     <div class="ap-glow"></div>
     <div class="wrap ap-head"><p class="eyebrow">${T.eye}</p><h2>${T.h}</h2><p class="sub">${T.sub}</p></div>
-    <div class="ap-stage">${cols.map((c, i) => `<img src="${BASE + c.img}" alt="Toyota ${pick.m.name} ${c.n}" ${i ? 'loading="lazy"' : ""} data-i="${i}">`).join("")}</div>
+    <div class="ap-stage" role="button" tabindex="0" aria-label="${T.tap}">${cols.map((c, i) => `<img src="${BASE + c.img}" alt="Toyota ${pick.m.name} ${c.n}" ${i ? 'loading="lazy"' : ""} data-i="${i}">`).join("")}</div>
     <div class="wrap ap-foot">
       <div class="ap-name"><strong>${pick.g.name}</strong><span id="apCol"></span></div>
       <div class="ap-dots" role="group" aria-label="${T.eye}">${cols.map((c, i) => `<button type="button" data-i="${i}" style="--c:${c.hex}" aria-label="${c.n}"></button>`).join("")}</div>
@@ -65,6 +65,14 @@
     const r = sec.getBoundingClientRect(), len = r.height - innerHeight, top = scrollY + r.top;
     scrollTo({ top: top + len * (0.15 + 0.85 * (i + 0.5) / n), behavior: reduce ? "auto" : "smooth" });
   }));
+  // Sentuh / tekan kereta: terus tukar ke warna seterusnya (loop). Kedudukan skrol dilaras serta-merta supaya skrol tak tukar balik.
+  const goTo = i => {
+    i = (i + n) % n; setCol(i);
+    const r = sec.getBoundingClientRect(), len = r.height - innerHeight, top = scrollY + r.top;
+    scrollTo({ top: top + len * (0.15 + 0.85 * (i + 0.5) / n), behavior: "instant" });
+  };
+  stage.addEventListener("click", () => goTo(cur + 1));
+  stage.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo(cur + 1); } });
   // Butang kira ansuran: buka kalkulator dengan model & warna yang sedang dipapar
   sec.querySelector("#apCalc").addEventListener("click", () => {
     const btn = document.querySelector(`#cModels button[data-id="${pick.m.id}"]`); if (btn) btn.click();

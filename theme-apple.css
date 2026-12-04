@@ -184,3 +184,7 @@ html.theme-apple .ap-cta{justify-self:end}
 /* gambar warna di kad model: larutkan latar putih ke kad kelabu */
 html.theme-apple .stage-car{mix-blend-mode:multiply}
 html.theme-apple .stage-car img{filter:none}
+
+/* sentuh kereta tukar warna */
+html.theme-apple .ap-stage{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html.theme-apple .ap-stage:focus-visible{outline:3px solid var(--a-blue);outline-offset:-6px;border-radius:18px}

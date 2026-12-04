@@ -60,6 +60,24 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 figure{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
 figure img{width:100%;aspect-ratio:2/1;object-fit:contain}
 figcaption{font-size:13px;font-weight:600;margin-top:8px}
+/* Warna: sentuh kereta terus tukar warna (colview.js) */
+.p-colview{--c:#888;position:relative;border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;padding:8px 12px 16px}
+.p-colview::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 46%,color-mix(in srgb,var(--c) 42%,transparent),transparent 74%);opacity:.5;transition:background .6s ease}
+.p-colcar{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.p-colstage{display:block;position:relative;width:min(100%,760px);margin:0 auto;aspect-ratio:2/1}
+.p-colstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.985);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.p-colstage img.on{opacity:1;transform:none}
+.p-colcar:active .p-colstage img.on{transform:scale(.985)}
+.p-colcar:focus-visible{outline:3px solid #0066cc;outline-offset:2px;border-radius:16px}
+.p-coltap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(29,29,31,.82);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;transition:opacity .3s}
+.p-colview.used .p-coltap{opacity:0}
+.p-colfoot{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin-top:6px;text-align:center}
+.p-colname{font-size:16px;font-weight:800}
+.p-colcount{font-size:12.5px;color:var(--grey);font-weight:600}
+.p-coldots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;margin-top:6px}
+.p-coldots button{width:28px;height:28px;border-radius:50%;border:0;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);outline:2px solid transparent;outline-offset:3px;cursor:pointer;transition:outline-color .25s,transform .25s}
+.p-coldots button.on{outline-color:#0066cc;transform:scale(1.08)}
+@media (max-width:760px){.p-colview{border-radius:18px;padding:6px 6px 14px}.p-coldots button{width:30px;height:30px}}
 .p-colgroup{margin-top:18px}
 .p-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .p-chips li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px}
