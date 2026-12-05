@@ -152,3 +152,6 @@ html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
   html.bm a.l-bm.mm-wa{display:inline-grid!important}
 }
 @media (min-width:1100px) and (max-width:1279px) and (min-height:501px){.mm{gap:20px}}
+/* Logo tandatangan Wan Jasni (ganti teks jenama, teks kekal untuk capaian/SEO) */
+.mm-brand{font-size:0!important;line-height:0;width:112px;height:32px;background:url(/img/wan-jasni-signature.png) left center/contain no-repeat;color:transparent;overflow:hidden;flex:none}
+@media (min-width:1100px){.mm-brand{width:124px;height:35px}}
