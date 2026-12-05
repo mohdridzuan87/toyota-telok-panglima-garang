@@ -5,6 +5,8 @@
 import { careSection } from "./care.mjs";
 import { buildSearch } from "./search.mjs";
 import { rebatePage, rebateRows, rebateUrl, rebateText } from "./rebate-pages.mjs";
+import { loanPage, loanUrl, loanText } from "./loan-page.mjs";
+import { serviceCostPage, serviceCostUrl, serviceCostText } from "./service-hub.mjs";
 import { servicePage, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText, serviceNote } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -558,6 +560,8 @@ function homeBlock(lang, D, ctx) {
 ${D.models.map(m => `      <li><a href="${urlOf(lang, m.id).slice(lang === "en" ? 4 : 1)}">${homeSide(m)}<b>Toyota ${esc(m.name)}</b><span>${T.fromW} ${rm(Math.min(...m.grades.map(g => g.price)))}*</span></a></li>`).join("\n")}
     </ul>
     <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>${Object.keys(SERVICE).length ? `\n    <p class="price-all"><a href="${lang === "en" ? "../maxcheck/" : "maxcheck/?lang=bm"}">${serviceHubText(lang)} →</a></p>` : ""}${REBATE ? `\n    <p class="price-all"><a href="${rebateUrl(lang).slice(lang === "en" ? 4 : 1)}">${rebateText(lang, T.month(REBATE.month))} →</a></p>` : ""}
+    <p class="price-all"><a href="${loanUrl(lang).slice(lang === "en" ? 4 : 1)}">${loanText(lang)} →</a></p>${Object.keys(SERVICE).length ? `
+    <p class="price-all"><a href="${serviceCostUrl(lang).slice(lang === "en" ? 4 : 1)}">${serviceCostText(lang)} →</a></p>` : ""}
   </div>
 </section>
 <!-- SEO-HARGA:END -->`;
@@ -591,6 +595,12 @@ Price facts (data checked ${ctx.date.en}):
 ## Toyota rebates and promotions
 - [Toyota monthly rebate and promotions by model](${HOME}/en/rebate/) (Bahasa Malaysia: ${HOME}/rebate/)
 
+## Toyota service cost (hub)
+- [Toyota service cost, Compulsory 1st and 2nd Service for every model](${HOME}/en/service/) (Bahasa Malaysia: ${HOME}/service/)
+
+## Toyota loan calculator
+- [Toyota car loan calculator, monthly instalment estimate, flat rate vs EIR](${HOME}/en/loan-calculator/) (Bahasa Malaysia: ${HOME}/loan-calculator/)
+
 ## Toyota service prices (text tables by kilometre, from Toyota Malaysia Maxcheck)
 - [All models, pick your car](${HOME}/maxcheck/) (Bahasa Malaysia: ${HOME}/maxcheck/?lang=bm)
 ${Object.entries(SERVICE).map(([id, m]) => `- [Toyota ${[m.name.replace(/^Toyota\s+/i, ""), ...(m.also || [])].join(" & ")} service price](${HOME}${serviceUrl("en", id)}) (Bahasa Malaysia: ${HOME}${serviceUrl("ms", id)}), checked ${m.checkedAt}`).join("\n")}
@@ -605,6 +615,8 @@ function sitemap(D, lastmod) {
     <xhtml:link rel="alternate" hreflang="ms" href="${HOME}${ms}"/><xhtml:link rel="alternate" hreflang="en" href="${HOME}${en}"/></url>`).join("\n");
   const rows = [pair("/", "/en/"), pair(urlOf("ms"), urlOf("en")), ...D.models.map(m => pair(urlOf("ms", m.id), urlOf("en", m.id)))];
   rows.splice(1, 0, ...["pricelist", "maxcheck", "brochure"].map(p => `  <url><loc>${HOME}/${p}/</loc><lastmod>${lastmod}</lastmod></url>`));
+  rows.push(pair(loanUrl("ms"), loanUrl("en")));
+  if (Object.keys(SERVICE).length) rows.push(pair(serviceCostUrl("ms"), serviceCostUrl("en")));
   if (REBATE) rows.push(pair(rebateUrl("ms"), rebateUrl("en")).replace(/<lastmod>[^<]*/g, "<lastmod>" + REBATE.checkedAt));
   for (const [id, m] of Object.entries(SERVICE)) rows.push(pair(serviceUrl("ms", id), serviceUrl("en", id)).replace(/<lastmod>[^<]*/g, "<lastmod>" + m.checkedAt));
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -635,7 +647,7 @@ export function buildSeo(root, data) {
   const v = existsSync(cssFile) ? [...readFileSync(cssFile, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
   const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("en-GB"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v, siteDate };
   const verOf = f => [...readFileSync(path.join(root, f), "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36);
-  ctx.cv = verOf("colview.js");
+  ctx.cv = verOf("colview.js"); ctx.dv = verOf("data.js"); ctx.lv = verOf("loan-calc.js");
   const srchCss = "search.css?v=" + verOf("search.css"), srchJs = "search.js?v=" + verOf("search.js");
   SEARCH_HEAD = `<link rel="stylesheet" href="/${srchCss}">\n<script src="/${srchJs}" defer></script>\n`;
   const write = (rel, txt) => { const f = path.join(root, rel); mkdirSync(path.dirname(f), { recursive: true }); const old = existsSync(f) ? readFileSync(f, "utf8").replace(/\r\n/g, "\n") : null; if (old !== txt) writeFileSync(f, txt); };
@@ -692,9 +704,11 @@ export function buildSeo(root, data) {
     }
     const svc = Object.entries(SERVICE);
     if (!svc.length) continue;
-    // /service/ (halaman gambar kereta lama) dialihkan ke /maxcheck/; GitHub Pages tiada 301, jadi meta refresh + canonical
-    const to = serviceHubUrl(lang);
-    write(`${lang === "ms" ? "service" : "en/service"}/index.html`, `<!doctype html>\n${MARK}\n<html lang="${lang}"><head><meta charset="utf-8"><title>Maxcheck | Wan Jasni</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${HOME}/maxcheck/"><script>location.replace(${JSON.stringify(to)});</script></head><body><p><a href="${to}">${serviceHubText(lang)}</a></p></body></html>\n`);
+    // /service/ kini hab kos service (Compulsory 1st & 2nd Service semua model); dulu dialihkan ke /maxcheck/ (Wan 5 Dis 2026)
+    write(`${lang === "ms" ? "service" : "en/service"}/index.html`, serviceCostPage(lang, SERVICE, ctx, {
+      shell, esc, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), serviceUrl: id => serviceUrl(lang, id), sheetUrl: serviceHubUrl(lang),
+      listUrl: urlOf(lang), loanUrl: loanUrl(lang), fmtDate: () => ctx.date.en
+    })); pages++;
     // buang halaman model yang sudah tiada (hanya folder yang dijana skrip ini)
     const base = path.join(root, lang === "ms" ? "service" : "en/service");
     for (const e of readdirSync(base, { withFileTypes: true })) {
@@ -706,9 +720,16 @@ export function buildSeo(root, data) {
   if (REBATE) for (const lang of ["ms", "en"]) {
     const T = TXT[lang], f = path.join(root, "rebate.css");
     write(rebateUrl(lang).slice(1) + "index.html", rebatePage(lang, REBATE, D, ctx, {
-      shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, month: s => T.month(s), priceUrl: id => urlOf(lang, id), listUrl: urlOf(lang),
+      shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, month: s => T.month(s), priceUrl: id => urlOf(lang, id), listUrl: urlOf(lang), loanUrl: loanUrl(lang),
       css: [...readFileSync(f, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36),
       fmtDate: () => ctx.date.en // satu tarikh untuk semua halaman (siteDate)
+    })); pages++;
+  }
+  for (const lang of ["ms", "en"]) {
+    const T = TXT[lang];
+    write(loanUrl(lang).slice(1) + "index.html", loanPage(lang, D, ctx, {
+      shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, listUrl: urlOf(lang), rebateUrl: REBATE ? rebateUrl(lang) : "", svcUrl: "/maxcheck/" + (lang === "ms" ? "?lang=bm" : ""),
+      css: stampOf("loan.css"), fmtDate: () => ctx.date.en
     })); pages++;
   }
   const found = buildSearch(root, { models: D.models }); // selepas semua halaman siap ditulis

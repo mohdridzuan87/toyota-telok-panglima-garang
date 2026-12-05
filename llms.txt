@@ -21,6 +21,12 @@ Price facts (data checked 5 December 2026):
 ## Toyota rebates and promotions
 - [Toyota monthly rebate and promotions by model](https://wanjasni.my/en/rebate/) (Bahasa Malaysia: https://wanjasni.my/rebate/)
 
+## Toyota service cost (hub)
+- [Toyota service cost, Compulsory 1st and 2nd Service for every model](https://wanjasni.my/en/service/) (Bahasa Malaysia: https://wanjasni.my/service/)
+
+## Toyota loan calculator
+- [Toyota car loan calculator, monthly instalment estimate, flat rate vs EIR](https://wanjasni.my/en/loan-calculator/) (Bahasa Malaysia: https://wanjasni.my/loan-calculator/)
+
 ## Toyota service prices (text tables by kilometre, from Toyota Malaysia Maxcheck)
 - [All models, pick your car](https://wanjasni.my/maxcheck/) (Bahasa Malaysia: https://wanjasni.my/maxcheck/?lang=bm)
 - [Toyota 86 service price](https://wanjasni.my/en/service/86/) (Bahasa Malaysia: https://wanjasni.my/service/86/), checked 2026-12-05

@@ -51,7 +51,7 @@
       if (tokens.length > 1 && joined.length >= 5 && e.tj.includes(joined)) { sum += 12; matched = tokens.length; }
       if (!matched) return null;
       // halaman ringkas didahulukan (cth. "Vios" sebelum "Vios GR Sport"); harga service hanya diutamakan bila dicari
-      sum += ({ home: 3, price: 4, rebate: 3, mx: 2, sheet: 1, br: 1, care: 1, faq: 0, service: 0 })[e.c] || 0;
+      sum += ({ home: 3, price: 4, rebate: 3, loan: 3, mx: 2, sheet: 1, br: 1, care: 1, faq: 0, service: 0 })[e.c] || 0;
       if (e.c === "service") sum += wantsService ? 4 : -2;
       sum -= e.tw.length * 0.25;
       return { e, sum, matched };

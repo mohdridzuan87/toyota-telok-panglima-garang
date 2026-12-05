@@ -12,7 +12,7 @@ const slug = t => norm(t).toLowerCase().replace(/ /g, "-");
 const S = {
   ms: {
     crumb: "Rebate",
-    title: mo => `Rebate Toyota ${mo}: Promosi Setiap Model | Wan Jasni`,
+    title: mo => `Rebate Toyota ${mo} Malaysia: Promosi Setiap Model | Wan Jasni`,
     desc: (mo, n, max, date) => `Rebate dan promosi Toyota ${mo} di Semenanjung: ${n} pilihan model, nilai promo paling tinggi ${max}, dengan harga OTR setiap varian. Semakan ${date}. Tertakluk pada terma dan syarat.`,
     eye: () => "Semenanjung Malaysia", upd: d => `Dikemas kini: ${d}`,
     h1: mo => `Rebate Toyota ${mo}`,
@@ -35,7 +35,7 @@ const S = {
       ["Macam mana nak tahu jumlah sebenar untuk kereta saya?", "WhatsApp Wan Jasni dengan model dan varian yang awak nak. Wan Jasni akan semak promo yang terpakai dan sediakan pecahan harga."]
     ],
     source: "Sumber: promosi bulanan di laman Toyota Malaysia ›",
-    all: "Senarai Harga Toyota Semua Model",
+    all: "Senarai Harga Toyota Semua Model", loan: "Loan Calculator Toyota",
     link: mo => `Rebate Toyota ${mo}`,
     foot: date => `*Harga boleh berubah bila-bila masa dari tarikh laman ini dikemas kini. Harga berdasarkan untuk Semenanjung Malaysia sahaja. Harga on-the-road (Individual Private) dah masuk SST, belum masuk insurans dan belum tolak rebate. Promosi ikut laman Toyota Malaysia (semakan ${date}), tertakluk pada terma dan syarat, dan boleh berubah mengikut budi bicara UMW Toyota Motor. Ini laman peribadi Wan Jasni, bukan laman rasmi UMW Toyota Motor.`
   },
@@ -64,7 +64,7 @@ const S = {
       ["How do I find the actual amount for my car?", "WhatsApp Wan Jasni with the model and variant you want. Wan Jasni will check which promotion applies and prepare a price breakdown."]
     ],
     source: "Source: monthly promotions on the Toyota Malaysia website ›",
-    all: "Toyota Price List, All Models",
+    all: "Toyota Price List, All Models", loan: "Toyota Loan Calculator",
     link: mo => `Toyota Rebate ${mo}`,
     foot: date => `*Prices may change at any time after the date this site was updated. Prices apply to Peninsular Malaysia only. OTR prices (Individual Private) include SST, without insurance and without rebate. Promotions follow the Toyota Malaysia website (checked ${date}), are subject to terms and conditions and may change at UMW Toyota Motor's discretion. This site is run personally by a sales advisor and is not an official UMW Toyota Motor website.`
   }
@@ -82,7 +82,7 @@ export function rebateRows(R, D) {
 }
 
 export function rebatePage(lang, R, D, ctx, helpers) {
-  const { shell, esc, waBtn, crumbs, home, navHome, month, fmtDate, priceUrl, listUrl, css } = helpers;
+  const { shell, esc, waBtn, crumbs, home, navHome, month, fmtDate, priceUrl, listUrl, css, loanUrl } = helpers;
   const T = S[lang], mo = month(R.month), date = fmtDate(R.checkedAt), rows = rebateRows(R, D);
   const max = rm(rows[0].amount), top = rows.filter(r => r.amount === rows[0].amount).map(r => r.name).join(", ");
   const faq = T.faq({ mo, n: rows.length, max, top, date });
@@ -124,7 +124,7 @@ ${none.length ? `<section>
 <section>
   <h2>${T.faqH(esc(mo))}</h2>
   ${faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n  ")}
-  <div class="p-actions"><a class="p-btn p-ghost" href="${listUrl}">${T.all}</a></div>
+  <div class="p-actions"><a class="p-btn p-ghost" href="${listUrl}">${T.all}</a>${loanUrl ? `<a class="p-btn p-ghost" href="${loanUrl}">${T.loan}</a>` : ""}</div>
   <p class="rb-src"><a href="${esc(R.source)}" target="_blank" rel="noopener">${T.source}</a></p>
 </section>`;
 

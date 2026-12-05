@@ -32,8 +32,8 @@ const oneLang = (h, lang) => {
 };
 
 const T = {
-  bm: { home: "Halaman utama", price: "Harga & ansuran", service: "Harga service", rebate: "Rebate", faq: "Soalan lazim", care: "Penjagaan kereta", sheet: "Senarai harga rasmi", mx: "Maxcheck", br: "E-Brochure" },
-  en: { home: "Home page", price: "Price & instalment", service: "Service price", rebate: "Rebate", faq: "FAQ", care: "Car care", sheet: "Official price list", mx: "Maxcheck", br: "E-Brochure" }
+  bm: { home: "Halaman utama", price: "Harga & ansuran", service: "Harga service", rebate: "Rebate", loan: "Loan calculator", faq: "Soalan lazim", care: "Penjagaan kereta", sheet: "Senarai harga rasmi", mx: "Maxcheck", br: "E-Brochure" },
+  en: { home: "Home page", price: "Price & instalment", service: "Service price", rebate: "Rebate", loan: "Loan calculator", faq: "FAQ", care: "Car care", sheet: "Official price list", mx: "Maxcheck", br: "E-Brochure" }
 };
 // kata kunci tambahan (apa yang orang taip, tak semestinya tertulis di halaman itu)
 const EXTRA = {
@@ -113,6 +113,16 @@ export function buildSearch(root, { models = [] } = {}) {
   for (const [l, rel, u] of [["bm", "rebate/index.html", "/rebate/"], ["en", "en/rebate/index.html", "/en/rebate/"]]) {
     const h = clean(read(rel));
     if (h) add(l, "rebate", u, first(h, /<h1\b[^>]*>([\s\S]*?)<\/h1>/), metaDesc(h), phrases(h), "rebate rebat promosi promo promotion diskaun discount offer tawaran bulan month");
+  }
+  // 4b) loan calculator + halaman kawasan + hab service
+  for (const [l, rel, u, kind, extra] of [
+    ["bm", "loan-calculator/index.html", "/loan-calculator/", "loan", "loan calculator kalkulator kira ansuran bulanan instalment monthly payment deposit flat rate kadar eir faedah interest tempoh tahun 9 hutang pinjaman bank"],
+    ["en", "en/loan-calculator/index.html", "/en/loan-calculator/", "loan", "loan calculator kalkulator kira ansuran bulanan instalment monthly payment deposit flat rate kadar eir faedah interest tempoh tahun 9 hutang pinjaman bank"],
+    ["bm", "service/index.html", "/service/", "service", "service servis maxcheck kos cost harga price compulsory 1st 2nd pertama kedua berkala periodic maintenance semua model all models"],
+    ["en", "en/service/index.html", "/en/service/", "service", "service servis maxcheck kos cost harga price compulsory 1st 2nd pertama kedua berkala periodic maintenance semua model all models"]
+  ]) {
+    const h = clean(read(rel));
+    if (h) add(l, kind, u, first(h, /<h1\b[^>]*>([\s\S]*?)<\/h1>/), metaDesc(h), phrases(h), extra);
   }
   // 5) Maxcheck (+ penjagaan kereta), senarai harga rasmi, E-Brochure: halaman dua bahasa
   for (const [kind, rel, u, extra] of [
