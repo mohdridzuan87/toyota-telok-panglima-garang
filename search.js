@@ -196,6 +196,48 @@
     if (bg && !/rgba(0, 0, 0, 0)|transparent/.test(bg)) sp.style.background = bg;
     document.body.appendChild(sp);
     document.body.appendChild(a);
+
+    // Boleh diseret ke mana-mana dalam halaman. Kedudukan TIDAK disimpan: bila bertukar halaman (atau kembali dari cache), ia balik ke kanan bawah.
+    // Klik biasa (gerak <6px) tetap buka WhatsApp; selepas diseret, klik itu dibatalkan.
+    a.draggable = false;
+    a.addEventListener("dragstart", e => e.preventDefault());
+    let sx = 0, sy = 0, ox = 0, oy = 0, pid = null, moved = false, swallow = false;
+    const place = (x, y) => {
+      const w = document.documentElement.clientWidth, h = window.innerHeight, r = a.getBoundingClientRect();
+      const m = 8; // jarak minimum dari tepi skrin
+      a.style.left = Math.max(m, Math.min(x, w - r.width - m)) + "px";
+      a.style.top = Math.max(m, Math.min(y, h - r.height - m)) + "px";
+    };
+    a.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      const r = a.getBoundingClientRect();
+      sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; pid = e.pointerId; moved = false;
+      try { a.setPointerCapture(pid); } catch (x) { /* tidak disokong */ }
+    });
+    a.addEventListener("pointermove", e => {
+      if (pid === null || e.pointerId !== pid) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved) {
+        if (Math.hypot(dx, dy) < 6) return;
+        moved = true; a.classList.add("wa-fab-drag");
+        a.style.right = "auto"; a.style.bottom = "auto";
+      }
+      place(ox + dx, oy + dy);
+      e.preventDefault();
+    });
+    const end = e => {
+      if (pid === null || e.pointerId !== pid) return;
+      try { a.releasePointerCapture(pid); } catch (x) { /* sudah dilepas */ }
+      pid = null; a.classList.remove("wa-fab-drag");
+      if (moved) { swallow = true; setTimeout(() => { swallow = false; }, 0); }
+    };
+    a.addEventListener("pointerup", end);
+    a.addEventListener("pointercancel", end);
+    a.addEventListener("click", e => { if (swallow) { e.preventDefault(); e.stopPropagation(); } }, true);
+    // Kekalkan dalam skrin bila saiz tetingkap/orientasi berubah (hanya jika sudah diseret)
+    window.addEventListener("resize", () => { if (a.style.left) place(parseFloat(a.style.left) || 0, parseFloat(a.style.top) || 0); });
+    // Kembali dari cache pelayar (butang Back): tetapkan semula ke kanan bawah
+    window.addEventListener("pageshow", e => { if (e.persisted) { a.style.left = a.style.top = a.style.right = a.style.bottom = ""; } });
   };
   document.body ? add() : document.addEventListener("DOMContentLoaded", add);
 })();
