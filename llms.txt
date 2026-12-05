@@ -2,7 +2,7 @@
 
 > Wan Jasni is a Toyota Sales Advisor at Panglima City Motor Sdn Bhd, Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor, Malaysia. Wan Jasni covers the whole of Peninsular Malaysia. WhatsApp: +60 16-331 3607. TikTok: https://www.tiktok.com/@wan.jasni. This is a personal sales advisor website, not an official UMW Toyota Motor website.
 
-Price facts (data checked 2 December 2026):
+Price facts (data checked 5 December 2026):
 - Prices are Toyota Malaysia on-the-road (Individual Private) prices for Peninsular Malaysia, including SST, excluding insurance, before any rebate.
 - Rebates are the December 2026 rebates listed on the Toyota Malaysia website, subject to terms and conditions.
 - Monthly instalment figures on the model pages are estimates (10% deposit, 9 years, 2.30% flat rate per year). Bank approval and actual rates vary.
@@ -23,48 +23,48 @@ Price facts (data checked 2 December 2026):
 
 ## Toyota service prices (text tables by kilometre, from Toyota Malaysia Maxcheck)
 - [All models, pick your car](https://wanjasni.my/maxcheck/) (Bahasa Malaysia: https://wanjasni.my/maxcheck/?lang=bm)
-- [Toyota 86 service price](https://wanjasni.my/en/service/86/) (Bahasa Malaysia: https://wanjasni.my/service/86/), checked 2026-12-02
-- [Toyota Corolla Altis service price](https://wanjasni.my/en/service/corolla-altis/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-altis/), checked 2026-12-02
-- [Toyota Camry service price](https://wanjasni.my/en/service/camry/) (Bahasa Malaysia: https://wanjasni.my/service/camry/), checked 2026-12-02
-- [Toyota Vios service price](https://wanjasni.my/en/service/vios/) (Bahasa Malaysia: https://wanjasni.my/service/vios/), checked 2026-12-02
-- [Toyota C-HR service price](https://wanjasni.my/en/service/c-hr/) (Bahasa Malaysia: https://wanjasni.my/service/c-hr/), checked 2026-12-02
-- [Toyota Corolla Cross service price](https://wanjasni.my/en/service/corolla-cross/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-cross/), checked 2026-12-02
-- [Toyota Corolla Cross HEV & Corolla Cross HEV GR Sport service price](https://wanjasni.my/en/service/corolla-cross-hev/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-cross-hev/), checked 2026-12-02
-- [Toyota Fortuner service price](https://wanjasni.my/en/service/fortuner/) (Bahasa Malaysia: https://wanjasni.my/service/fortuner/), checked 2026-12-02
-- [Toyota RAV4 service price](https://wanjasni.my/en/service/rav4/) (Bahasa Malaysia: https://wanjasni.my/service/rav4/), checked 2026-12-02
-- [Toyota Rush service price](https://wanjasni.my/en/service/rush/) (Bahasa Malaysia: https://wanjasni.my/service/rush/), checked 2026-12-02
-- [Toyota Harrier service price](https://wanjasni.my/en/service/harrier/) (Bahasa Malaysia: https://wanjasni.my/service/harrier/), checked 2026-12-02
-- [Toyota bZ4X service price](https://wanjasni.my/en/service/bz4x/) (Bahasa Malaysia: https://wanjasni.my/service/bz4x/), checked 2026-12-02
-- [Toyota Urban Cruiser service price](https://wanjasni.my/en/service/urban-cruiser/) (Bahasa Malaysia: https://wanjasni.my/service/urban-cruiser/), checked 2026-12-02
-- [Toyota Yaris Cross HEV service price](https://wanjasni.my/en/service/yaris-cross-hev/) (Bahasa Malaysia: https://wanjasni.my/service/yaris-cross-hev/), checked 2026-12-02
-- [Toyota Yaris Cross service price](https://wanjasni.my/en/service/yaris-cross/) (Bahasa Malaysia: https://wanjasni.my/service/yaris-cross/), checked 2026-12-02
-- [Toyota Alphard service price](https://wanjasni.my/en/service/alphard/) (Bahasa Malaysia: https://wanjasni.my/service/alphard/), checked 2026-12-02
-- [Toyota Avanza service price](https://wanjasni.my/en/service/avanza/) (Bahasa Malaysia: https://wanjasni.my/service/avanza/), checked 2026-12-02
-- [Toyota Innova service price](https://wanjasni.my/en/service/innova/) (Bahasa Malaysia: https://wanjasni.my/service/innova/), checked 2026-12-02
-- [Toyota Sienta service price](https://wanjasni.my/en/service/sienta/) (Bahasa Malaysia: https://wanjasni.my/service/sienta/), checked 2026-12-02
-- [Toyota Vellfire service price](https://wanjasni.my/en/service/vellfire/) (Bahasa Malaysia: https://wanjasni.my/service/vellfire/), checked 2026-12-02
-- [Toyota Veloz service price](https://wanjasni.my/en/service/veloz/) (Bahasa Malaysia: https://wanjasni.my/service/veloz/), checked 2026-12-02
-- [Toyota Hilux service price](https://wanjasni.my/en/service/hilux/) (Bahasa Malaysia: https://wanjasni.my/service/hilux/), checked 2026-12-02
-- [Toyota Hilux BEV service price](https://wanjasni.my/en/service/hilux-bev/) (Bahasa Malaysia: https://wanjasni.my/service/hilux-bev/), checked 2026-12-02
-- [Toyota Hiace service price](https://wanjasni.my/en/service/hiace/) (Bahasa Malaysia: https://wanjasni.my/service/hiace/), checked 2026-12-02
-- [Toyota Yaris service price](https://wanjasni.my/en/service/yaris/) (Bahasa Malaysia: https://wanjasni.my/service/yaris/), checked 2026-12-02
-- [Toyota GR Supra service price](https://wanjasni.my/en/service/gr-supra/) (Bahasa Malaysia: https://wanjasni.my/service/gr-supra/), checked 2026-12-02
-- [Toyota GR Yaris service price](https://wanjasni.my/en/service/gr-yaris/) (Bahasa Malaysia: https://wanjasni.my/service/gr-yaris/), checked 2026-12-02
-- [Toyota GR 86 service price](https://wanjasni.my/en/service/gr-86/) (Bahasa Malaysia: https://wanjasni.my/service/gr-86/), checked 2026-12-02
-- [Toyota GR Corolla service price](https://wanjasni.my/en/service/gr-corolla/) (Bahasa Malaysia: https://wanjasni.my/service/gr-corolla/), checked 2026-12-02
-- [Toyota Corolla GR Sport service price](https://wanjasni.my/en/service/corolla-gr-sport/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-gr-sport/), checked 2026-12-02
-- [Toyota Vios GR Sport service price](https://wanjasni.my/en/service/vios-grs/) (Bahasa Malaysia: https://wanjasni.my/service/vios-grs/), checked 2026-12-02
-- [Toyota Corolla Cross GR Sport service price](https://wanjasni.my/en/service/corolla-cross-gr-s/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-cross-gr-s/), checked 2026-12-02
-- [Toyota Hilux GR Sport service price](https://wanjasni.my/en/service/hilux-grs/) (Bahasa Malaysia: https://wanjasni.my/service/hilux-grs/), checked 2026-12-02
-- [Toyota Camry HEV service price](https://wanjasni.my/en/service/camry-hev/) (Bahasa Malaysia: https://wanjasni.my/service/camry-hev/), checked 2026-12-02
-- [Toyota Innova Zenix HEV service price](https://wanjasni.my/en/service/innova-zenix-hev/) (Bahasa Malaysia: https://wanjasni.my/service/innova-zenix-hev/), checked 2026-12-02
-- [Toyota Vios HEV & Vios HEV GR Sport service price](https://wanjasni.my/en/service/vios-hev/) (Bahasa Malaysia: https://wanjasni.my/service/vios-hev/), checked 2026-12-02
-- [Toyota Harrier HEV service price](https://wanjasni.my/en/service/harrier-hev/) (Bahasa Malaysia: https://wanjasni.my/service/harrier-hev/), checked 2026-12-02
-- [Toyota Prius service price](https://wanjasni.my/en/service/prius/) (Bahasa Malaysia: https://wanjasni.my/service/prius/), checked 2026-12-02
-- [Toyota Vellfire HEV service price](https://wanjasni.my/en/service/vellfire-hev/) (Bahasa Malaysia: https://wanjasni.my/service/vellfire-hev/), checked 2026-12-02
-- [Toyota Unser service price](https://wanjasni.my/en/service/unser/) (Bahasa Malaysia: https://wanjasni.my/service/unser/), checked 2026-12-02
-- [Toyota Estima (Previa) service price](https://wanjasni.my/en/service/previa/) (Bahasa Malaysia: https://wanjasni.my/service/previa/), checked 2026-12-02
-- [Toyota Wish service price](https://wanjasni.my/en/service/wish/) (Bahasa Malaysia: https://wanjasni.my/service/wish/), checked 2026-12-02
+- [Toyota 86 service price](https://wanjasni.my/en/service/86/) (Bahasa Malaysia: https://wanjasni.my/service/86/), checked 2026-12-05
+- [Toyota Corolla Altis service price](https://wanjasni.my/en/service/corolla-altis/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-altis/), checked 2026-12-05
+- [Toyota Camry service price](https://wanjasni.my/en/service/camry/) (Bahasa Malaysia: https://wanjasni.my/service/camry/), checked 2026-12-05
+- [Toyota Vios service price](https://wanjasni.my/en/service/vios/) (Bahasa Malaysia: https://wanjasni.my/service/vios/), checked 2026-12-05
+- [Toyota C-HR service price](https://wanjasni.my/en/service/c-hr/) (Bahasa Malaysia: https://wanjasni.my/service/c-hr/), checked 2026-12-05
+- [Toyota Corolla Cross service price](https://wanjasni.my/en/service/corolla-cross/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-cross/), checked 2026-12-05
+- [Toyota Corolla Cross HEV & Corolla Cross HEV GR Sport service price](https://wanjasni.my/en/service/corolla-cross-hev/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-cross-hev/), checked 2026-12-05
+- [Toyota Fortuner service price](https://wanjasni.my/en/service/fortuner/) (Bahasa Malaysia: https://wanjasni.my/service/fortuner/), checked 2026-12-05
+- [Toyota RAV4 service price](https://wanjasni.my/en/service/rav4/) (Bahasa Malaysia: https://wanjasni.my/service/rav4/), checked 2026-12-05
+- [Toyota Rush service price](https://wanjasni.my/en/service/rush/) (Bahasa Malaysia: https://wanjasni.my/service/rush/), checked 2026-12-05
+- [Toyota Harrier service price](https://wanjasni.my/en/service/harrier/) (Bahasa Malaysia: https://wanjasni.my/service/harrier/), checked 2026-12-05
+- [Toyota bZ4X service price](https://wanjasni.my/en/service/bz4x/) (Bahasa Malaysia: https://wanjasni.my/service/bz4x/), checked 2026-12-05
+- [Toyota Urban Cruiser service price](https://wanjasni.my/en/service/urban-cruiser/) (Bahasa Malaysia: https://wanjasni.my/service/urban-cruiser/), checked 2026-12-05
+- [Toyota Yaris Cross HEV service price](https://wanjasni.my/en/service/yaris-cross-hev/) (Bahasa Malaysia: https://wanjasni.my/service/yaris-cross-hev/), checked 2026-12-05
+- [Toyota Yaris Cross service price](https://wanjasni.my/en/service/yaris-cross/) (Bahasa Malaysia: https://wanjasni.my/service/yaris-cross/), checked 2026-12-05
+- [Toyota Alphard service price](https://wanjasni.my/en/service/alphard/) (Bahasa Malaysia: https://wanjasni.my/service/alphard/), checked 2026-12-05
+- [Toyota Avanza service price](https://wanjasni.my/en/service/avanza/) (Bahasa Malaysia: https://wanjasni.my/service/avanza/), checked 2026-12-05
+- [Toyota Innova service price](https://wanjasni.my/en/service/innova/) (Bahasa Malaysia: https://wanjasni.my/service/innova/), checked 2026-12-05
+- [Toyota Sienta service price](https://wanjasni.my/en/service/sienta/) (Bahasa Malaysia: https://wanjasni.my/service/sienta/), checked 2026-12-05
+- [Toyota Vellfire service price](https://wanjasni.my/en/service/vellfire/) (Bahasa Malaysia: https://wanjasni.my/service/vellfire/), checked 2026-12-05
+- [Toyota Veloz service price](https://wanjasni.my/en/service/veloz/) (Bahasa Malaysia: https://wanjasni.my/service/veloz/), checked 2026-12-05
+- [Toyota Hilux service price](https://wanjasni.my/en/service/hilux/) (Bahasa Malaysia: https://wanjasni.my/service/hilux/), checked 2026-12-05
+- [Toyota Hilux BEV service price](https://wanjasni.my/en/service/hilux-bev/) (Bahasa Malaysia: https://wanjasni.my/service/hilux-bev/), checked 2026-12-05
+- [Toyota Hiace service price](https://wanjasni.my/en/service/hiace/) (Bahasa Malaysia: https://wanjasni.my/service/hiace/), checked 2026-12-05
+- [Toyota Yaris service price](https://wanjasni.my/en/service/yaris/) (Bahasa Malaysia: https://wanjasni.my/service/yaris/), checked 2026-12-05
+- [Toyota GR Supra service price](https://wanjasni.my/en/service/gr-supra/) (Bahasa Malaysia: https://wanjasni.my/service/gr-supra/), checked 2026-12-05
+- [Toyota GR Yaris service price](https://wanjasni.my/en/service/gr-yaris/) (Bahasa Malaysia: https://wanjasni.my/service/gr-yaris/), checked 2026-12-05
+- [Toyota GR 86 service price](https://wanjasni.my/en/service/gr-86/) (Bahasa Malaysia: https://wanjasni.my/service/gr-86/), checked 2026-12-05
+- [Toyota GR Corolla service price](https://wanjasni.my/en/service/gr-corolla/) (Bahasa Malaysia: https://wanjasni.my/service/gr-corolla/), checked 2026-12-05
+- [Toyota Corolla GR Sport service price](https://wanjasni.my/en/service/corolla-gr-sport/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-gr-sport/), checked 2026-12-05
+- [Toyota Vios GR Sport service price](https://wanjasni.my/en/service/vios-grs/) (Bahasa Malaysia: https://wanjasni.my/service/vios-grs/), checked 2026-12-05
+- [Toyota Corolla Cross GR Sport service price](https://wanjasni.my/en/service/corolla-cross-gr-s/) (Bahasa Malaysia: https://wanjasni.my/service/corolla-cross-gr-s/), checked 2026-12-05
+- [Toyota Hilux GR Sport service price](https://wanjasni.my/en/service/hilux-grs/) (Bahasa Malaysia: https://wanjasni.my/service/hilux-grs/), checked 2026-12-05
+- [Toyota Camry HEV service price](https://wanjasni.my/en/service/camry-hev/) (Bahasa Malaysia: https://wanjasni.my/service/camry-hev/), checked 2026-12-05
+- [Toyota Innova Zenix HEV service price](https://wanjasni.my/en/service/innova-zenix-hev/) (Bahasa Malaysia: https://wanjasni.my/service/innova-zenix-hev/), checked 2026-12-05
+- [Toyota Vios HEV & Vios HEV GR Sport service price](https://wanjasni.my/en/service/vios-hev/) (Bahasa Malaysia: https://wanjasni.my/service/vios-hev/), checked 2026-12-05
+- [Toyota Harrier HEV service price](https://wanjasni.my/en/service/harrier-hev/) (Bahasa Malaysia: https://wanjasni.my/service/harrier-hev/), checked 2026-12-05
+- [Toyota Prius service price](https://wanjasni.my/en/service/prius/) (Bahasa Malaysia: https://wanjasni.my/service/prius/), checked 2026-12-05
+- [Toyota Vellfire HEV service price](https://wanjasni.my/en/service/vellfire-hev/) (Bahasa Malaysia: https://wanjasni.my/service/vellfire-hev/), checked 2026-12-05
+- [Toyota Unser service price](https://wanjasni.my/en/service/unser/) (Bahasa Malaysia: https://wanjasni.my/service/unser/), checked 2026-12-05
+- [Toyota Estima (Previa) service price](https://wanjasni.my/en/service/previa/) (Bahasa Malaysia: https://wanjasni.my/service/previa/), checked 2026-12-05
+- [Toyota Wish service price](https://wanjasni.my/en/service/wish/) (Bahasa Malaysia: https://wanjasni.my/service/wish/), checked 2026-12-05
 
 ## Toyota models
 - [Toyota Vios](https://wanjasni.my/en/price/vios/): Sedan, OTR RM90,600 to RM109,900 (4 variants), December 2026 rebate up to RM14,000. Bahasa Malaysia: https://wanjasni.my/harga/vios/
