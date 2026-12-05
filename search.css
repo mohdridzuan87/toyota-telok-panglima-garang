@@ -110,21 +110,21 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
   .mm-i{display:block;padding:15px 0;font-size:23px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:#1d1d1f;text-decoration:none;border-bottom:1px solid #d2d2d7}
   .mm-i[aria-current]{color:#0066cc}
   .mm-foot{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:26px}
-  .mm-lang{display:flex;flex:none;border:1px solid #d2d2d7;border-radius:999px;overflow:hidden}
-  .mm-lang a{padding:8px 11px;font-size:12.5px;font-weight:700;color:#6e6e73;text-decoration:none;background:none}
+  .mm-lang{display:flex;flex:none;box-sizing:border-box;height:38px;border:1px solid #d2d2d7;border-radius:999px;overflow:hidden}
+  .mm-lang a{display:flex;align-items:center;height:100%;padding:0 12px;font-size:12px;font-weight:700;color:#6e6e73;text-decoration:none;background:none}
   .mm-lang a[aria-current]{background:#1d1d1f;color:#fff}
-  .mm-tt{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 8px;border-radius:999px;background:#000;color:#fff;font-size:12.5px;font-weight:700;text-decoration:none}
+  .mm-tt{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 8px;border-radius:999px;background:#000;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
   .mm-tt svg{flex:none;width:15px;height:15px;fill:#fff}
-  .mm-wa{flex:1.25 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 8px;border-radius:999px;background:#25d366;color:#fff;font-size:12.5px;font-weight:700;text-decoration:none}
+  .mm-wa{flex:1.25 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 8px;border-radius:999px;background:#25d366;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
   .mm-wa svg{flex:none;width:17px;height:17px;fill:#fff}
   html.bm a.l-bm.mm-i,html.bm a.l-bm.mm-brand{display:block!important}
   html.bm a.l-bm.mm-wa{display:inline-flex!important}
 }
-@media (max-height:500px) and (max-width:950px){.mm-i{font-size:17px;padding:10px 0}.mm-foot{margin-top:16px}.mm-wa{height:44px}.mm-tt{height:44px}}
+@media (max-height:500px) and (max-width:950px){.mm-i{font-size:17px;padding:10px 0}.mm-foot{margin-top:16px}}
 html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
 @media (max-width:1179.98px),(max-height:500px) and (max-width:950px){.mm-foot .mm-fsrch{display:none!important}}
-@media (max-width:1179.98px),(max-height:500px) and (max-width:950px){.mm-wa span,.mm-tt span{display:block;line-height:1.15;text-align:left;font-size:12.5px}}
-@media (max-width:340px){.mm-lang a{padding:7px 8px;font-size:11.5px}.mm-tt,.mm-wa{font-size:11px;gap:4px;padding:0 5px}.mm-wa span,.mm-tt span{font-size:11px}.mm-foot{gap:5px}}
+@media (max-width:1179.98px),(max-height:500px) and (max-width:950px){.mm-wa span,.mm-tt span{display:block;line-height:1.15;text-align:left;font-size:12px}}
+@media (max-width:340px){.mm-lang a{padding:0 9px;font-size:11px}.mm-tt,.mm-wa{font-size:11px;gap:4px;padding:0 5px}.mm-wa span,.mm-tt span{font-size:11px}.mm-foot{gap:5px}}
 
 /* header desktop gaya apple.com (Wan 6 Dis): bar nipis 44px, jenama kiri, pautan 12px, ikon cari, BM/EN, TikTok, WhatsApp. Guna penanda .mm yang sama dengan telefon (pautan di tengah, jenama paling kiri, cari/BM-EN/TikTok/WhatsApp paling kanan). Tablet 601-1099px kekal header lama. */
 @media (min-width:1180px) and (min-height:501px){
