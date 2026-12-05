@@ -134,12 +134,13 @@ html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
   .mm-i{order:1;display:inline-block;padding:0;font-size:12px;font-weight:400;letter-spacing:-.01em;line-height:44px;color:#424245;text-decoration:none;border:0;white-space:nowrap;transition:color .2s}
   .mm-i:hover{color:#000}
   .mm-i[aria-current]{color:#1d1d1f;font-weight:600}
-  .mm-lang{order:2;margin-left:auto;display:flex;border:0;border-radius:0;overflow:visible}
+  .mm-lang{order:3;display:flex;border:0;border-radius:0;overflow:visible}
   .mm-lang a{padding:0 10px;font-size:12px;font-weight:400;line-height:14px;color:#6e6e73;text-decoration:none;background:none}
   .mm-lang a+a{border-left:1px solid #d2d2d7}
   .mm-lang a:hover{color:#000}
   .mm-lang a[aria-current]{background:none;color:#1d1d1f;font-weight:700}
-  .mm-ico[data-srch]{order:3;position:relative;width:30px;height:30px;display:grid;place-items:center;padding:0;margin:0 -8px;background:none;border:0;border-radius:0;box-shadow:none;color:#1d1d1f;cursor:pointer}
+  .mm-ico[data-srch]{order:2;margin:0 -12px 0 auto;position:relative;width:54px;height:28px;display:grid;place-items:center;padding:0;background:rgba(0,0,0,.06);border:0;border-radius:999px;box-shadow:none;color:#1d1d1f;cursor:pointer;transition:background .2s}
+  .mm-ico[data-srch]:hover{background:rgba(0,0,0,.11)}
   .mm-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
   .mm-tt{order:4;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:0;background:none;color:#1d1d1f;text-decoration:none}
   .mm-tt span{display:none}
