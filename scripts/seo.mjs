@@ -219,7 +219,7 @@ ${mmBlock({
     `<a class="mm-i" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}"${cur === "br" ? ' aria-current="page"' : ""}>${lang === "ms" ? "Brosur" : "Brochure"}</a>`,
     `<a class="mm-i" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga Kereta" : "Car Price"}</a>`,
     `<a class="mm-i" href="${carCompareUrl(lang)}"${cur === "car" ? ' aria-current="page"' : ""}>${carNavText(lang)}</a>`,
-    `<a class="mm-i" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga Service" : "Service Price"}</a>`,
+    `<a class="mm-i" href="/maxcheck/${lang === "ms" ? "?lang=bm" : ""}"${cur === "mx" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga Service" : "Service Price"}</a>`,
     `<a class="mm-i" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a>`,
     `<a class="mm-i" href="${T.home}#kalkulator">${T.navCalc}</a>`],
   langs: `<div class="mm-lang" role="group" aria-label="Language / Bahasa"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>`,
@@ -231,7 +231,7 @@ ${mmBlock({
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
   <a class="p-mx p-price" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
   <a class="p-mx p-cmp p-ccar" href="${carCompareUrl(lang)}"${cur === "car" ? ' aria-current="page"' : ""}>${carNavText(lang)}</a>
-  <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>
+  <a class="p-mx" href="/maxcheck/${lang === "ms" ? "?lang=bm" : ""}"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>
   <a class="p-mx p-cmp" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${cmpBrk(T.navCmp)}</a>
   <div class="p-lang"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
@@ -508,10 +508,10 @@ ${mmBlock({
   brand: A("mm-brand", "/en/", "/", "Wan Jasni", "Wan Jasni"),
   searchLabel: "Search / Cari", menuLabel: "Menu",
   items: [
-    A("mm-i", "/brochure/", "/brochure/", "Brochure", "Brosur", cur("br")),
+    A("mm-i", "/brochure/", "/brochure/?lang=bm", "Brochure", "Brosur", cur("br")),
     A("mm-i", "/en/price/", "/harga/", "Car Price", "Harga Kereta", cur("pl")),
     A("mm-i", "/en/car-compare/", "/banding-kereta/", carNavText("en"), carNavText("ms")),
-    A("mm-i", "/maxcheck/", "/maxcheck/", "Service Price", "Harga Service", cur("mx")),
+    A("mm-i", "/maxcheck/", "/maxcheck/?lang=bm", "Service Price", "Harga Service", cur("mx")),
     A("mm-i", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp),
     A("mm-i", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)],
   langs: `<div class="p-lang mm-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>`,
