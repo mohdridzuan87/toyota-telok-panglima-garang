@@ -161,3 +161,9 @@ html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
 /* Logo tandatangan Wan Jasni (ganti teks jenama, teks kekal untuk capaian/SEO); paling kiri skrin */
 .mm-brand{font-size:0!important;line-height:0;width:78px;height:22px;background:url(/img/wan-jasni-signature.png) left center/contain no-repeat;color:transparent;overflow:hidden;flex:none;position:relative;left:-6px}
 @media (min-width:1180px){.mm-brand{width:88px;height:25px;left:0}}
+
+/* menu lebar (tablet / telefon mendatar): BM|EN, TikTok, WhatsApp sama saiz, rapat ke kiri, tidak meregang */
+@media (min-width:480px) and (max-width:1179.98px),(max-height:500px) and (max-width:950px){
+  .mm-foot{justify-content:flex-start;gap:10px}
+  .mm-tt,.mm-wa{flex:none;padding:0 16px;gap:8px}
+}
