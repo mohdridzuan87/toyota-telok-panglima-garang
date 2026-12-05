@@ -29,6 +29,7 @@ const S = {
     foot: date => `*Harga boleh berubah bila-bila masa dari tarikh laman ini dikemas kini. Harga service ikut jadual Maxcheck di laman Toyota Malaysia (semakan ${date}), tertakluk pada perubahan oleh Toyota tanpa notis. Jumlah sebenar boleh berbeza ikut keadaan kereta, kuantiti cecair dan kerja tambahan; sahkan dengan Toyota Service Centre. Ini laman peribadi Wan Jasni, bukan laman rasmi UMW Toyota Motor.`,
     link: "Banding Kos Service Toyota",
     cmp: {
+      ph: "Taip model atau varian, cth Vios HEV", go: "Banding", clear: "Buang kereta ini", nores: "Tiada padanan. Cuba nama model lain.", vs: "vs",
       car: "Kereta", none: "Tiada", model: "Model", variant: "Varian", pick: "Pilih model",
       year: "Tahun", total: "Jumlah sehingga 100,000km", count: "Bilangan service", diff: "Beza dengan yang paling murah", low: "Paling murah",
       empty: "Pilih sekurang-kurangnya satu kereta untuk mula.",
@@ -61,6 +62,7 @@ const S = {
     foot: date => `*Prices may change at any time after the date this site was updated. Service prices follow the Maxcheck schedule on the Toyota Malaysia website (checked ${date}), subject to change by Toyota without notice. The actual bill may differ with the car's condition, fluid quantity and extra work; confirm with a Toyota Service Centre. This site is run personally by a sales advisor and is not an official UMW Toyota Motor website.`,
     link: "Compare Toyota Service Cost",
     cmp: {
+      ph: "Type a model or variant, e.g. Vios HEV", go: "Compare", clear: "Remove this car", nores: "No match. Try another model name.", vs: "vs",
       car: "Car", none: "None", model: "Model", variant: "Variant", pick: "Pick a model",
       year: "Year", total: "Total up to 100,000km", count: "Number of services", diff: "Difference from the cheapest", low: "Cheapest",
       empty: "Pick at least one car to start.",

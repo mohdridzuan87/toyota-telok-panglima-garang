@@ -27,30 +27,71 @@
     return { y: y.map(r2), t: r2(t), c: c, mismatch: Math.abs(t - ym) > 0.005 };
   }
 
-  function option(sel, value, text, chosen) { var o = el("option", "", text); o.value = value; if (chosen) o.selected = true; sel.appendChild(o); }
+  // senarai rata semua model + varian untuk carian taip (gaya versus.com)
+  var OPTS = [];
+  M.forEach(function (m, mi) {
+    m[2].forEach(function (v, vi) {
+      var lab = v[0] + (v[1] ? " · " + v[1] : "");
+      OPTS.push({ mi: mi, vi: vi, name: m[1], lab: lab, key: (m[1] + " " + lab + " " + (v[2] || "")).toLowerCase() });
+    });
+  });
+  var optText = function (o) { return o.name + " – " + o.lab; };
+  var comboId = 0;
 
   function buildSlots() {
     slotsEl.textContent = "";
-    for (var s = 0; s < SLOTS; s++) (function (s) {
-      var box = el("div", "sc-slot"), cur = sel[s];
-      box.appendChild(el("span", "sc-n", L.car + " " + (s + 1)));
-      var ms = el("select"); ms.setAttribute("aria-label", L.model + " " + (s + 1));
-      option(ms, "", s === 0 ? L.pick : "– " + L.none + " –", !cur);
-      M.forEach(function (m, i) { option(ms, String(i), m[1], cur && cur[0] === i); });
-      var vs = el("select"); vs.setAttribute("aria-label", L.variant + " " + (s + 1));
-      function fillVariants() {
-        vs.textContent = "";
-        if (!sel[s]) { vs.disabled = true; option(vs, "", "–", true); return; }
-        vs.disabled = false;
-        M[sel[s][0]][2].forEach(function (v, i) { option(vs, String(i), v[0] + (v[1] ? " · " + v[1] : ""), sel[s][1] === i); });
+    // baris kosong seterusnya hanya muncul selepas baris sebelum dipilih (maksimum SLOTS)
+    var shown = 1;
+    for (var k = 0; k < SLOTS; k++) if (sel[k]) shown = Math.min(SLOTS, k + 2);
+    for (var s = 0; s < shown; s++) (function (s) {
+      var id = "scc" + (++comboId), cur = sel[s], curOpt = null;
+      if (cur) for (var q = 0; q < OPTS.length; q++) if (OPTS[q].mi === cur[0] && OPTS[q].vi === cur[1]) { curOpt = OPTS[q]; break; }
+      var row = el("div", "sc-row"); if (s > 0) row.appendChild(el("span", "sc-vs", L.vs));
+      var box = el("div", "sc-combo");
+      var inp = el("input", "sc-in"); inp.type = "text"; inp.id = id; inp.autocomplete = "off"; inp.spellcheck = false;
+      inp.placeholder = L.ph; inp.setAttribute("role", "combobox"); inp.setAttribute("aria-expanded", "false"); inp.setAttribute("aria-autocomplete", "list"); inp.setAttribute("aria-controls", id + "-l"); inp.setAttribute("aria-label", L.car + " " + (s + 1));
+      if (curOpt) inp.value = optText(curOpt);
+      var list = el("ul", "sc-list-dd"); list.id = id + "-l"; list.setAttribute("role", "listbox"); list.hidden = true;
+      var clr = el("button", "sc-x"); clr.type = "button"; clr.setAttribute("aria-label", L.clear); clr.textContent = "×"; clr.hidden = !curOpt;
+      var act = -1, items = [];
+      function close() { list.hidden = true; inp.setAttribute("aria-expanded", "false"); act = -1; }
+      function paint() { items.forEach(function (li, i) { li.className = i === act ? "on" : ""; li.setAttribute("aria-selected", i === act ? "true" : "false"); }); if (items[act]) items[act].scrollIntoView({ block: "nearest" }); }
+      function open() {
+        var q = inp.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+        var pool = curOpt && inp.value === optText(curOpt) ? OPTS : OPTS.filter(function (o) { return words.every(function (w) { return o.key.indexOf(w) > -1; }); });
+        list.textContent = ""; items = []; act = -1;
+        pool.slice(0, 40).forEach(function (o) {
+          var li = el("li"); li.setAttribute("role", "option");
+          li.appendChild(el("strong", "", o.name)); li.appendChild(el("span", "sc-lab", " – " + o.lab));
+          li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(o); });
+          list.appendChild(li); items.push(li);
+        });
+        if (!pool.length) list.appendChild(el("li", "sc-none", L.nores));
+        list.hidden = false; inp.setAttribute("aria-expanded", "true");
       }
-      fillVariants();
-      ms.addEventListener("change", function () { sel[s] = ms.value === "" ? null : [Number(ms.value), 0]; fillVariants(); render(); });
-      vs.addEventListener("change", function () { if (sel[s]) { sel[s][1] = Number(vs.value); render(); } });
-      box.appendChild(ms); box.appendChild(vs); slotsEl.appendChild(box);
+      function choose(o) { sel[s] = [o.mi, o.vi]; buildSlots(); render(); }
+      inp.addEventListener("focus", function () { inp.select(); open(); });
+      inp.addEventListener("input", function () { open(); });
+      inp.addEventListener("blur", function () { close(); if (curOpt) inp.value = optText(curOpt); else inp.value = ""; });
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) open(); act = Math.min(items.length - 1, act + 1); paint(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); act = Math.max(0, act - 1); paint(); }
+        else if (e.key === "Enter") { if (!list.hidden && items.length) { e.preventDefault(); var pool = items.length; var idx = act > -1 ? act : 0; items[idx].dispatchEvent(new MouseEvent("mousedown", { cancelable: true })); } }
+        else if (e.key === "Escape") { close(); inp.blur(); }
+      });
+      clr.addEventListener("click", function () {
+        // buang baris ini dan rapatkan baris selepasnya
+        var rest = sel.filter(function (x, i) { return i !== s && x; }); sel = rest.concat([null, null, null]).slice(0, SLOTS); buildSlots(); render();
+      });
+      box.appendChild(inp); box.appendChild(clr); box.appendChild(list); row.appendChild(box);
+      if (s === shown - 1) {
+        var go = el("button", "sc-go", L.go); go.type = "button";
+        go.addEventListener("click", function () { out.scrollIntoView({ behavior: "smooth", block: "start" }); });
+        row.appendChild(go);
+      }
+      slotsEl.appendChild(row);
     })(s);
   }
-
   function carsNow() {
     return sel.filter(Boolean).map(function (c) {
       var m = M[c[0]], v = m[2][c[1]];
