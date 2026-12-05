@@ -144,10 +144,10 @@ html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
   .mm-tt{order:4;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:0;background:none;color:#1d1d1f;text-decoration:none}
   .mm-tt span{display:none}
   .mm-tt svg{width:16px;height:16px;fill:#1d1d1f}
-  .mm-wa{order:5;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0;border-radius:0;background:none;color:#1d1d1f;font-size:11px;font-weight:600;line-height:1.15;text-decoration:none;white-space:nowrap}
-  .mm-wa span{display:block;text-align:left}
-  .mm-wa svg{width:17px;height:17px;fill:#25a244}
+  .mm-wa{order:5;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;gap:0;border-radius:0;background:none;color:#1d1d1f;text-decoration:none}
+  .mm-wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .mm-wa svg{width:18px;height:18px;fill:#25a244}
   html.bm a.l-bm.mm-i,html.bm a.l-bm.mm-brand{display:inline-block!important}
-  html.bm a.l-bm.mm-wa{display:inline-flex!important}
+  html.bm a.l-bm.mm-wa{display:inline-grid!important}
 }
 @media (min-width:1100px) and (max-width:1279px) and (min-height:501px){.mm{gap:20px}}
