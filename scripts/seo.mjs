@@ -521,7 +521,7 @@ function hubPage(lang, D, ctx) {
   const body = `<nav class="p-crumb" aria-label="Breadcrumb"><a href="${T.home}">${T.navHome}</a> › <span>${T.navList}</span></nav>
 ${switchBar(lang)}
 <section class="p-hero">
-  <p class="p-eye p-eye-split"><span class="p-upd">${T.updated(ctx.date[lang])}</span><span class="p-dot" aria-hidden="true">·</span><span class="p-reb">Rebate ${ctx.month[lang]}</span></p>
+  <p class="p-eye p-eye-split"><span class="p-reb">Rebate ${ctx.month[lang]}</span><span class="p-upd">${T.updated(ctx.date[lang])}</span></p>
   <h1>${esc(T.hubH1(ctx.year, ctx.month[lang]))}</h1>
   <p class="p-lead">${T.hubLead(D.models.length, vars, ctx.date[lang])}</p>
   <p class="p-jump">${D.models.map(m => `<a href="#${m.id}">${esc(m.name)}</a>`).join("")}</p>
