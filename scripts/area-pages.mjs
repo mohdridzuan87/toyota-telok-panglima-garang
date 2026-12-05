@@ -55,7 +55,7 @@ const S = {
     help: [["Harga OTR semua model", "Harga on-the-road Semenanjung ikut senarai harga Toyota Malaysia, tanpa rebate."], ["Rebate bulan ini", "Promosi bulanan ikut laman Toyota Malaysia, tertakluk pada terma dan syarat."], ["Loan calculator", "Anggar ansuran bulanan ikut deposit, tempoh sehingga 9 tahun dan kadar faedah."], ["Harga service", "Compulsory 1st dan 2nd Service sampai jadual penuh ikut kilometer."], ["Booking", "WhatsApp untuk tanya cara booking, berapa lama prosesnya dan anggaran masa dapat kereta."]],
     docsH: "Sebelum Datang, Sediakan Dokumen Ini",
     docsP: "Senarai biasa untuk permohonan loan kereta. Setiap bank boleh minta dokumen berbeza, jadi Wan Jasni akan sahkan senarai tepat bila awak WhatsApp.",
-    docs: ["Salinan kad pengenalan (IC)", "Slip gaji tiga bulan terkini, atau dokumen pendapatan lain kalau bekerja sendiri", "Penyata bank tiga bulan terkini", "Lesen memandu", "Butiran kereta dan varian yang awak berminat"],
+    docs: ["Salinan kad pengenalan (IC)", "Slip gaji terkini, kalau awak makan gaji", "SSM dan penyata bank 6 bulan, kalau awak kerja sendiri", "Lesen memandu", "Model dan varian yang awak berminat"],
     nearH: "Kawasan Lain Yang Wan Jasni Layan",
     faqH: a => `Soalan Pelanggan ${a}`,
     faq: (a, min, km, toll, date) => [
@@ -63,7 +63,8 @@ const S = {
       [`Ada tol dari ${a} ke showroom?`, toll ? "Laluan terpantas melalui lebuh raya dan ada tol. Ada laluan alternatif melalui Jalan Sijangkang Utama yang lebih lama; semak tol di Google Maps sebelum bertolak." : "Google Maps tak tandakan tol pada laluan terpantas dari kawasan ini, tetapi sila semak semula sebelum bertolak."],
       [`Boleh tanya harga dan loan melalui WhatsApp dulu?`, "Boleh. WhatsApp Wan Jasni dengan model dan varian yang awak nak, nanti Wan Jasni bagi harga OTR, rebate dan anggaran ansuran sebelum awak datang."],
       [`Di mana pusat service Toyota berdekatan ${a}?`, `Showroom Wan Jasni di Telok Panglima Garang disenaraikan di Google Maps sebagai Toyota 3S (Sales, Service & Spare Parts), jadi service dan alat ganti ada di lokasi yang sama. Jarak dari ${a} ialah ${km} km, lebih kurang ${min} minit.`],
-      [`Boleh uruskan loan tanpa datang showroom dari ${a}?`, "Boleh mulakan dari WhatsApp: tanya harga, rebate dan anggaran ansuran tanpa perlu datang dulu. Wan Jasni akan terangkan dokumen dan langkah seterusnya mengikut bank dan kes awak."],
+      [`Boleh uruskan loan tanpa datang showroom dari ${a}?`, "Boleh mulakan dari WhatsApp. Tanya harga, rebate dan anggaran ansuran tanpa perlu datang dulu. Wan Jasni akan terangkan dokumen dan langkah seterusnya ikut bank dan kes awak."],
+      [`Boleh hantar kereta ke rumah di ${a}? Berapa lama kena tunggu?`, `Boleh. Kereta boleh dihantar terus ke rumah awak di ${a}, dan awak boleh daftar di mana-mana kawasan di Semenanjung Malaysia. Purata tempoh tunggu lebih kurang 2 minggu.`],
       [`Wan Jasni layan pelanggan luar ${a} juga?`, `Ya. Wan Jasni layan pelanggan di seluruh Semenanjung Malaysia. Harga dan promosi di laman ini untuk Semenanjung (semakan ${date}).`]
     ],
     ctaWa: "WhatsApp Wan Jasni", wa: a => `Salam Wan Jasni, saya dari ${a}. Saya nak tanya pasal kereta Toyota.`,
@@ -89,7 +90,7 @@ const S = {
     help: [["OTR prices for every model", "Peninsular on-the-road prices from the Toyota Malaysia price list, before rebate."], ["This month's rebate", "Monthly promotions from the Toyota Malaysia website, subject to terms and conditions."], ["Loan calculator", "Estimate the monthly instalment by deposit, period up to 9 years and interest rate."], ["Service prices", "Compulsory 1st and 2nd Service up to the full schedule by kilometre."], ["Booking", "WhatsApp to ask how booking works, how long the process takes and the estimated time to get your car."]],
     docsH: "What To Prepare Before You Come",
     docsP: "A usual list for a car loan application. Each bank can ask for different documents, so Wan Jasni will confirm the exact list when you WhatsApp.",
-    docs: ["Copy of your identity card (IC)", "Latest three months of payslips, or other income documents if self-employed", "Latest three months of bank statements", "Driving licence", "The car and variant you are interested in"],
+    docs: ["Copy of your identity card (IC)", "Your latest payslip, if you are employed", "SSM and 6 months of bank statements, if you are self-employed", "Driving licence", "The model and variant you are interested in"],
     nearH: "Other Areas Wan Jasni Serves",
     faqH: a => `${a} Customer Questions`,
     faq: (a, min, km, toll, date) => [
@@ -97,7 +98,8 @@ const S = {
       [`Are there tolls from ${a} to the showroom?`, toll ? "The fastest route uses highways and has tolls. There is a longer alternative via Jalan Sijangkang Utama; check Google Maps for tolls before you leave." : "Google Maps shows no tolls on the fastest route from this area, but please check again before you leave."],
       ["Can I ask about prices and loans on WhatsApp first?", "Yes. WhatsApp Wan Jasni with the model and variant you want, and Wan Jasni will give you the OTR price, rebate and an instalment estimate before you visit."],
       [`Where is the nearest Toyota service centre to ${a}?`, `Wan Jasni's showroom in Telok Panglima Garang is listed on Google Maps as Toyota 3S (Sales, Service & Spare Parts), so service and spare parts are at the same location. From ${a} it is ${km} km, about ${min} minutes.`],
-      [`Can I arrange a loan from ${a} without visiting the showroom?`, "You can start on WhatsApp: ask about the price, rebate and an instalment estimate without visiting first. Wan Jasni will explain the documents and next steps for your bank and your case."],
+      [`Can I arrange a loan from ${a} without visiting the showroom?`, "You can start on WhatsApp. Ask about the price, rebate and an instalment estimate without visiting first. Wan Jasni will explain the documents and next steps for your bank and your case."],
+      [`Can the car be delivered to my home in ${a}? How long is the wait?`, `Yes. The car can be delivered straight to your home in ${a}, and you can register it anywhere in Peninsular Malaysia. The average waiting time is about 2 weeks.`],
       [`Does Wan Jasni serve customers outside ${a} too?`, `Yes. Wan Jasni serves customers across Peninsular Malaysia. Prices and promotions on this site are for Peninsular Malaysia (checked ${date}).`]
     ],
     ctaWa: "WhatsApp Wan Jasni", wa: a => `Hi Wan Jasni, I am from ${a}. I would like to ask about a Toyota.`,
