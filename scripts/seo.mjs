@@ -216,14 +216,14 @@ ${mmBlock({
   brand: `<a class="mm-brand" href="${T.home}">Wan Jasni</a>`,
   searchLabel: lang === "ms" ? "Cari" : "Search", menuLabel: "Menu",
   items: [
-    `<a class="mm-i" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}"${cur === "br" ? ' aria-current="page"' : ""}>Brochure</a>`,
-    `<a class="mm-i" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>`,
+    `<a class="mm-i" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}"${cur === "br" ? ' aria-current="page"' : ""}>${lang === "ms" ? "Brosur" : "Brochure"}</a>`,
+    `<a class="mm-i" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga" : "Price"}</a>`,
     `<a class="mm-i" href="${carCompareUrl(lang)}"${cur === "car" ? ' aria-current="page"' : ""}>${carNavText(lang)}</a>`,
-    `<a class="mm-i" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>`,
+    `<a class="mm-i" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga Service" : "Service Price"}</a>`,
     `<a class="mm-i" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a>`,
     `<a class="mm-i" href="${T.home}#kalkulator">${T.navCalc}</a>`],
   langs: `<div class="mm-lang" role="group" aria-label="Language / Bahasa"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>`,
-  wa: `<a class="mm-wa" href="${esc(waLink(waMsg))}" target="_blank" rel="noopener">${WAICO}<span>Message<br>Wan Jasni</span></a>`
+  wa: `<a class="mm-wa" href="${esc(waLink(waMsg))}" target="_blank" rel="noopener">${WAICO}<span>${lang === "ms" ? "Mesej" : "Message"}<br>Wan Jasni</span></a>`
 })}
 <header class="p-top">
   <a class="p-mx p-hhome" href="${T.home}">Home</a>
@@ -508,14 +508,14 @@ ${mmBlock({
   brand: A("mm-brand", "/en/", "/", "Wan Jasni", "Wan Jasni"),
   searchLabel: "Search / Cari", menuLabel: "Menu",
   items: [
-    `<a class="mm-i" href="/brochure/"${cur("br")}>Brochure</a>`,
-    A("mm-i", "/en/price/", "/harga/", "Price", "Price", cur("pl")),
+    A("mm-i", "/brochure/", "/brochure/", "Brochure", "Brosur", cur("br")),
+    A("mm-i", "/en/price/", "/harga/", "Price", "Harga", cur("pl")),
     A("mm-i", "/en/car-compare/", "/banding-kereta/", carNavText("en"), carNavText("ms")),
-    `<a class="mm-i" href="/maxcheck/"${cur("mx")}>Service Price</a>`,
+    A("mm-i", "/maxcheck/", "/maxcheck/", "Service Price", "Harga Service", cur("mx")),
     A("mm-i", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp),
     A("mm-i", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)],
   langs: `<div class="p-lang mm-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>`,
-  wa: A("mm-wa", esc(waLink(E.waGeneral)), esc(waLink(M.waGeneral)), `${WAICO}<span>Message<br>Wan Jasni</span>`, `${WAICO}<span>Message<br>Wan Jasni</span>`, ext)
+  wa: A("mm-wa", esc(waLink(E.waGeneral)), esc(waLink(M.waGeneral)), `${WAICO}<span>Message<br>Wan Jasni</span>`, `${WAICO}<span>Mesej<br>Wan Jasni</span>`, ext)
 })}
 <header class="p-top">
   <a class="p-mx p-hhome" href="/en/">Home</a>

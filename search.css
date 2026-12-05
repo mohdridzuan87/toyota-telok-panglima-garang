@@ -121,3 +121,30 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
 @media (max-height:500px) and (max-width:950px){.mm-i{font-size:17px;padding:10px 0}.mm-foot{margin-top:16px}.mm-wa{height:46px}.mm-tt{height:46px}}
 html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
 @media (max-width:600px),(max-height:500px) and (max-width:950px){.mm-wa span,.mm-tt span{display:block;line-height:1.15;text-align:left;font-size:15px}}
+
+/* header desktop gaya apple.com (Wan 6 Dis): bar nipis 44px, jenama kiri, pautan 12px, ikon cari, BM/EN, TikTok, WhatsApp. Guna penanda .mm yang sama dengan telefon (display:contents supaya semua jadi satu baris). Tablet 601-1099px kekal header lama. */
+@media (min-width:1100px) and (min-height:501px){
+  html body .top,html body .p-top{display:none!important}
+  html{scroll-padding-top:56px}
+  .mm{display:flex;align-items:center;gap:26px;position:sticky;top:0;z-index:70;height:44px;padding:0 max(24px,calc((100% - 1240px)/2));font-family:inherit;background:rgba(251,251,253,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.1)}
+  .mm-bar,.mm-panel,.mm-foot{display:contents}
+  .mm-burger{display:none!important}
+  .mm-brand{order:0;margin-right:6px;font-size:15px;font-weight:700;letter-spacing:-.02em;color:#1d1d1f;text-decoration:none;white-space:nowrap}
+  .mm-i{order:1;display:inline-block;padding:0;font-size:12px;font-weight:400;letter-spacing:-.01em;line-height:44px;color:#424245;text-decoration:none;border:0;white-space:nowrap;transition:color .2s}
+  .mm-i:hover{color:#000}
+  .mm-i[aria-current]{color:#1d1d1f;font-weight:600}
+  .mm-lang{order:2;margin-left:auto;display:flex;border:1px solid #d2d2d7;border-radius:999px;overflow:hidden}
+  .mm-lang a{padding:4px 11px;font-size:11px;font-weight:700;line-height:1.3;color:#6e6e73;text-decoration:none;background:none}
+  .mm-lang a[aria-current]{background:#1d1d1f;color:#fff}
+  .mm-ico[data-srch]{order:3;position:relative;width:30px;height:30px;display:grid;place-items:center;padding:0;margin:0 -8px;background:none;border:0;border-radius:0;box-shadow:none;color:#1d1d1f;cursor:pointer}
+  .mm-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+  .mm-tt{order:4;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#000;color:#fff;text-decoration:none}
+  .mm-tt span{display:none}
+  .mm-tt svg{width:14px;height:14px;fill:#fff}
+  .mm-wa{order:5;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px 0 11px;border-radius:999px;background:#25d366;color:#fff;font-size:10.5px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap}
+  .mm-wa span{display:block;text-align:left}
+  .mm-wa svg{width:16px;height:16px;fill:#fff}
+  html.bm a.l-bm.mm-i,html.bm a.l-bm.mm-brand{display:inline-block!important}
+  html.bm a.l-bm.mm-wa{display:inline-flex!important}
+}
+@media (min-width:1100px) and (max-width:1279px) and (min-height:501px){.mm{gap:20px}}
