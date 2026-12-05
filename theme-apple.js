@@ -6,8 +6,8 @@
   const D = window.TOYOTA; if (!D || !D.models) return;
   const EN = root.lang === "en", BASE = window.SITE_BASE || "";
   const T = EN
-    ? { eye: "Colours", h: "Take a closer look.", sub: "Tap the car to change colour, straight from Toyota Malaysia's official pictures.", tap: "Tap the car to change colour", mark: "*Tap The Car To Change Colour", cta: "Calculate instalment", ask: "Ask Wan Jasni about stock", extra: p => `+RM${p.toLocaleString("en-MY")}` }
-    : { eye: "Warna", h: "Lihat lebih dekat.", sub: "Sentuh kereta untuk tukar warna, terus dari gambar rasmi Toyota Malaysia.", tap: "Sentuh kereta untuk tukar warna", mark: "*Touch Kereta Untuk Tukar Warna", cta: "Kira ansuran", ask: "Tanya stok dengan Wan Jasni", extra: p => `+RM${p.toLocaleString("ms-MY")}` };
+    ? { eye: "Colours", h: "Take a closer look.", sub: "Tap the car to change colour, straight from Toyota Malaysia's official pictures.", tap: "Tap the car to change colour", mark: "*Tap The Car To Change Colour", cta: "Calculate instalment", ask: "Ask Wan Jasni about booking", extra: p => `+RM${p.toLocaleString("en-MY")}` }
+    : { eye: "Warna", h: "Lihat lebih dekat.", sub: "Sentuh kereta untuk tukar warna, terus dari gambar rasmi Toyota Malaysia.", tap: "Sentuh kereta untuk tukar warna", mark: "*Touch Kereta Untuk Tukar Warna", cta: "Kira ansuran", ask: "Tanya Wan Jasni pasal booking", extra: p => `+RM${p.toLocaleString("ms-MY")}` };
 
   // Model pameran: pilih varian dengan paling banyak gambar warna (utamakan Corolla Cross)
   const pickGrade = m => (m.grades || []).map(g => ({ g, cols: (g.cols || []).filter(c => c.img && !c.illus) })).sort((a, b) => b.cols.length - a.cols.length)[0];

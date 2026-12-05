@@ -18,7 +18,7 @@ const S = {
     h1: mo => `Rebate Toyota ${mo}`,
     lead: (mo, n, max, top) => `Laman Toyota Malaysia senaraikan promo ${mo} untuk <b>${n} pilihan model</b>. Nilai paling tinggi <b>${max}*</b> (${top}).`,
     noteH: "Nota Penting",
-    note: "* Angka dan label di sini ikut laman Toyota Malaysia, yang menulisnya sebagai “Promo worth up to” atau “Promo from” (ikut model). Bentuk dan jumlah sebenar ikut model, varian, stok dan terma. Tertakluk pada terma dan syarat, dan boleh berubah bila-bila masa. Sila sahkan dengan Wan Jasni sebelum booking.",
+    note: "* Angka dan label di sini ikut laman Toyota Malaysia, yang menulisnya sebagai “Promo worth up to” atau “Promo from” (ikut model). Bentuk dan jumlah sebenar ikut model, varian dan terma. Tertakluk pada terma dan syarat, dan boleh berubah bila-bila masa. Sila sahkan dengan Wan Jasni sebelum booking.",
     stale: "Bulan sudah bertukar. Promosi di bawah ialah untuk bulan sebelumnya sementara menunggu senarai baharu Toyota.",
     sumH: "Ringkasan Promo Ikut Model", thModel: "Model", worth: "Nilai Promo", upto: "Promo Bernilai Sehingga", from: "Promo Dari",
     toyotaNote: "Syarat di laman Toyota",
@@ -30,7 +30,7 @@ const S = {
     faqH: mo => `Soalan Pasal Rebate Toyota ${mo}`,
     faq: ({ mo, n, max, top, date }) => [
       [`Ada rebate Toyota untuk ${mo}?`, `Ada. Setakat semakan ${date}, laman Toyota Malaysia senaraikan promo untuk ${n} pilihan model, dengan nilai paling tinggi ${max}, tertakluk pada terma dan syarat.`],
-      [`Model Toyota mana nilai promo paling tinggi untuk ${mo}?`, `${top}, dengan nilai ${max} di laman Toyota Malaysia. Jumlah sebenar ikut varian, stok dan terma.`],
+      [`Model Toyota mana nilai promo paling tinggi untuk ${mo}?`, `${top}, dengan nilai ${max} di laman Toyota Malaysia. Jumlah sebenar ikut varian dan terma.`],
       ["Harga OTR di sini dah tolak rebate ke?", "Belum. Harga OTR di halaman ini tanpa rebate, untuk Semenanjung Malaysia, sudah termasuk SST tetapi belum termasuk insurans."],
       ["Macam mana nak tahu jumlah sebenar untuk kereta saya?", "WhatsApp Wan Jasni dengan model dan varian yang awak nak. Wan Jasni akan semak promo yang terpakai dan sediakan pecahan harga."]
     ],
@@ -47,7 +47,7 @@ const S = {
     h1: mo => `Toyota Rebate ${mo}`,
     lead: (mo, n, max, top) => `Toyota Malaysia lists ${mo} promotions for <b>${n} model options</b>. The highest value is <b>${max}*</b> (${top}).`,
     noteH: "Important Note",
-    note: "* The figures and labels here follow the Toyota Malaysia website, which shows them as “Promo worth up to” or “Promo from” (depending on the model). The actual form and amount depend on the model, variant, stock and terms. Subject to terms and conditions and may change at any time. Please confirm with Wan Jasni before booking.",
+    note: "* The figures and labels here follow the Toyota Malaysia website, which shows them as “Promo worth up to” or “Promo from” (depending on the model). The actual form and amount depend on the model, variant and terms. Subject to terms and conditions and may change at any time. Please confirm with Wan Jasni before booking.",
     stale: "A new month has started. The promotions below are for the previous month while Toyota's new list is pending.",
     sumH: "Promo Summary By Model", thModel: "Model", worth: "Promo Value", upto: "Promo Worth Up To", from: "Promo From",
     toyotaNote: "Condition on Toyota's website",
@@ -59,7 +59,7 @@ const S = {
     faqH: mo => `Toyota Rebate ${mo} Questions`,
     faq: ({ mo, n, max, top, date }) => [
       [`Is there a Toyota rebate in ${mo}?`, `Yes. As of ${date}, Toyota Malaysia lists promotions for ${n} model options, with a highest value of ${max}, subject to terms and conditions.`],
-      [`Which Toyota has the highest promo value in ${mo}?`, `${top}, shown at ${max} on the Toyota Malaysia website. The actual amount depends on the variant, stock and terms.`],
+      [`Which Toyota has the highest promo value in ${mo}?`, `${top}, shown at ${max} on the Toyota Malaysia website. The actual amount depends on the variant and terms.`],
       ["Is the rebate already deducted from the OTR price here?", "No. OTR prices on this page are before rebate, for Peninsular Malaysia, including SST but excluding insurance."],
       ["How do I find the actual amount for my car?", "WhatsApp Wan Jasni with the model and variant you want. Wan Jasni will check which promotion applies and prepare a price breakdown."]
     ],
