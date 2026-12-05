@@ -13,7 +13,7 @@
 
   // Di mana butang itu ditekan (nama kawasan sahaja)
   const area = a => a.id === "rSend" ? "kalkulator" : a.id === "mAsk" ? "kad_model"
-    : a.closest(".float-wa") || a.classList.contains("float-wa") ? "butang_terapung"
+    : a.closest(".float-wa, .wa-fab") ? "butang_terapung"
     : a.closest("header") ? "atas" : a.closest("footer") ? "bawah" : a.closest(".sa-card") ? "kad_wan"
     : a.closest(".mx-view") ? "maxcheck" : a.closest(".pick, .pick-res") ? "pilih_model" : a.closest(".p-cta, .p-actions") ? "halaman_harga" : "lain";
   document.addEventListener("click", e => {
