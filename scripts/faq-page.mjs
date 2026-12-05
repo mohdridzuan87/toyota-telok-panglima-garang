@@ -39,9 +39,15 @@ const S = {
       ["book", "Boleh booking walaupun loan belum lulus?", "Sebaiknya booking dulu. Dengan itu, Wan Jasni boleh kunci kereta untuk awak sementara loan diproses."],
       ["book", "Boleh daftar kereta di luar Banting atau Klang? Boleh hantar ke rumah?", "Boleh. Awak boleh daftar kereta di mana-mana kawasan di Semenanjung Malaysia, dan kereta boleh dihantar terus ke rumah awak."],
       ["trade", "Boleh trade-in kereta lama yang masih ada loan?", "Boleh. Wan Jasni terima trade-in. Kalau baki loan kereta lama lebih tinggi daripada nilai trade-in, awak perlu bayar bezanya."],
-      ["hev", "Berapa lama warranty battery Toyota Hybrid?", "Warranty 8 tahun untuk battery, ECU dan electric motor, tertakluk pada terma dan syarat Toyota Malaysia."]
+      ["hev", "Apa beza Toyota HEV dengan kereta petrol biasa?", "Toyota HEV guna enjin petrol dan motor electric bersama. Motor electric membantu enjin, jadi kereta boleh jimat minyak."],
+      ["hev", "Toyota Hybrid perlu charge battery ke?", "Tak perlu. Battery dicas sendiri semasa awak memandu dan brek. Tiada plug dan tak perlu wall charger."],
+      ["hev", "Toyota Hybrid sesuai untuk penggunaan harian?", "Sesuai, terutama untuk jalan sesak dan di bandar."],
+      ["hev", "Berapa jimat minyak Toyota Vios HEV?", "Tiada satu angka tetap, sebab ia bergantung pada cara awak memandu, jenis jalan dan trafik. WhatsApp Wan Jasni kalau awak nak bincang ikut penggunaan awak."],
+      ["hev", "Berapa lama warranty battery Toyota Hybrid?", "Warranty 8 tahun untuk battery, ECU dan electric motor, tertakluk pada terma dan syarat Toyota Malaysia."],
+      ["hev", "Berapa kos tukar battery Toyota Hybrid?", "WhatsApp Wan Jasni untuk harga semasa."],
+      ["hev", "Berapa kos maintenance Toyota Hybrid?", "Kos service Toyota Hybrid tidak sama dengan kereta petrol. Ia ikut model dan jadual service Toyota Malaysia. Guna jadual banding service untuk bandingkan sehingga 3 kereta, dengan jumlah setahun dan sehingga 100,000km."]
     ],
-    ansLinks: { loan: "Loan Calculator Toyota", rebate: "Rebate Toyota Bulan Ini", price: "Senarai Harga Toyota Semua Model" },
+    ansLinks: { loan: "Loan Calculator Toyota", rebate: "Rebate Toyota Bulan Ini", price: "Senarai Harga Toyota Semua Model", svc: "Banding Kos Service Toyota" },
     waMsg: "Salam Wan Jasni, saya ada soalan pasal beli kereta Toyota.", wa: "Tanya Wan Jasni",
     moreH: "Belum Jumpa Jawapan?", more: "WhatsApp Wan Jasni dengan soalan awak. Dia akan jawab ikut kes awak.",
     foot: date => `*Penerangan umum, bukan tawaran pinjaman dan bukan janji kelulusan. Kadar, deposit, kelayakan dan jumlah akhir ditentukan oleh bank. Booking fee, tempoh tunggu dan warranty tertakluk pada terma dan syarat, dan boleh berubah. Harga berdasarkan untuk Semenanjung Malaysia sahaja. Harga on-the-road (Individual Private) dah masuk SST, belum masuk insurans dan belum tolak rebate (semakan ${date}). Rebate dan promosi tertakluk pada terma dan syarat, dan boleh berubah bila-bila masa. Ini laman peribadi Wan Jasni, bukan laman rasmi UMW Toyota Motor.`,
@@ -72,9 +78,15 @@ const S = {
       ["book", "Can I book before my loan is approved?", "It is best to book first. That way, Wan Jasni can lock the car for you while your loan is being processed."],
       ["book", "Can I register the car outside Banting or Klang? Can it be delivered to my home?", "Yes. You can register the car anywhere in Peninsular Malaysia, and the car can be delivered straight to your home."],
       ["trade", "Can I trade in my old car if it still has a loan?", "Yes. Wan Jasni accepts trade-ins. If the remaining loan on your old car is higher than its trade-in value, you pay the difference."],
-      ["hev", "How long is the Toyota Hybrid battery warranty?", "The warranty is 8 years for the battery, ECU and electric motor, subject to Toyota Malaysia's terms and conditions."]
+      ["hev", "What is the difference between a Toyota HEV and a normal petrol car?", "A Toyota HEV uses a petrol engine and an electric motor together. The electric motor helps the engine, so the car can save fuel."],
+      ["hev", "Do I need to charge a Toyota Hybrid battery?", "No. The battery charges itself while you drive and brake. There is no plug and you do not need a wall charger."],
+      ["hev", "Is a Toyota Hybrid suitable for daily use?", "Yes, especially in heavy traffic and in the city."],
+      ["hev", "How much fuel does a Toyota Vios HEV save?", "There is no single figure, because it depends on how you drive, the type of road and the traffic. WhatsApp Wan Jasni if you want to talk it through for your own use."],
+      ["hev", "How long is the Toyota Hybrid battery warranty?", "The warranty is 8 years for the battery, ECU and electric motor, subject to Toyota Malaysia's terms and conditions."],
+      ["hev", "How much does it cost to replace a Toyota Hybrid battery?", "WhatsApp Wan Jasni for the current price."],
+      ["hev", "How much is Toyota Hybrid maintenance?", "Toyota Hybrid service cost is not the same as a petrol car. It depends on the model and the Toyota Malaysia service schedule. Use the service comparison to compare up to 3 cars, with the cost for each year and up to 100,000km."]
     ],
-    ansLinks: { loan: "Toyota Loan Calculator", rebate: "Toyota Rebates This Month", price: "Full Toyota Price List" },
+    ansLinks: { loan: "Toyota Loan Calculator", rebate: "Toyota Rebates This Month", price: "Full Toyota Price List", svc: "Compare Toyota Service Cost" },
     waMsg: "Hi Wan Jasni, I have a question about buying a Toyota.", wa: "Ask Wan Jasni",
     moreH: "Did Not Find Your Answer?", more: "WhatsApp Wan Jasni with your question. Wan Jasni will answer for your case.",
     foot: date => `*General explanations, not a loan offer and not a promise of approval. Rates, deposit, eligibility and the final amount are decided by the bank. Booking fee, waiting time and warranty are subject to terms and conditions and may change. Prices apply to Peninsular Malaysia only. OTR prices (Individual Private) include SST, without insurance and without rebate (checked ${date}). Rebates and promotions are subject to terms and conditions and may change at any time. This site is run personally by a sales advisor and is not an official UMW Toyota Motor website.`,
@@ -85,7 +97,8 @@ const S = {
 export const faqText = lang => S[lang].link;
 
 // pautan berkaitan di bawah jawapan (kosong = tiada pautan)
-const linkFor = (kind, q, h) => (/rebate|promo/i.test(q) ? ["rebate", h.rebateUrl] : /monthly|bulanan|OTR/i.test(q) ? ["loan", h.loanUrl] : kind === "price" ? ["price", h.listUrl] : kind === "loan" ? ["loan", h.loanUrl] : ["", ""]);
+const linkFor = (kind, q, h) => kind === "hev" ? (/maintenance/i.test(q) && h.svcUrl ? ["svc", h.svcUrl + "#banding"] : ["", ""])
+  : /rebate|promo/i.test(q) ? ["rebate", h.rebateUrl] : /monthly|bulanan|OTR/i.test(q) ? ["loan", h.loanUrl] : kind === "price" ? ["price", h.listUrl] : kind === "loan" ? ["loan", h.loanUrl] : ["", ""];
 
 export function faqPage(lang, D, ctx, h) {
   const { shell, esc, waBtn, crumbs, home, navHome, css, fmtDate, month } = h;

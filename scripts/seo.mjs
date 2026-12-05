@@ -8,7 +8,7 @@ import { rebatePage, rebateRows, rebateUrl, rebateText } from "./rebate-pages.mj
 import { loanPage, loanUrl, loanText } from "./loan-page.mjs";
 import { faqPage, faqUrl, faqText } from "./faq-page.mjs";
 import { AREAS, areaPage, areaUrl, areaText } from "./area-pages.mjs";
-import { serviceCostPage, serviceCostUrl, serviceCostText } from "./service-hub.mjs";
+import { serviceCostPage, serviceCostUrl, serviceCostText, serviceCompareData } from "./service-hub.mjs";
 import { servicePage, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText, serviceNote } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -702,6 +702,8 @@ export function buildSeo(root, data) {
     const now = MXNOW[m.mx]?.pages || [], hit = now.find(p => p.code === v.code && p.label === v.label) || now[v.page - 1] || now[0];
     if (hit) Object.assign(v, { img: "maxcheck/" + hit.img, w: hit.w, h: hit.h });
   }
+  // data alat banding kos service (dibaca oleh service-compare.js di /service/)
+  if (Object.keys(SERVICE).length) write("service-compare-data.js", serviceCompareData(SERVICE));
   // "Vios" <-> "Vios HEV" <-> "Vios GR Sport": satu keluarga
   const family = n => n.toUpperCase().replace(/\b(HEV|BEV|HYBRID|GR[- ]?SPORT|GR[- ]?S|ALL[- ]NEW)\b/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
   for (const lang of ["ms", "en"]) {
@@ -719,7 +721,8 @@ export function buildSeo(root, data) {
     // /service/ kini hab kos service (Compulsory 1st & 2nd Service semua model); dulu dialihkan ke /maxcheck/ (Wan 5 Dis 2026)
     write(`${lang === "ms" ? "service" : "en/service"}/index.html`, serviceCostPage(lang, SERVICE, ctx, {
       shell, esc, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), serviceUrl: id => serviceUrl(lang, id), sheetUrl: serviceHubUrl(lang),
-      listUrl: urlOf(lang), loanUrl: loanUrl(lang), fmtDate: () => ctx.date.en
+      listUrl: urlOf(lang), loanUrl: loanUrl(lang), fmtDate: () => ctx.date.en,
+      cd: stampOf("service-compare-data.js"), cj: stampOf("service-compare.js"), cc: stampOf("service-compare.css")
     })); pages++;
     // buang halaman model yang sudah tiada (hanya folder yang dijana skrip ini)
     const base = path.join(root, lang === "ms" ? "service" : "en/service");
@@ -747,7 +750,7 @@ export function buildSeo(root, data) {
   for (const lang of ["ms", "en"]) {
     const T = TXT[lang];
     write(faqUrl(lang).slice(1) + "index.html", faqPage(lang, D, ctx, {
-      shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), listUrl: urlOf(lang), loanUrl: loanUrl(lang), rebateUrl: REBATE ? rebateUrl(lang) : "", month: ctx.month[lang], fmtDate: () => ctx.date.en
+      shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), listUrl: urlOf(lang), loanUrl: loanUrl(lang), rebateUrl: REBATE ? rebateUrl(lang) : "", svcUrl: serviceCostUrl(lang), month: ctx.month[lang], fmtDate: () => ctx.date.en
     })); pages++;
   }
   for (const lang of ["ms", "en"]) for (const a of AREAS) {
