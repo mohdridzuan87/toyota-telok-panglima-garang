@@ -97,7 +97,7 @@ const S = {
 export const faqText = lang => S[lang].link;
 
 // pautan berkaitan di bawah jawapan (kosong = tiada pautan)
-const linkFor = (kind, q, h) => kind === "hev" ? (/maintenance/i.test(q) && h.svcUrl ? ["svc", h.svcUrl + "#banding"] : ["", ""])
+const linkFor = (kind, q, h) => kind === "hev" ? (/maintenance/i.test(q) && h.svcUrl ? ["svc", h.svcUrl] : ["", ""])
   : /rebate|promo/i.test(q) ? ["rebate", h.rebateUrl] : /monthly|bulanan|OTR/i.test(q) ? ["loan", h.loanUrl] : kind === "price" ? ["price", h.listUrl] : kind === "loan" ? ["loan", h.loanUrl] : ["", ""];
 
 export function faqPage(lang, D, ctx, h) {

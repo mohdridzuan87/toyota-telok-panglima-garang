@@ -8,6 +8,7 @@ import { rebatePage, rebateRows, rebateUrl, rebateText } from "./rebate-pages.mj
 import { loanPage, loanUrl, loanText } from "./loan-page.mjs";
 import { faqPage, faqUrl, faqText } from "./faq-page.mjs";
 import { AREAS, areaPage, areaUrl, areaText } from "./area-pages.mjs";
+import { compareUrl, compareText, comparePage } from "./service-compare-page.mjs";
 import { serviceCostPage, serviceCostUrl, serviceCostText, serviceCompareData } from "./service-hub.mjs";
 import { servicePage, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText, serviceNote } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
@@ -47,7 +48,7 @@ const TXT = {
     dir: "harga", home: "/", locale: "ms-MY", og: "ms_MY",
     privacy: "Laman ni guna Google Analytics (cookies) untuk kira pelawat dan klik butang. Nama atau nombor telefon awak tak dihantar kepada Google Analytics. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">Cara Google guna data</a>.",
     month: s => s, // nama bulan kekal English (Wan, 3 Dis 2026)
-    navHome: "Utama", navList: "Harga Promosi", swSheet: "Senarai Harga Rasmi", swLabel: "Pilih paparan harga", navCalc: "Kalkulator Loan", wa: "WhatsApp Wan Jasni",
+    navHome: "Utama", navList: "Harga Promosi", swSheet: "Senarai Harga Rasmi", swLabel: "Pilih paparan harga", navCalc: "Kalkulator Loan", navCmp: "Banding Service", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Salam Wan Jasni, saya nak tanya pasal Toyota ${n}.`, waGeneral: "Salam Wan Jasni, saya nak tanya pasal kereta Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
@@ -101,7 +102,7 @@ const TXT = {
     dir: "en/price", home: "/en/", locale: "en-MY", og: "en_MY",
     privacy: "This site uses Google Analytics (cookies) to count visitors and button taps. Your name and phone number are not sent to Google Analytics. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">How Google uses data</a>.",
     month: s => s,
-    navHome: "Home", navList: "Promo Price", swSheet: "Official Price List", swLabel: "Choose a price view", navCalc: "Loan Calculator", wa: "WhatsApp Wan Jasni",
+    navHome: "Home", navList: "Promo Price", swSheet: "Official Price List", swLabel: "Choose a price view", navCalc: "Loan Calculator", navCmp: "Service Compare", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Hi Wan Jasni, I'd like to ask about the Toyota ${n}.`, waGeneral: "Hi Wan Jasni, I'd like to ask about a Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
@@ -198,7 +199,7 @@ ${head}${jsonld.map(ld).join("\n")}
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 <header class="p-top">
   <a class="p-mx p-hhome" href="${T.home}">Home</a>
-  <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
+  <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a><a href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a></nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
   <a class="p-mx p-price" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
   <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>
@@ -475,7 +476,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 <body class="mx-page">
 <header class="p-top">
   <a class="p-mx p-hhome" href="/en/">Home</a>
-  <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}</nav>
+  <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}${A("", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp)}</nav>
   <a class="p-mx" href="/brochure/"${cur("br")}>Brochure</a>
   ${A("p-mx p-price", "/en/price/", "/harga/", "Price", "Price", cur("pl"))}
   <a class="p-mx" href="/maxcheck/"${cur("mx")}>Service Price</a>
@@ -563,7 +564,8 @@ ${D.models.map(m => `      <li><a href="${urlOf(lang, m.id).slice(lang === "en" 
     </ul>
     <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>${Object.keys(SERVICE).length ? `\n    <p class="price-all"><a href="${lang === "en" ? "../maxcheck/" : "maxcheck/?lang=bm"}">${serviceHubText(lang)} →</a></p>` : ""}${REBATE ? `\n    <p class="price-all"><a href="${rebateUrl(lang).slice(lang === "en" ? 4 : 1)}">${rebateText(lang, T.month(REBATE.month))} →</a></p>` : ""}
     <p class="price-all"><a href="${loanUrl(lang).slice(lang === "en" ? 4 : 1)}">${loanText(lang)} →</a></p>${Object.keys(SERVICE).length ? `
-    <p class="price-all"><a href="${serviceCostUrl(lang).slice(lang === "en" ? 4 : 1)}">${serviceCostText(lang)} →</a></p>` : ""}
+    <p class="price-all"><a href="${serviceCostUrl(lang).slice(lang === "en" ? 4 : 1)}">${serviceCostText(lang)} →</a></p>
+    <p class="price-all"><a href="${compareUrl(lang).slice(lang === "en" ? 4 : 1)}">${compareText(lang)} →</a></p>` : ""}
     <p class="price-all"><a href="${faqUrl(lang).slice(lang === "en" ? 4 : 1)}">${faqText(lang)} →</a></p>
     <p class="price-all">${AREAS.map(a => `<a href="${areaUrl(lang, a.id).slice(lang === "en" ? 4 : 1)}">${areaText(lang, a.id)}</a>`).join(" · ")}</p>
   </div>
@@ -602,6 +604,9 @@ Price facts (data checked ${ctx.date.en}):
 ## Toyota service cost (hub)
 - [Toyota service cost, Compulsory 1st and 2nd Service for every model](${HOME}/en/service/) (Bahasa Malaysia: ${HOME}/service/)
 
+## Toyota service cost comparison (up to 3 cars, cost per year and up to 100,000km)
+- [Compare Toyota service cost, up to 3 cars](${HOME}/en/service-compare/) (Bahasa Malaysia: ${HOME}/banding-service/)
+
 ## Toyota Sales Advisor by area (travel time to the showroom measured on Google Maps)
 ${AREAS.map(a => `- [Toyota Sales Advisor ${a.name}](${HOME}${areaUrl("en", a.id)}): ${a.km} km, about ${a.min} minutes to the showroom (Bahasa Malaysia: ${HOME}${areaUrl("ms", a.id)})`).join("\n")}
 
@@ -628,7 +633,7 @@ function sitemap(D, lastmod) {
   rows.push(pair(loanUrl("ms"), loanUrl("en")));
   rows.push(pair(faqUrl("ms"), faqUrl("en")));
   for (const a of AREAS) rows.push(pair(areaUrl("ms", a.id), areaUrl("en", a.id)));
-  if (Object.keys(SERVICE).length) rows.push(pair(serviceCostUrl("ms"), serviceCostUrl("en")));
+  if (Object.keys(SERVICE).length) rows.push(pair(serviceCostUrl("ms"), serviceCostUrl("en")), pair(compareUrl("ms"), compareUrl("en")));
   if (REBATE) rows.push(pair(rebateUrl("ms"), rebateUrl("en")).replace(/<lastmod>[^<]*/g, "<lastmod>" + REBATE.checkedAt));
   for (const [id, m] of Object.entries(SERVICE)) rows.push(pair(serviceUrl("ms", id), serviceUrl("en", id)).replace(/<lastmod>[^<]*/g, "<lastmod>" + m.checkedAt));
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -721,8 +726,7 @@ export function buildSeo(root, data) {
     // /service/ kini hab kos service (Compulsory 1st & 2nd Service semua model); dulu dialihkan ke /maxcheck/ (Wan 5 Dis 2026)
     write(`${lang === "ms" ? "service" : "en/service"}/index.html`, serviceCostPage(lang, SERVICE, ctx, {
       shell, esc, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), serviceUrl: id => serviceUrl(lang, id), sheetUrl: serviceHubUrl(lang),
-      listUrl: urlOf(lang), loanUrl: loanUrl(lang), fmtDate: () => ctx.date.en,
-      cd: stampOf("service-compare-data.js"), cj: stampOf("service-compare.js"), cc: stampOf("service-compare.css")
+      listUrl: urlOf(lang), loanUrl: loanUrl(lang), fmtDate: () => ctx.date.en
     })); pages++;
     // buang halaman model yang sudah tiada (hanya folder yang dijana skrip ini)
     const base = path.join(root, lang === "ms" ? "service" : "en/service");
@@ -750,7 +754,14 @@ export function buildSeo(root, data) {
   for (const lang of ["ms", "en"]) {
     const T = TXT[lang];
     write(faqUrl(lang).slice(1) + "index.html", faqPage(lang, D, ctx, {
-      shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), listUrl: urlOf(lang), loanUrl: loanUrl(lang), rebateUrl: REBATE ? rebateUrl(lang) : "", svcUrl: serviceCostUrl(lang), month: ctx.month[lang], fmtDate: () => ctx.date.en
+      shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), listUrl: urlOf(lang), loanUrl: loanUrl(lang), rebateUrl: REBATE ? rebateUrl(lang) : "", svcUrl: compareUrl(lang), month: ctx.month[lang], fmtDate: () => ctx.date.en
+    })); pages++;
+  }
+  if (Object.keys(SERVICE).length) for (const lang of ["ms", "en"]) {
+    const T = TXT[lang];
+    write(compareUrl(lang).slice(1) + "index.html", comparePage(lang, ctx, {
+      shell, esc, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), hubUrl: serviceCostUrl(lang), listUrl: urlOf(lang), loanUrl: loanUrl(lang), fmtDate: () => ctx.date.en,
+      cd: stampOf("service-compare-data.js"), cj: stampOf("service-compare.js"), cc: stampOf("service-compare.css")
     })); pages++;
   }
   for (const lang of ["ms", "en"]) for (const a of AREAS) {

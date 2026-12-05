@@ -24,6 +24,9 @@ Price facts (data checked 5 December 2026):
 ## Toyota service cost (hub)
 - [Toyota service cost, Compulsory 1st and 2nd Service for every model](https://wanjasni.my/en/service/) (Bahasa Malaysia: https://wanjasni.my/service/)
 
+## Toyota service cost comparison (up to 3 cars, cost per year and up to 100,000km)
+- [Compare Toyota service cost, up to 3 cars](https://wanjasni.my/en/service-compare/) (Bahasa Malaysia: https://wanjasni.my/banding-service/)
+
 ## Toyota Sales Advisor by area (travel time to the showroom measured on Google Maps)
 - [Toyota Sales Advisor Banting](https://wanjasni.my/en/toyota-banting/): 23.0 km, about 32 minutes to the showroom (Bahasa Malaysia: https://wanjasni.my/toyota-banting/)
 - [Toyota Sales Advisor Klang](https://wanjasni.my/en/toyota-klang/): 12.2 km, about 28 minutes to the showroom (Bahasa Malaysia: https://wanjasni.my/toyota-klang/)
