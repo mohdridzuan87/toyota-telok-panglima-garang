@@ -30,7 +30,7 @@ const MX = { vios: "vios", yaris: "yaris", "yaris-cross": "yaris-cross-bsuv", co
 let SERVICE = {};
 // ciri kereta rasmi Toyota (data/features.json, scripts/features.mjs) untuk halaman banding kereta
 // pil "Compare Service Price": pecah baris selepas "Compare" bila pil 2 baris (telefon dan desktop sempit)
-const cmpBrk = t => t.replace(/^(Compare|Banding Harga) /, '$1<br class="cb"> ');
+const cmpBrk = t => t.replace(/^(Compare|Banding) /, '$1<br class="cb"> ');
 let FEAT = null;
 // promosi bulanan (data/rebate.json, scripts/rebate.mjs)
 let REBATE = null;
