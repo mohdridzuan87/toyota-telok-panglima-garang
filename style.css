@@ -724,3 +724,6 @@ html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,h
 /* pil Compare Service Price: "Compare" baris atas, "Service Price" baris bawah bila pil 2 baris (Wan 6 Dis) */
 .cb{display:none}
 @media (max-width:600px),(min-width:981px) and (max-width:1679px){.cb{display:inline}}
+
+/* telefon mendatar: buang TikTok dan WhatsApp dari header juga (Wan 6 Dis) */
+@media (max-height:500px) and (max-width:950px){html body .top .btn-tt,html body .top .btn-wa{display:none!important}}
