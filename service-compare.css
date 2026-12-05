@@ -19,3 +19,4 @@
 .sc-lh{margin:22px 0 4px;font-size:16px}
 .sc details{margin-top:10px}
 @media(max-width:760px){.sc-slots{grid-template-columns:minmax(0,1fr)}.sc-table th,.sc-table td{padding:9px 6px;font-size:12.5px}.sc-table thead th{min-width:68px}.sc-table tbody th{min-width:72px;font-size:12px}.sc-vn{font-size:11px}.sc-vn+.sc-vn{display:none}}
+.sc-est{margin:14px 0 0}.sc-est strong{color:var(--ink)}
