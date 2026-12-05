@@ -102,7 +102,7 @@ const TXT = {
     dir: "en/price", home: "/en/", locale: "en-MY", og: "en_MY",
     privacy: "This site uses Google Analytics (cookies) to count visitors and button taps. Your name and phone number are not sent to Google Analytics. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">How Google uses data</a>.",
     month: s => s,
-    navHome: "Home", navList: "Promo Price", swSheet: "Official Price List", swLabel: "Choose a price view", navCalc: "Loan Calculator", navCmp: "Service Price Compare", wa: "WhatsApp Wan Jasni",
+    navHome: "Home", navList: "Promo Price", swSheet: "Official Price List", swLabel: "Choose a price view", navCalc: "Loan Calculator", navCmp: "Compare Service Price", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Hi Wan Jasni, I'd like to ask about the Toyota ${n}.`, waGeneral: "Hi Wan Jasni, I'd like to ask about a Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
@@ -199,10 +199,11 @@ ${head}${jsonld.map(ld).join("\n")}
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 <header class="p-top">
   <a class="p-mx p-hhome" href="${T.home}">Home</a>
-  <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a><a class="nav-cmp" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a></nav>
+  <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
   <a class="p-mx p-price" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
   <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>
+  <a class="p-mx p-cmp" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a>
   <div class="p-lang"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
   ${waBtn(waMsg, `<span class="p-hide">${T.wa}</span>`, "p-top-wa")}
@@ -476,10 +477,11 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 <body class="mx-page">
 <header class="p-top">
   <a class="p-mx p-hhome" href="/en/">Home</a>
-  <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}${A("nav-cmp", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp)}</nav>
+  <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}</nav>
   <a class="p-mx" href="/brochure/"${cur("br")}>Brochure</a>
   ${A("p-mx p-price", "/en/price/", "/harga/", "Price", "Price", cur("pl"))}
   <a class="p-mx" href="/maxcheck/"${cur("mx")}>Service Price</a>
+  ${A("p-mx p-cmp", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp)}
   <div class="p-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
   ${waTop}

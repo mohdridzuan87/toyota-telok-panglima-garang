@@ -41,7 +41,7 @@ const S = {
     }
   },
   en: {
-    crumb: "Service Price Compare", hubCrumb: "Service Cost",
+    crumb: "Compare Service Price", hubCrumb: "Service Cost",
     title: "Compare Toyota Service Prices: Up To 3 Cars, Per Year & 100,000km | Wan Jasni",
     desc: date => `Compare Toyota service cost for up to 3 cars. The cost for each year and the total up to 100,000km, following the Toyota Malaysia Maxcheck schedule. Checked ${date}.`,
     eye: "Toyota Maxcheck", upd: d => `Updated: ${d}`,

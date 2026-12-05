@@ -14,11 +14,11 @@ html body .srch-btn:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
 @media (max-width:980px){
   html .top{flex-wrap:wrap;row-gap:7px}
   html .top .nav{display:flex;order:10;flex:0 0 100%;justify-content:center;align-items:center;gap:8px;margin:0;padding-top:7px;border-top:1px solid rgba(128,128,128,.25)}
-  html .top .nav a:not([href="#kalkulator"]):not(.nav-cmp){display:none}
-  html body .top .nav a[href="#kalkulator"],html body .top .nav a.nav-cmp{display:inline-flex;align-items:center;height:34px;padding:0 13px;border:1.5px solid currentColor;border-radius:999px;font-size:12.5px;line-height:1}
+  html .top .nav a:not([href="#kalkulator"]){display:none}
+  html body .top .nav a[href="#kalkulator"]{display:inline-flex;align-items:center;height:34px;padding:0 13px;border:1.5px solid currentColor;border-radius:999px;font-size:12.5px;line-height:1}
   html{scroll-padding-top:112px}
 }
-@media (max-width:480px){html body .top .nav a[href="#kalkulator"],html body .top .nav a.nav-cmp{height:32px;padding:0 12px;font-size:11px}}
+@media (max-width:480px){html body .top .nav a[href="#kalkulator"]{height:32px;padding:0 12px;font-size:11px}}
 /* desktop sempit: ikon sahaja supaya header laman utama tak bertindih */
 @media (min-width:981px) and (max-width:1279px){html body .top .srch-btn{width:34px;padding:0}.top .srch-btn span{display:none}}
 
@@ -83,6 +83,3 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
   html body .p-top .p-top-wa svg{width:14px;height:14px}
 }
 @media (min-width:981px) and (max-width:1099px){html body .top>.btn-wa{padding:7px 8.4px}}
-
-/* laman utama: pil Banding Harga Service 2 baris di telefon */
-@media (max-width:480px){html body .top .nav a.nav-cmp{height:auto;min-height:32px;padding:3px 12px;max-width:112px;justify-content:center;text-align:center;white-space:normal;line-height:1.1}}

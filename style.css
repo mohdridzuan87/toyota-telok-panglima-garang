@@ -708,3 +708,6 @@ html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,h
 }
 @media (prefers-reduced-motion:reduce){.btn-wa::before,.btn-wa::after,.p-wa::before,.p-wa::after,.float-wa::before,.mx-wa::before,.float-wa::after,.mx-wa::after,.btn-tt::before,.btn-tt::after,.btn-tiktok::before,.btn-tiktok::after,.p-tt::before,.p-tt::after{animation:none;display:none}}
 
+
+/* laman utama: pil Banding Harga Service di sebelah Service Price */
+@media (max-width:600px),(min-width:981px) and (max-width:1279px){.top .btn-mx.btn-cmp{max-width:104px;white-space:normal;text-align:center;line-height:1.05}}
