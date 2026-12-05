@@ -172,7 +172,7 @@ const searchBtn = label => `<button type="button" class="srch-btn" data-srch ari
 const MM_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
 const MM_TT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg>';
 const mmBlock = ({ brand, items, langs, wa, searchLabel, menuLabel }) => `<div class="mm" id="mm">
-  <div class="mm-bar">${brand}<button type="button" class="mm-ico" data-srch aria-haspopup="dialog" aria-label="${searchLabel}">${MM_SEARCH}</button><button type="button" class="mm-ico mm-burger" aria-expanded="false" aria-controls="mm-panel" aria-label="${menuLabel}"><i></i><i></i></button></div>
+  <div class="mm-bar">${brand}<button type="button" class="mm-ico" data-srch aria-haspopup="dialog" aria-label="${searchLabel}">${MM_SEARCH}</button><button type="button" class="mm-ico mm-burger" aria-expanded="false" aria-controls="mm-panel" aria-label="${menuLabel}"><i></i><i></i><i></i></button></div>
   <nav class="mm-panel" id="mm-panel" aria-label="${menuLabel}">
     ${items.join("")}
     <div class="mm-foot"><button type="button" class="mm-ico mm-fsrch" data-srch aria-haspopup="dialog" aria-label="${searchLabel}">${MM_SEARCH}</button>${langs}<a class="mm-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni">${MM_TT}<span>Wan<br>Jasni</span></a>${wa}</div>

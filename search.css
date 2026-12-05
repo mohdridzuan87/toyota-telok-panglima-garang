@@ -99,11 +99,13 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
   .mm-ico{position:relative;width:44px;height:44px;display:grid;place-items:center;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;color:#1d1d1f;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .mm-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
   .mm-burger i{position:absolute;left:13px;right:13px;height:1.7px;background:currentColor;border-radius:1px;transition:transform .3s,top .3s}
-  .mm-burger i:first-child{top:19px}
-  .mm-burger i:last-child{top:25px}
+  .mm-burger i:first-child{top:15.5px}
+  .mm-burger i:nth-child(2){top:21.2px;transition:opacity .2s,transform .3s,top .3s}
+  .mm-burger i:last-child{top:27px}
   .mm.open .mm-burger i:first-child{top:22px;transform:rotate(45deg)}
   .mm.open .mm-burger i:last-child{top:22px;transform:rotate(-45deg)}
   .mm-panel{position:fixed;left:0;right:0;top:48px;bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 24px calc(28px + env(safe-area-inset-bottom));background:#fbfbfd;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+  .mm.open .mm-burger i:nth-child(2){opacity:0;transform:scaleX(.2)}
   .mm.open .mm-panel{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s}
   .mm-i{display:block;padding:15px 0;font-size:23px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:#1d1d1f;text-decoration:none;border-bottom:1px solid #d2d2d7}
   .mm-i[aria-current]{color:#0066cc}
