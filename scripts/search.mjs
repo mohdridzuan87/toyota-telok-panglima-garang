@@ -129,7 +129,9 @@ export function buildSearch(root, { models = [] } = {}) {
     ["bm", "toyota-sijangkang/index.html", "/toyota-sijangkang/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" sijangkang"],
     ["en", "en/toyota-sijangkang/index.html", "/en/toyota-sijangkang/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" sijangkang"],
     ["bm", "toyota-jenjarom/index.html", "/toyota-jenjarom/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" jenjarom"],
-    ["en", "en/toyota-jenjarom/index.html", "/en/toyota-jenjarom/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" jenjarom"]
+    ["en", "en/toyota-jenjarom/index.html", "/en/toyota-jenjarom/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" jenjarom"],
+    ["bm", "faq/index.html", "/faq/", "faq", "faq soalan lazim questions beli kereta toyota buy gaji salary kerja sendiri self employed ccris ctos blacklist deposit loan kelulusan approval reject bank harga otr rebate ansuran"],
+    ["en", "en/faq/index.html", "/en/faq/", "faq", "faq soalan lazim questions beli kereta toyota buy gaji salary kerja sendiri self employed ccris ctos blacklist deposit loan kelulusan approval reject bank harga otr rebate ansuran"]
   ]) {
     const h = clean(read(rel));
     if (h) add(l, kind, u, first(h, /<h1\b[^>]*>([\s\S]*?)<\/h1>/), metaDesc(h), phrases(h), extra);

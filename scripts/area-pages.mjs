@@ -62,6 +62,8 @@ const S = {
       [`Berapa jauh ${a} ke showroom Toyota Telok Panglima Garang?`, `Google Maps tunjuk ${km} km dan lebih kurang ${min} minit memandu ikut laluan terpantas (diukur 5 December 2026, trafik ringan).`],
       [`Ada tol dari ${a} ke showroom?`, toll ? "Laluan terpantas melalui lebuh raya dan ada tol. Ada laluan alternatif melalui Jalan Sijangkang Utama yang lebih lama; semak tol di Google Maps sebelum bertolak." : "Google Maps tak tandakan tol pada laluan terpantas dari kawasan ini, tetapi sila semak semula sebelum bertolak."],
       [`Boleh tanya harga dan loan melalui WhatsApp dulu?`, "Boleh. WhatsApp Wan Jasni dengan model dan varian yang awak nak, nanti Wan Jasni bagi harga OTR, rebate dan anggaran ansuran sebelum awak datang."],
+      [`Di mana pusat service Toyota berdekatan ${a}?`, `Showroom Wan Jasni di Telok Panglima Garang disenaraikan di Google Maps sebagai Toyota 3S (Sales, Service & Spare Parts), jadi service dan alat ganti ada di lokasi yang sama. Jarak dari ${a} ialah ${km} km, lebih kurang ${min} minit.`],
+      [`Boleh uruskan loan tanpa datang showroom dari ${a}?`, "Boleh mulakan dari WhatsApp: tanya harga, rebate dan anggaran ansuran tanpa perlu datang dulu. Wan Jasni akan terangkan dokumen dan langkah seterusnya mengikut bank dan kes awak."],
       [`Wan Jasni layan pelanggan luar ${a} juga?`, `Ya. Wan Jasni layan pelanggan di seluruh Semenanjung Malaysia. Harga dan promosi di laman ini untuk Semenanjung (semakan ${date}).`]
     ],
     ctaWa: "WhatsApp Wan Jasni", wa: a => `Salam Wan Jasni, saya dari ${a}. Saya nak tanya pasal kereta Toyota.`,
@@ -94,6 +96,8 @@ const S = {
       [`How far is ${a} from the Toyota Telok Panglima Garang showroom?`, `Google Maps shows ${km} km and about ${min} minutes by car on the fastest route (measured 5 December 2026, light traffic).`],
       [`Are there tolls from ${a} to the showroom?`, toll ? "The fastest route uses highways and has tolls. There is a longer alternative via Jalan Sijangkang Utama; check Google Maps for tolls before you leave." : "Google Maps shows no tolls on the fastest route from this area, but please check again before you leave."],
       ["Can I ask about prices and loans on WhatsApp first?", "Yes. WhatsApp Wan Jasni with the model and variant you want, and Wan Jasni will give you the OTR price, rebate and an instalment estimate before you visit."],
+      [`Where is the nearest Toyota service centre to ${a}?`, `Wan Jasni's showroom in Telok Panglima Garang is listed on Google Maps as Toyota 3S (Sales, Service & Spare Parts), so service and spare parts are at the same location. From ${a} it is ${km} km, about ${min} minutes.`],
+      [`Can I arrange a loan from ${a} without visiting the showroom?`, "You can start on WhatsApp: ask about the price, rebate and an instalment estimate without visiting first. Wan Jasni will explain the documents and next steps for your bank and your case."],
       [`Does Wan Jasni serve customers outside ${a} too?`, `Yes. Wan Jasni serves customers across Peninsular Malaysia. Prices and promotions on this site are for Peninsular Malaysia (checked ${date}).`]
     ],
     ctaWa: "WhatsApp Wan Jasni", wa: a => `Hi Wan Jasni, I am from ${a}. I would like to ask about a Toyota.`,
