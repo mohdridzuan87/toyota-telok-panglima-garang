@@ -17,7 +17,7 @@ const S = {
     crumb: n => `Harga Service ${n}`,
     title: (n, y) => `Harga Service Toyota ${n} ${y}: Ikut Kilometer (km) | Wan Jasni`,
     desc: (n, code, lo, hi, date) => `Harga service berkala Toyota ${n} dari 1,000km sampai 200,000km, ikut kod model. ${code}: Package Price ${lo} hingga ${hi}. Rujukan Maxcheck Toyota Malaysia, semakan ${date}.`,
-    eye: d => `Toyota Maxcheck · Dikemas kini: ${d}`,
+    eye: () => "Toyota Maxcheck", upd: d => `Dikemas kini: ${d}`,
     h1: (n, y) => `Harga Service Toyota ${n} ${y}`,
     lead: (n, label, code, lo, hi, eff) => `Untuk <b>${label} (kod ${code})</b>, Package Price service berkala dari <b>${lo}</b> hingga <b>${hi}</b> ikut jarak (Synthetic Formulation). Jadual Toyota berkuat kuasa ${eff}.`,
     noteH: "Nota Penting",
@@ -62,7 +62,7 @@ const S = {
     crumb: n => `${n} Service Price`,
     title: (n, y) => `Toyota ${n} Service Price ${y} by Kilometre (km) | Wan Jasni`,
     desc: (n, code, lo, hi, date) => `Toyota ${n} periodic service prices from 1,000km to 200,000km by model code. ${code}: package price ${lo} to ${hi}. Based on Toyota Malaysia Maxcheck, checked ${date}.`,
-    eye: d => `Toyota Maxcheck · Updated: ${d}`,
+    eye: () => "Toyota Maxcheck", upd: d => `Updated: ${d}`,
     h1: (n, y) => `Toyota ${n} Service Price ${y}`,
     lead: (n, label, code, lo, hi, eff) => `For the <b>${label} (code ${code})</b>, the periodic service Package Price ranges from <b>${lo}</b> to <b>${hi}</b> depending on kilometres (km) (Synthetic Formulation). Toyota's schedule is effective ${eff}.`,
     noteH: "Important Note",
@@ -218,6 +218,7 @@ export function servicePage(lang, id, m, ctx, helpers) {
 <section class="p-hero">
   <p class="p-eye">${T.eye(date)}</p>
   <h1>${T.h1(esc(n), ctx.year)}</h1>
+  <p class="p-upd-under"><span class="p-upd">${T.upd(date)}</span></p>
   <p class="p-lead">${lead}</p>
 ${(m.also || []).length ? `  <p class="sv-shared">${esc(T.shared(m.name.replace(/^Toyota\s+/i, ""), m.also.join(", "), [...new Set(m.variants.map(v => v.code).filter(Boolean))].join(", ")))}</p>
 ` : ""}  <div class="p-actions sv-center"><a class="p-btn p-ghost" href="${esc(m.pdf)}" target="_blank" rel="noopener">${T.pdf}</a></div>

@@ -14,7 +14,7 @@ const S = {
     crumb: "Rebate",
     title: mo => `Rebate Toyota ${mo}: Promosi Setiap Model | Wan Jasni`,
     desc: (mo, n, max, date) => `Rebate dan promosi Toyota ${mo} di Semenanjung: ${n} pilihan model, nilai promo paling tinggi ${max}, dengan harga OTR setiap varian. Semakan ${date}. Tertakluk pada terma dan syarat.`,
-    eye: d => `Semenanjung Malaysia · Dikemas kini: ${d}`,
+    eye: () => "Semenanjung Malaysia", upd: d => `Dikemas kini: ${d}`,
     h1: mo => `Rebate Toyota ${mo}`,
     lead: (mo, n, max, top) => `Laman Toyota Malaysia senaraikan promo ${mo} untuk <b>${n} pilihan model</b>. Nilai paling tinggi <b>${max}*</b> (${top}).`,
     noteH: "Nota Penting",
@@ -43,7 +43,7 @@ const S = {
     crumb: "Rebate",
     title: mo => `Toyota Rebate ${mo} Malaysia: Promo By Model | Wan Jasni`,
     desc: (mo, n, max, date) => `Toyota rebates and promotions for ${mo} in Peninsular Malaysia: ${n} model options, highest promo value ${max}, with OTR prices by variant. Checked ${date}. Terms and conditions apply.`,
-    eye: d => `Peninsular Malaysia · Updated: ${d}`,
+    eye: () => "Peninsular Malaysia", upd: d => `Updated: ${d}`,
     h1: mo => `Toyota Rebate ${mo}`,
     lead: (mo, n, max, top) => `Toyota Malaysia lists ${mo} promotions for <b>${n} model options</b>. The highest value is <b>${max}*</b> (${top}).`,
     noteH: "Important Note",
@@ -102,6 +102,7 @@ export function rebatePage(lang, R, D, ctx, helpers) {
 <section class="p-hero">
   <p class="p-eye">${T.eye(date)}</p>
   <h1>${T.h1(esc(mo))}</h1>
+  <p class="p-upd-under"><span class="p-upd">${T.upd(date)}</span></p>
   <p class="p-lead">${T.lead(esc(mo), rows.length, max, esc(top))}</p>
   <p class="rb-stale" id="rbStale" data-month="${esc(R.month)}" hidden>${T.stale}</p>
 </section>

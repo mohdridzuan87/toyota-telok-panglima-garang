@@ -302,8 +302,9 @@ function modelPage(lang, D, m, ctx) {
   const body = `<nav class="p-crumb" aria-label="Breadcrumb"><a href="${T.home}">${T.navHome}</a> › <a href="${urlOf(lang)}">${T.navList}</a> › <span>Toyota ${esc(n)}</span></nav>
 ${switchBar(lang)}
 <section class="p-hero">
-  <p class="p-eye">${T.type[m.type] || esc(m.type)} · ${T.updated(ctx.date[lang])}</p>
+  <p class="p-eye">${T.type[m.type] || esc(m.type)}</p>
   <h1>${T.h1(esc(n), ctx.year)}</h1>
+  <p class="p-upd-under"><span class="p-upd">${T.updated(ctx.date[lang])}</span></p>
   <p class="p-lead">${T.lead(esc(n), from, to, m.grades.length, ctx.date[lang])}${maxReb ? (CHOICE[m.id] ? T.choiceLead(ctx.month[lang], choiceR(CHOICE[m.id])) : T.rebLead(ctx.month[lang], maxReb)) : T.noRebLead(ctx.month[lang])}${van ? "" : T.fromMonthly(rm(monthly(cheapest)))}</p>
   ${colView || `<img class="p-car" src="/${esc(m.cut)}" alt="Toyota ${esc(n)} ${ctx.year}" width="720" height="300" fetchpriority="high">`}
 </section>
@@ -483,8 +484,9 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 <section id="${C.section}">
   ${kind === "pl" ? `<div class="p-switch" role="group" aria-label="${E.swLabel}">${A("", "/en/price/", "/harga/", esc(E.navList), esc(M.navList))}${A("", "/pricelist/", "/pricelist/?lang=bm", E.swSheet, M.swSheet, ' aria-current="true"')}</div>` : ""}
   <div class="p-hero">
-    <p class="p-eye">${C.eye}${MXD ? ` · ${L(E.updated(dEn), M.updated(dBm))}` : '<span id="brChecked"></span>'}</p>
+    <p class="p-eye">${C.eye}</p>
     <h1>${L(C.h1[0], C.h1[1])}</h1>
+    <p class="p-upd-under">${MXD ? `<span class="p-upd">${L(E.updated(dEn), M.updated(dBm))}</span>` : '<span class="p-upd" id="brChecked"></span>'}</p>
     <p class="p-lead">${L(lead[0], lead[1])}</p>
     ${kind === "mx" ? `<a class="vc-jump" href="#vehicle-care">${L("Vehicle Care &amp; Aircond Service", "Penjagaan Kereta &amp; Service Aircond")} ↓</a>` : ""}
   </div>
@@ -523,7 +525,7 @@ ${switchBar(lang)}
 <section class="p-hero">
   <p class="p-eye p-eye-split"><span class="p-reb">Rebate ${ctx.month[lang]}</span></p>
   <h1>${esc(T.hubH1(ctx.year, ctx.month[lang]))}</h1>
-  <p class="p-eye-split p-upd-under"><span class="p-upd">${T.updated(ctx.date[lang])}</span></p>
+  <p class="p-upd-under"><span class="p-upd">${T.updated(ctx.date[lang])}</span></p>
   <p class="p-lead">${T.hubLead(D.models.length, vars, ctx.date[lang])}</p>
   <p class="p-jump">${D.models.map(m => `<a href="#${m.id}">${esc(m.name)}</a>`).join("")}</p>
 </section>
