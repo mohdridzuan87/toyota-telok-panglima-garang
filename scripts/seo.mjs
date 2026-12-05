@@ -30,7 +30,7 @@ const MX = { vios: "vios", yaris: "yaris", "yaris-cross": "yaris-cross-bsuv", co
 let SERVICE = {};
 // ciri kereta rasmi Toyota (data/features.json, scripts/features.mjs) untuk halaman banding kereta
 // pil "Compare Service Price": pecah baris selepas "Compare" bila pil 2 baris (telefon dan desktop sempit)
-const cmpBrk = t => t.replace(/^Compare /, 'Compare<br class="cb"> ');
+const cmpBrk = t => t.replace(/^(Compare|Banding Harga) /, '$1<br class="cb"> ');
 let FEAT = null;
 // promosi bulanan (data/rebate.json, scripts/rebate.mjs)
 let REBATE = null;
@@ -488,7 +488,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
   ${A("p-mx p-price", "/en/price/", "/harga/", "Price", "Price", cur("pl"))}
   ${A("p-mx p-cmp p-ccar", "/en/car-compare/", "/banding-kereta/", carNavText("en"), carNavText("ms"))}
   <a class="p-mx" href="/maxcheck/"${cur("mx")}>Service Price</a>
-  ${A("p-mx p-cmp", "/en/service-compare/", "/banding-service/", cmpBrk(E.navCmp), M.navCmp)}
+  ${A("p-mx p-cmp", "/en/service-compare/", "/banding-service/", cmpBrk(E.navCmp), cmpBrk(M.navCmp))}
   <div class="p-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>
   <a class="p-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg></a>
   ${waTop}
