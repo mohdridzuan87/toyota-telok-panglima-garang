@@ -711,3 +711,6 @@ html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,h
 
 /* laman utama: pil Banding Harga Service di sebelah Service Price */
 @media (max-width:600px),(min-width:981px) and (max-width:1279px){.top .btn-mx.btn-cmp{max-width:104px;white-space:normal;text-align:center;line-height:1.05}}
+
+/* telefon: buang TikTok dan WhatsApp dari header, bahasa di hujung kanan baris Cari + Kalkulator Loan (Wan 5 Dis) */
+@media (max-width:600px){html body .top .btn-tt,html body .top .btn-wa{display:none!important}html body .top .lang{position:absolute;right:10px;bottom:15px;margin:0}}
