@@ -89,7 +89,7 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
 
 /* header telefon gaya apple.com (Wan 6 Dis): bar nipis (jenama, cari, menu) + senarai pautan penuh skrin. Penanda dalam scripts/seo.mjs (mmBlock) dan index.html / en/index.html; JS dalam search.js */
 .mm{display:none}
-@media (max-width:1099px),(max-height:500px) and (max-width:950px){
+@media (max-width:1179.98px),(max-height:500px) and (max-width:950px){
   html body .top,html body .p-top{display:none!important}
   html{scroll-padding-top:60px}
   html.mm-lock{overflow:hidden}
@@ -120,38 +120,42 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
 }
 @media (max-height:500px) and (max-width:950px){.mm-i{font-size:17px;padding:10px 0}.mm-foot{margin-top:16px}.mm-wa{height:44px}.mm-tt{height:44px}}
 html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
-@media (max-width:1099px),(max-height:500px) and (max-width:950px){.mm-wa span,.mm-tt span{display:block;line-height:1.15;text-align:left;font-size:12.5px}}
+@media (max-width:1179.98px),(max-height:500px) and (max-width:950px){.mm-foot .mm-fsrch{display:none!important}}
+@media (max-width:1179.98px),(max-height:500px) and (max-width:950px){.mm-wa span,.mm-tt span{display:block;line-height:1.15;text-align:left;font-size:12.5px}}
 @media (max-width:340px){.mm-lang a{padding:7px 8px;font-size:11.5px}.mm-tt,.mm-wa{font-size:11px;gap:4px;padding:0 5px}.mm-wa span,.mm-tt span{font-size:11px}.mm-foot{gap:5px}}
 
-/* header desktop gaya apple.com (Wan 6 Dis): bar nipis 44px, jenama kiri, pautan 12px, ikon cari, BM/EN, TikTok, WhatsApp. Guna penanda .mm yang sama dengan telefon (display:contents supaya semua jadi satu baris). Tablet 601-1099px kekal header lama. */
-@media (min-width:1100px) and (min-height:501px){
+/* header desktop gaya apple.com (Wan 6 Dis): bar nipis 44px, jenama kiri, pautan 12px, ikon cari, BM/EN, TikTok, WhatsApp. Guna penanda .mm yang sama dengan telefon (pautan di tengah, jenama paling kiri, cari/BM-EN/TikTok/WhatsApp paling kanan). Tablet 601-1099px kekal header lama. */
+@media (min-width:1180px) and (min-height:501px){
   html body .top,html body .p-top{display:none!important}
   html{scroll-padding-top:56px}
   .mm{display:flex;align-items:center;gap:26px;position:sticky;top:0;z-index:70;height:44px;padding:0 max(24px,calc((100% - 1240px)/2));font-family:inherit;background:rgba(251,251,253,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.1)}
-  .mm-bar,.mm-panel,.mm-foot{display:contents}
+  .mm-bar{display:contents}
+  .mm-panel{position:absolute;left:0;right:0;top:0;height:44px;display:flex;align-items:center;justify-content:center;gap:26px;pointer-events:none}
+  .mm-foot{position:absolute;right:max(24px,calc((100% - 1240px)/2));top:0;bottom:0;display:flex;align-items:center;gap:26px;pointer-events:auto}
+  .mm-bar .mm-ico[data-srch]{display:none!important}
   .mm-burger{display:none!important}
-  .mm-brand{order:0;margin-right:6px;font-size:15px;font-weight:700;letter-spacing:-.02em;color:#1d1d1f;text-decoration:none;white-space:nowrap}
-  .mm-i{order:1;display:inline-block;padding:0;font-size:12px;font-weight:400;letter-spacing:-.01em;line-height:44px;color:#424245;text-decoration:none;border:0;white-space:nowrap;transition:color .2s}
+  .mm-brand{font-size:15px;font-weight:700;letter-spacing:-.02em;color:#1d1d1f;text-decoration:none;white-space:nowrap}
+  .mm-i{pointer-events:auto;display:inline-block;padding:0;font-size:12px;font-weight:400;letter-spacing:-.01em;line-height:44px;color:#424245;text-decoration:none;border:0;white-space:nowrap;transition:color .2s}
   .mm-i:hover{color:#000}
   .mm-i[aria-current]{color:#1d1d1f;font-weight:600}
-  .mm-lang{order:3;display:flex;border:0;border-radius:0;overflow:visible}
+  .mm-lang{display:flex;border:0;border-radius:0;overflow:visible}
   .mm-lang a{padding:0 10px;font-size:12px;font-weight:400;line-height:14px;color:#6e6e73;text-decoration:none;background:none}
   .mm-lang a+a{border-left:1px solid #d2d2d7}
   .mm-lang a:hover{color:#000}
   .mm-lang a[aria-current]{background:none;color:#1d1d1f;font-weight:700}
-  .mm-ico[data-srch]{order:2;margin:0 -12px 0 auto;position:relative;width:54px;height:28px;display:grid;place-items:center;padding:0;background:rgba(0,0,0,.06);border:0;border-radius:999px;box-shadow:none;color:#1d1d1f;cursor:pointer;transition:background .2s}
+  .mm-ico[data-srch]{margin:0 -12px 0 0;position:relative;width:54px;height:28px;display:grid;place-items:center;padding:0;background:rgba(0,0,0,.06);border:0;border-radius:999px;box-shadow:none;color:#1d1d1f;cursor:pointer;transition:background .2s}
   .mm-ico[data-srch]:hover{background:rgba(0,0,0,.11)}
   .mm-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
-  .mm-tt{order:4;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:0;background:none;color:#1d1d1f;text-decoration:none}
+  .mm-tt{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:0;background:none;color:#1d1d1f;text-decoration:none}
   .mm-tt span{display:none}
   .mm-tt svg{width:16px;height:16px;fill:#1d1d1f}
-  .mm-wa{order:5;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;gap:0;border-radius:0;background:none;color:#1d1d1f;text-decoration:none}
+  .mm-wa{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;gap:0;border-radius:0;background:none;color:#1d1d1f;text-decoration:none}
   .mm-wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .mm-wa svg{width:18px;height:18px;fill:#25a244}
   html.bm a.l-bm.mm-i,html.bm a.l-bm.mm-brand{display:inline-block!important}
   html.bm a.l-bm.mm-wa{display:inline-grid!important}
 }
-@media (min-width:1100px) and (max-width:1279px) and (min-height:501px){.mm{gap:20px}}
-/* Logo tandatangan Wan Jasni (ganti teks jenama, teks kekal untuk capaian/SEO) */
-.mm-brand{font-size:0!important;line-height:0;width:112px;height:32px;background:url(/img/wan-jasni-signature.png) left center/contain no-repeat;color:transparent;overflow:hidden;flex:none}
-@media (min-width:1100px){.mm-brand{width:124px;height:35px}}
+@media (min-width:1180px) and (max-width:1279px) and (min-height:501px){.mm-panel{gap:18px}.mm-foot{gap:16px}}
+/* Logo tandatangan Wan Jasni (ganti teks jenama, teks kekal untuk capaian/SEO); paling kiri skrin */
+.mm-brand{font-size:0!important;line-height:0;width:78px;height:22px;background:url(/img/wan-jasni-signature.png) left center/contain no-repeat;color:transparent;overflow:hidden;flex:none;position:relative;left:-6px}
+@media (min-width:1100px){.mm-brand{width:88px;height:25px;left:calc(14px - max(24px,calc((100vw - 1240px)/2)))}}

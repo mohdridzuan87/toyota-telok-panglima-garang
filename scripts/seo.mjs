@@ -175,7 +175,7 @@ const mmBlock = ({ brand, items, langs, wa, searchLabel, menuLabel }) => `<div c
   <div class="mm-bar">${brand}<button type="button" class="mm-ico" data-srch aria-haspopup="dialog" aria-label="${searchLabel}">${MM_SEARCH}</button><button type="button" class="mm-ico mm-burger" aria-expanded="false" aria-controls="mm-panel" aria-label="${menuLabel}"><i></i><i></i></button></div>
   <nav class="mm-panel" id="mm-panel" aria-label="${menuLabel}">
     ${items.join("")}
-    <div class="mm-foot">${langs}<a class="mm-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni">${MM_TT}<span>Wan<br>Jasni</span></a>${wa}</div>
+    <div class="mm-foot"><button type="button" class="mm-ico mm-fsrch" data-srch aria-haspopup="dialog" aria-label="${searchLabel}">${MM_SEARCH}</button>${langs}<a class="mm-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni">${MM_TT}<span>Wan<br>Jasni</span></a>${wa}</div>
   </nav>
 </div>`;
 function shell(lang, { id, title, desc, body, jsonld, date, waMsg, v, paths, head = "", scripts = "", bodyClass = "", cur = "pl", foot = "" }) {

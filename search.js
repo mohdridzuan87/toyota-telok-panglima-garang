@@ -247,7 +247,7 @@
   const mm = document.getElementById("mm");
   if (!mm) return;
   const btn = mm.querySelector(".mm-burger");
-  const mq = window.matchMedia("(max-width:1099px),(max-height:500px) and (max-width:950px)");
+  const mq = window.matchMedia("(max-width:1179.98px),(max-height:500px) and (max-width:950px)");
   const set = on => { mm.classList.toggle("open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); document.documentElement.classList.toggle("mm-lock", on); };
   btn.addEventListener("click", () => set(!mm.classList.contains("open")));
   mm.querySelector(".mm-panel").addEventListener("click", e => { if (e.target.closest("a")) set(false); });
