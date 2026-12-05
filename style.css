@@ -350,6 +350,9 @@ html.theme-stripe .btn-tt{border-color:#000;border-radius:999px}
 .dep-box{display:inline-flex;align-items:center;gap:6px;border:1px solid #c9c9d1;border-radius:10px;padding:7px 12px;background:#fff;cursor:text}
 .dep-box>span{font-size:14px;color:var(--mute)}
 .dep-box input{border:0;outline:0;background:none;width:7.5ch;min-width:0;text-align:right;font-family:var(--fd);font-weight:800;font-size:17px;color:var(--ink);padding:0}
+.rate-box{padding:7px 10px}
+.rate-box input{width:4.4ch}
+.rate-eir{margin-top:8px}
 .dep-box:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(235,10,30,.14)}
 html.theme-apple .dep-box:focus-within{border-color:var(--a-blue);box-shadow:0 0 0 3px rgba(0,113,227,.18)}
 

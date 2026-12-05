@@ -17,6 +17,7 @@
     locale: "en-MY", from: "from",
     month: s => s, rebNote: (mo, r) => `${mo} rebate: −${r}*`, rebToggle: (mo, r) => r ? `Deduct ${mo} rebate (${r}*)` : "No rebate this month for this variant",
     wsLbl: c => `Windscreen (cover ${c})`,
+    eir: (e, y) => `<b>EIR ±${e}%</b> a year (the effective rate for a ${y}-year flat rate, as BNM requires).`,
     depCap: n => `The deposit is more than the price after rebate, so it is counted as ${n}.`,
     depTot: p => p == null ? "Total deposit" : `Total deposit (${p}%)`,
     depLines: (b, bal, tot) => `Booking: ${b}\nBalance deposit: ${bal}\nTotal deposit (incl. booking): ${tot}`,
@@ -60,6 +61,7 @@ Insurance: included in the loan (±${i})`,
     month: s => s,
     rebNote: (mo, r) => `Rebate ${mo}: −${r}*`, rebToggle: (mo, r) => r ? `Tolak rebate ${mo} (${r}*)` : "Varian ni takde rebate bulan ni",
     wsLbl: c => `Windscreen (cover ${c})`,
+    eir: (e, y) => `<b>EIR ±${e}%</b> setahun (kadar efektif untuk kadar flat ${y} tahun, ikut panduan BNM).`,
     depCap: n => `Deposit lebih daripada harga selepas rebate, jadi dikira ${n}.`,
     depTot: p => p == null ? "Jumlah deposit" : `Jumlah deposit (${p}%)`,
     depLines: (b, bal, tot) => `Booking: ${b}\nBaki deposit: ${bal}\nJumlah deposit (termasuk booking): ${tot}`,
@@ -260,7 +262,8 @@ Insurans: masuk dalam loan (±${i})`,
   // Special perils (banjir, ribut, tanah runtuh): anggaran 0.5% nilai kereta (pasaran 0.3%-0.5%). Kedua-dua tambah SST 8%.
   const addons = (id, price) => { const cover = wsCover(id, price); return { cover, ws: cover * 0.15 * 1.08, sp: price * 0.005 * 1.08 }; };
   const NCDS = L.ncd;
-  const C = { m: M[0], g: 0, c: 0, ncd: 0, depAmt: null }; // depAmt: amaun RM yang ditaip; null = ikut slider %
+  const C = { m: M[0], g: 0, c: 0, ncd: 0, depAmt: null, rate: null }; // rate: kadar yang ditaip; null = ikut slider
+  // depAmt: amaun RM deposit yang ditaip; null = ikut slider %
   const calcModels = M.filter(m => m.type !== "Van");
   const gradeLabel = (m, g) => g.name.replace(m.name === "Innova Zenix" ? "Innova Zenix " : m.name + " ", "");
   const freeCol = g => g.cols.reduce((b, c, i, a) => (c.p || 0) < (a[b].p || 0) ? i : b, 0);
@@ -285,7 +288,7 @@ Insurans: masuk dalam loan (±${i})`,
   // Butang − / + kadar faedah: satu tekan = 0.01%; tekan lama = berulang laju
   document.querySelectorAll(".step-btn").forEach(b => {
     const r = $("cRate"); let t1, t2;
-    const go = () => { b.dataset.step > 0 ? r.stepUp() : r.stepDown(); r.dispatchEvent(new Event("input")); };
+    const go = () => { if (C.rate != null) r.value = C.rate; b.dataset.step > 0 ? r.stepUp() : r.stepDown(); r.dispatchEvent(new Event("input")); };
     const stop = () => { clearTimeout(t1); clearInterval(t2); };
     b.addEventListener("pointerdown", e => { e.preventDefault(); go(); t1 = setTimeout(() => { t2 = setInterval(go, 70); }, 420); });
     ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
@@ -301,6 +304,32 @@ Insurans: masuk dalam loan (±${i})`,
   depBox.addEventListener("keydown", e => { if (e.key === "Enter") depBox.blur(); });
   depBox.addEventListener("blur", () => calc());
   depBox.parentElement.addEventListener("click", e => { if (e.target !== depBox) depBox.focus(); });
+  // Kadar faedah: taip terus (cth 2.45), atau geser slider / tekan − +
+  const rateBox = $("cRateIn");
+  $("cRate").addEventListener("input", () => { C.rate = null; });
+  rateBox.addEventListener("input", () => {
+    let v = rateBox.value.replace(",", ".").replace(/[^\d.]/g, "");
+    const p = v.indexOf("."); if (p >= 0) v = v.slice(0, p + 1) + v.slice(p + 1).replace(/\./g, "").slice(0, 2);
+    v = v.replace(/^(\d{0,2})\d*/, "$1");
+    rateBox.value = v;
+    const n = parseFloat(v);
+    if (!isNaN(n)) { C.rate = Math.min(15, n); $("cRate").value = C.rate; calc(); }
+  });
+  rateBox.addEventListener("focus", () => setTimeout(() => rateBox.select(), 0));
+  rateBox.addEventListener("keydown", e => { if (e.key === "Enter") rateBox.blur(); });
+  rateBox.addEventListener("blur", () => { if (C.rate != null) rateBox.value = C.rate.toFixed(2); calc(); });
+  rateBox.parentElement.addEventListener("click", e => { if (e.target !== rateBox) rateBox.focus(); });
+  // Kadar flat -> EIR (kadar efektif setahun), kaedah anuiti bulanan (Newton)
+  function flatToEir(flat, years) {
+    const n = years * 12; if (!n || flat <= 0) return 0;
+    const pay = (1 + flat / 100 * years) / n; let i = flat / 100 / 12 * 1.8;
+    for (let k = 0; k < 60; k++) {
+      const q = Math.pow(1 + i, -n), f = (1 - q) / i - 1 / pay, d = (n * q / (1 + i) * i - (1 - q)) / (i * i), ni = i - f / d;
+      if (!isFinite(ni) || ni <= 0) break;
+      const done = Math.abs(ni - i) < 1e-12; i = ni; if (done) break;
+    }
+    return i * 12 * 100;
+  }
   ["cBook", "cDep", "cYears", "cRate"].forEach(id => $(id).addEventListener("input", calc));
   function calc() {
     const g = C.m.grades[C.g], col = g.cols[C.c];
@@ -312,7 +341,7 @@ Insurans: masuk dalam loan (±${i})`,
     const net = Math.max(0, price + colP - rebUsed);
     const typed = C.depAmt != null;
     if (typed) $("cDep").value = net ? Math.round(Math.min(C.depAmt, net) / net * 100) : 0;
-    const years = +$("cYears").value, rate = +$("cRate").value;
+    const years = +$("cYears").value, rate = C.rate != null ? C.rate : +$("cRate").value;
     const cc = CCN[engineOf(C.m, g)] || 1496, ncdV = NCDS[C.ncd][0];
     // Laras Wan Jasni (25 Nov 2026): anggaran insurans dikurangkan 15%, setiap bahagian dibundarkan ke RM100 terdekat
     const r100 = v => Math.round(v * 0.85 / 100) * 100;
@@ -341,7 +370,8 @@ Insurans: masuk dalam loan (±${i})`,
     const capped = typed && price > 0 && C.depAmt > net;
     $("cDepCap").hidden = !capped; $("cDepCap").textContent = capped ? L.depCap(rm(net)) : "";
     $("cYearsOut").textContent = L.years(years);
-    $("cRateOut").textContent = rate.toFixed(2) + "%";
+    if (document.activeElement !== rateBox) rateBox.value = rate.toFixed(2);
+    $("cEir").innerHTML = rate > 0 && years ? L.eir(flatToEir(rate, years).toFixed(2), years) : "";
     $("cNcdOut").textContent = ncdV + "%";
     [...$("cNcd").children].forEach((b, i) => b.classList.toggle("on", i === C.ncd));
     $("rMonthly").textContent = num(monthly);
