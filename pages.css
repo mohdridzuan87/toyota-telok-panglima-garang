@@ -250,3 +250,6 @@ html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,h
   .btn-wa::before,.p-wa::before,.float-wa::before,.mx-wa::before,.btn-tt::before,.btn-tiktok::before,.p-tt::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--wg),transparent 0 25%,var(--gc) 39%,var(--gl) 46%,transparent 50%,transparent 75%,var(--gc) 89%,var(--gl) 96%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 }
 @media (prefers-reduced-motion:reduce){.btn-wa::before,.btn-wa::after,.p-wa::before,.p-wa::after,.float-wa::before,.mx-wa::before,.float-wa::after,.mx-wa::after,.btn-tt::before,.btn-tt::after,.btn-tiktok::before,.btn-tiktok::after,.p-tt::before,.p-tt::after{animation:none;display:none}}
+
+/* Banding Harga Service: pil panjang jadi 2 baris di telefon (Wan 5 Dis) */
+@media (max-width:480px){.p-top .p-nav a.nav-cmp{height:auto;min-height:32px;padding:3px 12px;max-width:112px;justify-content:center;text-align:center;white-space:normal;line-height:1.1}}

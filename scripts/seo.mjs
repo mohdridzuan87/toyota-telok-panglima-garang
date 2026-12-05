@@ -199,7 +199,7 @@ ${head}${jsonld.map(ld).join("\n")}
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 <header class="p-top">
   <a class="p-mx p-hhome" href="${T.home}">Home</a>
-  <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a><a href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a></nav>
+  <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a><a class="nav-cmp" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a></nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
   <a class="p-mx p-price" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
   <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>
@@ -476,7 +476,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 <body class="mx-page">
 <header class="p-top">
   <a class="p-mx p-hhome" href="/en/">Home</a>
-  <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}${A("", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp)}</nav>
+  <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}${A("nav-cmp", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp)}</nav>
   <a class="p-mx" href="/brochure/"${cur("br")}>Brochure</a>
   ${A("p-mx p-price", "/en/price/", "/harga/", "Price", "Price", cur("pl"))}
   <a class="p-mx" href="/maxcheck/"${cur("mx")}>Service Price</a>

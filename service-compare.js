@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var D = window.SVC, L = window.SVCL;
-  var slotsEl = document.getElementById("scSlots"), out = document.getElementById("scOut"), wa = document.getElementById("scWa");
+  var slotsEl = document.getElementById("scSlots"), out = document.getElementById("scOut");
   if (!D || !L || !slotsEl || !out) return;
   var M = D.m, NM = D.nm, YEARS = 5, KM = 100000, SLOTS = 3;
   var DEFAULTS = [["vios-hev", 0], ["vios", 0], null];
@@ -60,7 +60,7 @@
 
   function render() {
     var cars = carsNow(); out.textContent = "";
-    if (!cars.length) { out.appendChild(el("p", "p-note", L.empty)); updateWa(cars); return; }
+    if (!cars.length) { out.appendChild(el("p", "p-note", L.empty)); return; }
     var wrap = el("div", "sc-wrap"), tb = el("table", "sc-table"), head = el("thead"), hr = el("tr");
     hr.appendChild(el("th")).scope = "col";
     var min = Math.min.apply(null, cars.map(function (c) { return c.r.t; }));
@@ -95,13 +95,6 @@
       });
       t.appendChild(b); w.appendChild(t); d.appendChild(w); out.appendChild(d);
     });
-    updateWa(cars);
-  }
-
-  function updateWa(cars) {
-    if (!wa) return;
-    var txt = L.waMsg + (cars.length ? "\n" + cars.map(function (c) { return "- " + c.name + " " + c.label + ": " + money(c.r.t) + " (" + L.total + ")"; }).join("\n") : "");
-    wa.href = "https://wa.me/60163313607?text=" + encodeURIComponent(txt);
   }
 
   buildSlots(); render();

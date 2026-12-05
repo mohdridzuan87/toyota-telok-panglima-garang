@@ -35,7 +35,6 @@ const S = {
       listH: "Senarai service setiap kereta", km: "Kilometer", mo: "Bulan", pk: "Pakej", pr: "Harga",
       mis: "Jadual {n} guna tempoh bulan yang tak selari dengan kilometer, jadi jumlah tahunan dan jumlah sehingga 100,000km tak sama.",
       note: "Anggaran ikut jadual Maxcheck Toyota Malaysia (Package Price). Setiap service dikira ikut bulan atau kilometer, mana yang sampai dulu. Jadual Toyota biasanya pasangkan 20,000km dengan 12 bulan, jadi jumlah tahunan menganggap awak memandu sekitar 20,000km setahun. Tak termasuk kerja tambahan. Sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre.",
-      wa: "Hantar Perbandingan Ke Wan Jasni", waMsg: "Salam Wan Jasni, saya nak tanya pasal kos service Toyota ini:",
       est: "Anggaran penggunaan: 20,000km setahun. Jumlah tahunan di bawah dikira berdasarkan anggaran ini.",
       nojs: "Alat banding ini perlukan JavaScript. Harga setiap model ada di halaman Kos Service."
     }
@@ -68,7 +67,6 @@ const S = {
       listH: "Service list for each car", km: "Kilometres", mo: "Month", pk: "Package", pr: "Price",
       mis: "The {n} schedule uses month intervals that do not line up with the kilometres, so the yearly figures and the 100,000km total are not the same.",
       note: "Estimate based on the Toyota Malaysia Maxcheck schedule (Package Price). Each service is due by month or kilometre, whichever comes first. Toyota usually pairs 20,000km with 12 months, so the yearly figures assume you drive about 20,000km a year. Extra work is not included. Confirm the final amount with your Service Advisor at a Toyota Service Centre.",
-      wa: "Send This Comparison To Wan Jasni", waMsg: "Hi Wan Jasni, I would like to ask about the service cost of these Toyota cars:",
       est: "Estimated usage: 20,000km a year. The yearly totals below are worked out on this estimate.",
       nojs: "This comparison tool needs JavaScript. The prices for each model are on the Service Cost page."
     }
@@ -95,7 +93,6 @@ export function comparePage(lang, ctx, h) {
   <p class="p-note sc-est"><strong>${T.cmp.est}</strong></p>
   <div id="scOut" aria-live="polite"></div>
   <p class="p-note">${T.cmp.note}</p>
-  <div class="p-actions"><a class="p-btn p-wa" id="scWa" href="https://wa.me/60163313607" target="_blank" rel="noopener">${WAICO}<span>${T.cmp.wa}</span></a></div>
 </section>
 <section>
   <h2>${T.faqH}</h2>

@@ -83,3 +83,6 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
   html body .p-top .p-top-wa svg{width:14px;height:14px}
 }
 @media (min-width:981px) and (max-width:1099px){html body .top>.btn-wa{padding:7px 8.4px}}
+
+/* laman utama: pil Banding Harga Service 2 baris di telefon */
+@media (max-width:480px){html body .top .nav a.nav-cmp{height:auto;min-height:32px;padding:3px 12px;max-width:112px;justify-content:center;text-align:center;white-space:normal;line-height:1.1}}
