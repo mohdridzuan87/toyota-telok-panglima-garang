@@ -420,7 +420,7 @@ function sheetPage(kind, MXD, ctx, root) {
   const C = SHEETS[kind], E = TXT.en, M = TXT.ms, path_ = `/${C.dir}/`, url = HOME + path_;
   const n = MXD ? MXD.groups.reduce((a, g) => a + g.models.length, 0) : 0;
   const cur = k => k === kind ? ' aria-current="page"' : "";
-  const day = loc => new Date(MXD.checkedAt + "T00:00:00Z").toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const day = loc => new Date(ctx.siteDate + "T00:00:00Z").toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const dEn = MXD ? day("en-GB") : "", dBm = MXD ? day("en-GB") : "";
   const stamp = f => { const t = readFileSync(path.join(root, f), "utf8").replace(/\r/g, ""); return [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36); };
   // dua bahasa dalam HTML: .l-en dipapar secara lalai, .l-bm bila html.bm
@@ -618,12 +618,19 @@ export function buildSeo(root, data) {
   try { SIDES_EXTRA = JSON.parse(readFileSync(path.join(root, "img", "side-extra", "index.json"), "utf8")); } catch { SIDES_EXTRA = {}; }
   if (!D) { const c = { window: {} }; vm.runInNewContext(readFileSync(path.join(root, "data.js"), "utf8"), c); D = c.window.TOYOTA; }
   if (!D || !D.models || D.models.length < 8) throw new Error("Data model tak cukup; halaman SEO tidak diubah.");
-  const when = new Date((D.checkedAt || D.updatedAt) + "T00:00:00Z");
+  // Satu tarikh semakan untuk seluruh laman (Wan, 5 Dis 2026). Semua kerja kemas kini (.github/workflows) jalan pada hari yang sama,
+  // jadi tarikh dipapar = tarikh PALING LAMA antara data harga, rebate, senarai harga dan Maxcheck: laman tak pernah mendakwa lebih baharu daripada sebenar.
+  const sheetDate = f => { try { const c = { window: {} }; vm.runInNewContext(readFileSync(path.join(root, f), "utf8"), c); return Object.values(c.window)[0]?.checkedAt || ""; } catch { return ""; } };
+  let rebateDate = ""; try { rebateDate = JSON.parse(readFileSync(path.join(root, "data", "rebate.json"), "utf8")).checkedAt || ""; } catch { }
+  const dateSrc = { harga: D.checkedAt || D.updatedAt, rebate: rebateDate, senaraiHarga: sheetDate("pricelist/data.js"), maxcheck: sheetDate("maxcheck/data.js") };
+  const siteDate = Object.values(dateSrc).filter(Boolean).sort()[0];
+  console.log("Tarikh semakan:", JSON.stringify(dateSrc), "-> dipapar:", siteDate);
+  const when = new Date(siteDate + "T00:00:00Z");
   const fmt = loc => when.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const monthEn = D.rebateMonth || when.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   const cssFile = path.join(root, "pages.css");
   const v = existsSync(cssFile) ? [...readFileSync(cssFile, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
-  const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("en-GB"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v };
+  const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("en-GB"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v, siteDate };
   const verOf = f => [...readFileSync(path.join(root, f), "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36);
   ctx.cv = verOf("colview.js");
   const srchCss = "search.css?v=" + verOf("search.css"), srchJs = "search.js?v=" + verOf("search.js");
@@ -671,7 +678,7 @@ export function buildSeo(root, data) {
   // "Vios" <-> "Vios HEV" <-> "Vios GR Sport": satu keluarga
   const family = n => n.toUpperCase().replace(/\b(HEV|BEV|HYBRID|GR[- ]?SPORT|GR[- ]?S|ALL[- ]NEW)\b/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
   for (const lang of ["ms", "en"]) {
-    const T = TXT[lang], fmtDate = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const T = TXT[lang], fmtDate = () => ctx.date.en; // satu tarikh untuk semua halaman (siteDate), bukan tarikh model
     const common = { shell, esc, crumbs, waMsg: T.waGeneral, home: T.home, navHome: T.navHome, css: stampOf("service.css"), fmtDate,
       assets: { mxCss: stampOf("maxcheck.css"), ui: stampOf("maxcheck-ui.js"), data: stampOf("maxcheck/data.js") } };
     for (const [id, m] of Object.entries(SERVICE)) {
@@ -698,7 +705,7 @@ export function buildSeo(root, data) {
     write(rebateUrl(lang).slice(1) + "index.html", rebatePage(lang, REBATE, D, ctx, {
       shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, month: s => T.month(s), priceUrl: id => urlOf(lang, id), listUrl: urlOf(lang),
       css: [...readFileSync(f, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36),
-      fmtDate: s => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      fmtDate: () => ctx.date.en // satu tarikh untuk semua halaman (siteDate)
     })); pages++;
   }
   const found = buildSearch(root, { models: D.models }); // selepas semua halaman siap ditulis

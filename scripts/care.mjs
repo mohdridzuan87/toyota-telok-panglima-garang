@@ -63,6 +63,6 @@ export function careSection(L) {
       <p class="vc-hint">${L("Wash weekly, with Aqua Free Application every six months. Available at selected Toyota Service Centres only.", "Basuh setiap minggu, dan buat Aqua Free Application setiap enam bulan. Di Toyota Service Centre terpilih sahaja.")}</p></div></div>
   </div>
   <p class="mx-src"><a href="${FIND}" target="_blank" rel="noopener">${L("Find a Toyota Service Centre ›", "Cari Toyota Service Centre ›")}</a></p>
-  <p class="mx-src"><a href="${SRC}" target="_blank" rel="noopener">${L("Source: Vehicle Care on the Toyota Malaysia website (checked 29 November 2026) ›", "Sumber: Vehicle Care di laman Toyota Malaysia (semakan 29 November 2026) ›")}</a> <span class="vc-hint">${L("Images are illustrations.", "Gambar ilustrasi sahaja.")}</span></p>
+  <p class="mx-src"><a href="${SRC}" target="_blank" rel="noopener">${L("Source: Vehicle Care on the Toyota Malaysia website ›", "Sumber: Vehicle Care di laman Toyota Malaysia ›")}</a> <span class="vc-hint">${L("Images are illustrations.", "Gambar ilustrasi sahaja.")}</span></p>
 </section>`;
 }
