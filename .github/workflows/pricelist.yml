@@ -1,15 +1,15 @@
 name: Kemas kini senarai harga rasmi (pricelist)
 
-# 1-4hb, 7, 15, 22 & 28hb (hari sama dengan update.yml dan maxcheck.yml; 3 kali: 12:50, 3:20 dan 5:50 pagi waktu Malaysia): baca laman price-list Toyota Malaysia, jana semula gambar
+# 1-4hb, 7, 15, 22 & 28hb (hari sama dengan update.yml dan maxcheck.yml; 3 kali: 12:55, 3:25 dan 5:55 pagi waktu Malaysia): baca laman price-list Toyota Malaysia, jana semula gambar
 # senarai harga yang berubah, dan terbitkan. Boleh juga dijalankan manual (Run workflow).
 on:
   workflow_dispatch:
   schedule:
-    - cron: "50 0 1,2,3,4,7,15,22,28 * *"
+    - cron: "55 0 1,2,3,4,7,15,22,28 * *"
       timezone: "Asia/Kuala_Lumpur"
-    - cron: "20 3 1,2,3,4,7,15,22,28 * *"
+    - cron: "25 3 1,2,3,4,7,15,22,28 * *"
       timezone: "Asia/Kuala_Lumpur"
-    - cron: "50 5 1,2,3,4,7,15,22,28 * *"
+    - cron: "55 5 1,2,3,4,7,15,22,28 * *"
       timezone: "Asia/Kuala_Lumpur"
 
 permissions:
