@@ -168,6 +168,16 @@ const urlOf = (lang, id) => `/${TXT[lang].dir}/${id ? id + "/" : ""}`;
 // carian dalam laman: butang di baris Kalkulator Loan + fail search.css / search.js (cap versi diisi dalam buildSeo)
 let SEARCH_HEAD = "";
 const searchBtn = label => `<button type="button" class="srch-btn" data-srch aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>${label}</span></button>`;
+// header telefon gaya apple.com (Wan 6 Dis): bar nipis (jenama, cari, menu) + senarai pautan penuh skrin; header pil asal disembunyi pada telefon (CSS dalam search.css, JS dalam search.js)
+const MM_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+const MM_TT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg>';
+const mmBlock = ({ brand, items, langs, wa, searchLabel, menuLabel }) => `<div class="mm" id="mm">
+  <div class="mm-bar">${brand}<button type="button" class="mm-ico" data-srch aria-haspopup="dialog" aria-label="${searchLabel}">${MM_SEARCH}</button><button type="button" class="mm-ico mm-burger" aria-expanded="false" aria-controls="mm-panel" aria-label="${menuLabel}"><i></i><i></i></button></div>
+  <nav class="mm-panel" id="mm-panel" aria-label="${menuLabel}">
+    ${items.join("")}
+    <div class="mm-foot">${langs}<a class="mm-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni">${MM_TT}<span>TikTok</span></a>${wa}</div>
+  </nav>
+</div>`;
 function shell(lang, { id, title, desc, body, jsonld, date, waMsg, v, paths, head = "", scripts = "", bodyClass = "", cur = "pl", foot = "" }) {
   const T = TXT[lang], other = lang === "ms" ? "en" : "ms";
   const P = paths || { ms: urlOf("ms", id), en: urlOf("en", id) };
@@ -202,6 +212,19 @@ ${SEARCH_HEAD}<script src="/analytics.js?v=1" defer></script>
 ${head}${jsonld.map(ld).join("\n")}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
+${mmBlock({
+  brand: `<a class="mm-brand" href="${T.home}">Wan Jasni</a>`,
+  searchLabel: lang === "ms" ? "Cari" : "Search", menuLabel: "Menu",
+  items: [
+    `<a class="mm-i" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}"${cur === "br" ? ' aria-current="page"' : ""}>Brochure</a>`,
+    `<a class="mm-i" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>`,
+    `<a class="mm-i" href="${carCompareUrl(lang)}"${cur === "car" ? ' aria-current="page"' : ""}>${carNavText(lang)}</a>`,
+    `<a class="mm-i" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>`,
+    `<a class="mm-i" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a>`,
+    `<a class="mm-i" href="${T.home}#kalkulator">${T.navCalc}</a>`],
+  langs: `<div class="mm-lang" role="group" aria-label="Language / Bahasa"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>`,
+  wa: `<a class="mm-wa" href="${esc(waLink(waMsg))}" target="_blank" rel="noopener">${WAICO}<span>${T.wa}</span></a>`
+})}
 <header class="p-top">
   <a class="p-mx p-hhome" href="${T.home}">Home</a>
   <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
@@ -481,6 +504,19 @@ ${kind === "mx" ? `<link rel="stylesheet" href="/service.css?v=${stamp("service.
 ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 </head>
 <body class="mx-page">
+${mmBlock({
+  brand: A("mm-brand", "/en/", "/", "Wan Jasni", "Wan Jasni"),
+  searchLabel: "Search / Cari", menuLabel: "Menu",
+  items: [
+    `<a class="mm-i" href="/brochure/"${cur("br")}>Brochure</a>`,
+    A("mm-i", "/en/price/", "/harga/", "Price", "Price", cur("pl")),
+    A("mm-i", "/en/car-compare/", "/banding-kereta/", carNavText("en"), carNavText("ms")),
+    `<a class="mm-i" href="/maxcheck/"${cur("mx")}>Service Price</a>`,
+    A("mm-i", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp),
+    A("mm-i", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)],
+  langs: `<div class="p-lang mm-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>`,
+  wa: A("mm-wa", esc(waLink(E.waGeneral)), esc(waLink(M.waGeneral)), `${WAICO}<span>${E.wa}</span>`, `${WAICO}<span>${M.wa}</span>`, ext)
+})}
 <header class="p-top">
   <a class="p-mx p-hhome" href="/en/">Home</a>
   <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}</nav>

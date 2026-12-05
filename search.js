@@ -241,3 +241,17 @@
   };
   document.body ? add() : document.addEventListener("DOMContentLoaded", add);
 })();
+
+// Menu header telefon gaya apple.com: butang burger buka/tutup senarai pautan (CSS dalam search.css)
+(function () {
+  const mm = document.getElementById("mm");
+  if (!mm) return;
+  const btn = mm.querySelector(".mm-burger");
+  const mq = window.matchMedia("(max-width:600px),(max-height:500px) and (max-width:950px)");
+  const set = on => { mm.classList.toggle("open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); document.documentElement.classList.toggle("mm-lock", on); };
+  btn.addEventListener("click", () => set(!mm.classList.contains("open")));
+  mm.querySelector(".mm-panel").addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  mm.querySelector("[data-srch]").addEventListener("click", () => set(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mm.classList.contains("open")) { set(false); btn.focus(); } });
+  (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(() => { if (!mq.matches) set(false); });
+})();

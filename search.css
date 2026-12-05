@@ -86,3 +86,37 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
 
 /* laman utama telefon: pil Kalkulator Loan 2 baris, sama seperti Service Price */
 @media (max-width:600px){html body .top .nav a[href="#kalkulator"]{width:min-content;white-space:normal;text-align:center;justify-content:center;line-height:1.05}}
+
+/* header telefon gaya apple.com (Wan 6 Dis): bar nipis (jenama, cari, menu) + senarai pautan penuh skrin. Penanda dalam scripts/seo.mjs (mmBlock) dan index.html / en/index.html; JS dalam search.js */
+.mm{display:none}
+@media (max-width:600px),(max-height:500px) and (max-width:950px){
+  html body .top,html body .p-top{display:none!important}
+  html{scroll-padding-top:60px}
+  html.mm-lock{overflow:hidden}
+  .mm{display:block;position:sticky;top:0;z-index:70;font-family:inherit}
+  .mm-bar{display:flex;align-items:center;height:48px;padding:0 4px 0 18px;background:rgba(251,251,253,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+  .mm-brand{margin-right:auto;font-size:17px;font-weight:700;letter-spacing:-.02em;color:#1d1d1f;text-decoration:none}
+  .mm-ico{position:relative;width:44px;height:44px;display:grid;place-items:center;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;color:#1d1d1f;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mm-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+  .mm-burger i{position:absolute;left:13px;right:13px;height:1.7px;background:currentColor;border-radius:1px;transition:transform .3s,top .3s}
+  .mm-burger i:first-child{top:19px}
+  .mm-burger i:last-child{top:25px}
+  .mm.open .mm-burger i:first-child{top:22px;transform:rotate(45deg)}
+  .mm.open .mm-burger i:last-child{top:22px;transform:rotate(-45deg)}
+  .mm-panel{position:fixed;left:0;right:0;top:48px;bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 24px calc(28px + env(safe-area-inset-bottom));background:#fbfbfd;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+  .mm.open .mm-panel{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s}
+  .mm-i{display:block;padding:15px 0;font-size:23px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:#1d1d1f;text-decoration:none;border-bottom:1px solid #d2d2d7}
+  .mm-i[aria-current]{color:#0066cc}
+  .mm-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+  .mm-lang{display:flex;border:1px solid #d2d2d7;border-radius:999px;overflow:hidden;flex:none}
+  .mm-lang a{padding:9px 17px;font-size:14px;font-weight:700;color:#6e6e73;text-decoration:none;background:none}
+  .mm-lang a[aria-current]{background:#1d1d1f;color:#fff}
+  .mm-tt{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#000;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+  .mm-tt svg{width:17px;height:17px;fill:#fff}
+  .mm-wa{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;border-radius:999px;background:#25d366;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+  .mm-wa svg{width:21px;height:21px;fill:#fff}
+  html.bm a.l-bm.mm-i,html.bm a.l-bm.mm-brand{display:block!important}
+  html.bm a.l-bm.mm-wa{display:inline-flex!important}
+}
+@media (max-height:500px) and (max-width:950px){.mm-i{font-size:17px;padding:10px 0}.mm-foot{margin-top:16px}.mm-wa{flex:1 1 auto;height:42px}}
+html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
