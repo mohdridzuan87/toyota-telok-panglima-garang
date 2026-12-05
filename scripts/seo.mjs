@@ -217,7 +217,7 @@ ${mmBlock({
   searchLabel: lang === "ms" ? "Cari" : "Search", menuLabel: "Menu",
   items: [
     `<a class="mm-i" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}"${cur === "br" ? ' aria-current="page"' : ""}>${lang === "ms" ? "Brosur" : "Brochure"}</a>`,
-    `<a class="mm-i" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga" : "Price"}</a>`,
+    `<a class="mm-i" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga Kereta" : "Car Price"}</a>`,
     `<a class="mm-i" href="${carCompareUrl(lang)}"${cur === "car" ? ' aria-current="page"' : ""}>${carNavText(lang)}</a>`,
     `<a class="mm-i" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga Service" : "Service Price"}</a>`,
     `<a class="mm-i" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a>`,
@@ -509,7 +509,7 @@ ${mmBlock({
   searchLabel: "Search / Cari", menuLabel: "Menu",
   items: [
     A("mm-i", "/brochure/", "/brochure/", "Brochure", "Brosur", cur("br")),
-    A("mm-i", "/en/price/", "/harga/", "Price", "Harga", cur("pl")),
+    A("mm-i", "/en/price/", "/harga/", "Car Price", "Harga Kereta", cur("pl")),
     A("mm-i", "/en/car-compare/", "/banding-kereta/", carNavText("en"), carNavText("ms")),
     A("mm-i", "/maxcheck/", "/maxcheck/", "Service Price", "Harga Service", cur("mx")),
     A("mm-i", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp),
