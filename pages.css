@@ -259,3 +259,10 @@ html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,h
 
 /* telefon: pil Loan Calculator 2 baris, sama seperti Service Price (Wan 5 Dis) */
 @media (max-width:600px){.p-top .p-nav a[href$="#kalkulator"]{width:min-content;white-space:normal;text-align:center;justify-content:center;line-height:1.05}}
+
+/* telefon: 6 pil (termasuk Banding Kereta) - Banding Kereta 2 baris, susunan pil ditengahkan */
+@media (max-width:600px){.p-top .p-mx.p-ccar{width:min-content}.p-top{justify-content:center}.p-top a.p-hhome{margin-right:0}}
+
+/* desktop: header halaman dalam muat dengan pil Banding Kereta (Wan 5 Dis) */
+@media (min-width:961px) and (max-width:1279px){.p-top .p-mx.p-cmp,.p-top .p-mx[href*="/maxcheck"]{width:min-content;max-width:104px;white-space:normal;text-align:center;justify-content:center;line-height:1.05}}
+@media (min-width:961px) and (max-width:1100px){.p-top{gap:6px}.p-top .p-mx{padding:0 8px;font-size:11.5px}.p-top .p-tt{display:none}}

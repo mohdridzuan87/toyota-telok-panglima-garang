@@ -37,13 +37,16 @@ jobs:
         id: rebate
         continue-on-error: true   # gagal = promosi lama dikekalkan; job digagalkan di hujung supaya GitHub hantar emel
         run: node scripts/rebate.mjs
+      - name: Ciri kereta rasmi Toyota untuk halaman /banding-kereta/
+        continue-on-error: true   # gagal = data ciri lama dikekalkan
+        run: node scripts/features.mjs
       - name: Ambil data terkini dari toyota.com.my (+ gambar warna Toyota Thailand)
         id: update
         run: node scripts/update.mjs
       - name: Commit jika berubah
         id: commit
         run: |
-          git add -A data.js data img/col img/cut sitemap.xml llms.txt harga rebate en service maxcheck pricelist brochure index.html search-index.json
+          git add -A data.js data img/col img/cut sitemap.xml llms.txt harga rebate en service maxcheck pricelist brochure index.html search-index.json banding-kereta car-compare-data.js
           if git diff --cached --quiet; then echo "Tiada perubahan"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

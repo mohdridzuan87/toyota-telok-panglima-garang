@@ -9,6 +9,7 @@ import { loanPage, loanUrl, loanText } from "./loan-page.mjs";
 import { faqPage, faqUrl, faqText } from "./faq-page.mjs";
 import { AREAS, areaPage, areaUrl, areaText } from "./area-pages.mjs";
 import { compareUrl, compareText, comparePage } from "./service-compare-page.mjs";
+import { carCompareUrl, carNavText, carComparePage, carCompareData } from "./car-compare-page.mjs";
 import { serviceCostPage, serviceCostUrl, serviceCostText, serviceCompareData } from "./service-hub.mjs";
 import { servicePage, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText, serviceNote } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
@@ -27,6 +28,8 @@ const DEP = 10, YEARS = 9, RATE = 2.3; // Wan: kekal 10%. Mesti sama dengan app.
 const MX = { vios: "vios", yaris: "yaris", "yaris-cross": "yaris-cross-bsuv", corolla: "corolla-altis", "corolla-cross": "corolla-cross", camry: "camry", veloz: "veloz", zenix: "innova-zenix-hev", fortuner: "fortuner", hilux: "hilux", hiace: "hiace", "hiace-slwb": "hiace", harrier: "harrier", bz4x: "bz4x-hev", "urban-cruiser": "urban-cruiser", alphard: "alphard", vellfire: "vellfire", gr86: "gr-86", "gr-yaris": "gr-yaris", "gr-corolla": "gr-corolla" };
 // harga service dalam teks (data/service.json, scripts/service.py)
 let SERVICE = {};
+// ciri kereta rasmi Toyota (data/features.json, scripts/features.mjs) untuk halaman banding kereta
+let FEAT = null;
 // promosi bulanan (data/rebate.json, scripts/rebate.mjs)
 let REBATE = null;
 // id model halaman harga -> slug /service/<slug>/ (ikut jadual Maxcheck yang sepadan)
@@ -202,6 +205,7 @@ ${head}${jsonld.map(ld).join("\n")}
   <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
   <a class="p-mx p-price" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
+  <a class="p-mx p-cmp p-ccar" href="${carCompareUrl(lang)}"${cur === "car" ? ' aria-current="page"' : ""}>${carNavText(lang)}</a>
   <a class="p-mx" href="/maxcheck/"${cur === "mx" ? ' aria-current="true"' : ""}>Service Price</a>
   <a class="p-mx p-cmp" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a>
   <div class="p-lang"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>
@@ -480,6 +484,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
   <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}</nav>
   <a class="p-mx" href="/brochure/"${cur("br")}>Brochure</a>
   ${A("p-mx p-price", "/en/price/", "/harga/", "Price", "Price", cur("pl"))}
+  ${A("p-mx p-cmp p-ccar", "/en/car-compare/", "/banding-kereta/", carNavText("en"), carNavText("ms"))}
   <a class="p-mx" href="/maxcheck/"${cur("mx")}>Service Price</a>
   ${A("p-mx p-cmp", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp)}
   <div class="p-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>
@@ -609,6 +614,9 @@ Price facts (data checked ${ctx.date.en}):
 ## Toyota service cost comparison (up to 3 cars, cost per year and up to 100,000km)
 - [Compare Toyota service cost, up to 3 cars](${HOME}/en/service-compare/) (Bahasa Malaysia: ${HOME}/banding-service/)
 
+## Toyota car comparison (up to 3 cars: monthly payment, service total, features)
+- [Compare Toyota cars side by side](${HOME}/en/car-compare/) (Bahasa Malaysia: ${HOME}/banding-kereta/)
+
 ## Toyota Sales Advisor by area (travel time to the showroom measured on Google Maps)
 ${AREAS.map(a => `- [Toyota Sales Advisor ${a.name}](${HOME}${areaUrl("en", a.id)}): ${a.km} km, about ${a.min} minutes to the showroom (Bahasa Malaysia: ${HOME}${areaUrl("ms", a.id)})`).join("\n")}
 
@@ -636,6 +644,7 @@ function sitemap(D, lastmod) {
   rows.push(pair(faqUrl("ms"), faqUrl("en")));
   for (const a of AREAS) rows.push(pair(areaUrl("ms", a.id), areaUrl("en", a.id)));
   if (Object.keys(SERVICE).length) rows.push(pair(serviceCostUrl("ms"), serviceCostUrl("en")), pair(compareUrl("ms"), compareUrl("en")));
+  if (FEAT) rows.push(pair(carCompareUrl("ms"), carCompareUrl("en")));
   if (REBATE) rows.push(pair(rebateUrl("ms"), rebateUrl("en")).replace(/<lastmod>[^<]*/g, "<lastmod>" + REBATE.checkedAt));
   for (const [id, m] of Object.entries(SERVICE)) rows.push(pair(serviceUrl("ms", id), serviceUrl("en", id)).replace(/<lastmod>[^<]*/g, "<lastmod>" + m.checkedAt));
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -672,6 +681,7 @@ export function buildSeo(root, data) {
   const write = (rel, txt) => { const f = path.join(root, rel); mkdirSync(path.dirname(f), { recursive: true }); const old = existsSync(f) ? readFileSync(f, "utf8").replace(/\r\n/g, "\n") : null; if (old !== txt) writeFileSync(f, txt); };
 
   try { SERVICE = JSON.parse(readFileSync(path.join(root, "data", "service.json"), "utf8")).models || {}; } catch { SERVICE = {}; }
+  try { FEAT = JSON.parse(readFileSync(path.join(root, "data", "features.json"), "utf8")); } catch { FEAT = null; }
   const MXNOW = {};
   try { const c = { window: {} }; vm.runInNewContext(readFileSync(path.join(root, "maxcheck", "data.js"), "utf8"), c); for (const g of c.window.MAXCHECK.groups) for (const x of g.models) MXNOW[x.id] = x; } catch { }
   try { REBATE = JSON.parse(readFileSync(path.join(root, "data", "rebate.json"), "utf8")); if (!REBATE.tiles?.length) REBATE = null; } catch { REBATE = null; }
@@ -711,6 +721,8 @@ export function buildSeo(root, data) {
   }
   // data alat banding kos service (dibaca oleh service-compare.js di /service/)
   if (Object.keys(SERVICE).length) write("service-compare-data.js", serviceCompareData(SERVICE));
+  // data alat banding kereta (dibaca oleh car-compare.js): harga, gambar sisi, jumlah service dan ciri Toyota
+  if (FEAT) write("car-compare-data.js", carCompareData(root, D, SERVICE, FEAT));
   // "Vios" <-> "Vios HEV" <-> "Vios GR Sport": satu keluarga
   const family = n => n.toUpperCase().replace(/\b(HEV|BEV|HYBRID|GR[- ]?SPORT|GR[- ]?S|ALL[- ]NEW)\b/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
   for (const lang of ["ms", "en"]) {
@@ -764,6 +776,13 @@ export function buildSeo(root, data) {
     write(compareUrl(lang).slice(1) + "index.html", comparePage(lang, ctx, {
       shell, esc, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), hubUrl: serviceCostUrl(lang), listUrl: urlOf(lang), loanUrl: loanUrl(lang), fmtDate: () => ctx.date.en,
       cd: stampOf("service-compare-data.js"), cj: stampOf("service-compare.js"), cc: stampOf("service-compare.css")
+    })); pages++;
+  }
+  if (FEAT) for (const lang of ["ms", "en"]) {
+    const T = TXT[lang];
+    write(carCompareUrl(lang).slice(1) + "index.html", carComparePage(lang, ctx, {
+      shell, esc, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), listUrl: urlOf(lang), loanUrl: loanUrl(lang), svcUrl: compareUrl(lang), fmtDate: () => ctx.date.en,
+      cd: stampOf("car-compare-data.js"), cj: stampOf("car-compare.js"), cc: stampOf("car-compare.css"), sc: stampOf("service-compare.css")
     })); pages++;
   }
   for (const lang of ["ms", "en"]) for (const a of AREAS) {

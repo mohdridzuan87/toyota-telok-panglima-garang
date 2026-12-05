@@ -714,3 +714,9 @@ html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,h
 
 /* telefon: buang TikTok dan WhatsApp dari header, bahasa di hujung kanan baris Cari + Kalkulator Loan (Wan 5 Dis) */
 @media (max-width:600px){html body .top .btn-tt,html body .top .btn-wa{display:none!important}html body .top .lang{position:absolute;right:10px;bottom:15px;margin:0}}
+
+/* laman utama desktop: header muat dengan pil Banding Kereta (Wan 5 Dis) */
+@media (min-width:981px) and (max-width:1679px){html body .top{gap:12px}html body .top .btn-mx[href*="maxcheck"],html body .top .btn-mx.btn-cmp{width:min-content;max-width:104px;white-space:normal;text-align:center;line-height:1.05}}
+@media (min-width:981px) and (max-width:1399px){html body .top .btn-wa{width:40px;min-width:0;padding:0;gap:0;justify-content:center;flex:none}html body .top .btn-wa span{display:none}}
+@media (min-width:981px) and (max-width:1180px){html body .top{gap:8px}html body .top .nav{gap:10px;font-size:12px}html body .top .btn-mx{padding:0 9px;font-size:11.5px}html body .top .btn-tt{display:none}}
+@media (max-width:600px){html body .top .btn-mx.btn-car{width:min-content}html body .top{justify-content:center}html body .top .btn-mx.top-home{margin-right:0}html body .top .btn-mx{margin-left:0}}
