@@ -83,3 +83,6 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
   html body .p-top .p-top-wa svg{width:14px;height:14px}
 }
 @media (min-width:981px) and (max-width:1099px){html body .top>.btn-wa{padding:7px 8.4px}}
+
+/* laman utama telefon: pil Kalkulator Loan 2 baris, sama seperti Service Price */
+@media (max-width:600px){html body .top .nav a[href="#kalkulator"]{width:min-content;white-space:normal;text-align:center;justify-content:center;line-height:1.05}}

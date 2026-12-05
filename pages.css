@@ -256,3 +256,6 @@ html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,h
 
 /* telefon: buang TikTok dan WhatsApp dari header, bahasa di hujung kanan baris Cari + Kalkulator Loan (Wan 5 Dis) */
 @media (max-width:600px){.p-top .p-tt,.p-top .p-top-wa{display:none!important}.p-top .p-lang{position:absolute;right:8px;bottom:12px;margin:0}}
+
+/* telefon: pil Loan Calculator 2 baris, sama seperti Service Price (Wan 5 Dis) */
+@media (max-width:600px){.p-top .p-nav a[href$="#kalkulator"]{width:min-content;white-space:normal;text-align:center;justify-content:center;line-height:1.05}}
