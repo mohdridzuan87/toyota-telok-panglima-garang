@@ -107,16 +107,17 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
   .mm.open .mm-panel{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s}
   .mm-i{display:block;padding:15px 0;font-size:23px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:#1d1d1f;text-decoration:none;border-bottom:1px solid #d2d2d7}
   .mm-i[aria-current]{color:#0066cc}
-  .mm-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
-  .mm-lang{display:flex;border:1px solid #d2d2d7;border-radius:999px;overflow:hidden;flex:none}
+  .mm-foot{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;margin-top:26px}
+  .mm-lang{display:flex;grid-column:1/-1;justify-self:start;border:1px solid #d2d2d7;border-radius:999px;overflow:hidden}
   .mm-lang a{padding:9px 17px;font-size:14px;font-weight:700;color:#6e6e73;text-decoration:none;background:none}
   .mm-lang a[aria-current]{background:#1d1d1f;color:#fff}
-  .mm-tt{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#000;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+  .mm-tt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:58px;padding:0 12px;border-radius:999px;background:#000;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
   .mm-tt svg{width:17px;height:17px;fill:#fff}
-  .mm-wa{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;border-radius:999px;background:#25d366;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+  .mm-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:58px;padding:0 10px;border-radius:999px;background:#25d366;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
   .mm-wa svg{width:21px;height:21px;fill:#fff}
   html.bm a.l-bm.mm-i,html.bm a.l-bm.mm-brand{display:block!important}
   html.bm a.l-bm.mm-wa{display:inline-flex!important}
 }
-@media (max-height:500px) and (max-width:950px){.mm-i{font-size:17px;padding:10px 0}.mm-foot{margin-top:16px}.mm-wa{flex:1 1 auto;height:42px}}
+@media (max-height:500px) and (max-width:950px){.mm-i{font-size:17px;padding:10px 0}.mm-foot{margin-top:16px}.mm-wa{height:46px}.mm-tt{height:46px}}
 html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
+@media (max-width:600px),(max-height:500px) and (max-width:950px){.mm-wa span,.mm-tt span{display:block;line-height:1.15;text-align:left;font-size:15px}}

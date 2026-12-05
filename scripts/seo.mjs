@@ -175,7 +175,7 @@ const mmBlock = ({ brand, items, langs, wa, searchLabel, menuLabel }) => `<div c
   <div class="mm-bar">${brand}<button type="button" class="mm-ico" data-srch aria-haspopup="dialog" aria-label="${searchLabel}">${MM_SEARCH}</button><button type="button" class="mm-ico mm-burger" aria-expanded="false" aria-controls="mm-panel" aria-label="${menuLabel}"><i></i><i></i></button></div>
   <nav class="mm-panel" id="mm-panel" aria-label="${menuLabel}">
     ${items.join("")}
-    <div class="mm-foot">${langs}<a class="mm-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni">${MM_TT}<span>TikTok</span></a>${wa}</div>
+    <div class="mm-foot">${langs}<a class="mm-tt" href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok @wan.jasni">${MM_TT}<span>Wan<br>Jasni</span></a>${wa}</div>
   </nav>
 </div>`;
 function shell(lang, { id, title, desc, body, jsonld, date, waMsg, v, paths, head = "", scripts = "", bodyClass = "", cur = "pl", foot = "" }) {
@@ -223,7 +223,7 @@ ${mmBlock({
     `<a class="mm-i" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a>`,
     `<a class="mm-i" href="${T.home}#kalkulator">${T.navCalc}</a>`],
   langs: `<div class="mm-lang" role="group" aria-label="Language / Bahasa"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>`,
-  wa: `<a class="mm-wa" href="${esc(waLink(waMsg))}" target="_blank" rel="noopener">${WAICO}<span>${T.wa}</span></a>`
+  wa: `<a class="mm-wa" href="${esc(waLink(waMsg))}" target="_blank" rel="noopener">${WAICO}<span>Message<br>Wan Jasni</span></a>`
 })}
 <header class="p-top">
   <a class="p-mx p-hhome" href="${T.home}">Home</a>
@@ -515,7 +515,7 @@ ${mmBlock({
     A("mm-i", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp),
     A("mm-i", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)],
   langs: `<div class="p-lang mm-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>`,
-  wa: A("mm-wa", esc(waLink(E.waGeneral)), esc(waLink(M.waGeneral)), `${WAICO}<span>${E.wa}</span>`, `${WAICO}<span>${M.wa}</span>`, ext)
+  wa: A("mm-wa", esc(waLink(E.waGeneral)), esc(waLink(M.waGeneral)), `${WAICO}<span>Message<br>Wan Jasni</span>`, `${WAICO}<span>Message<br>Wan Jasni</span>`, ext)
 })}
 <header class="p-top">
   <a class="p-mx p-hhome" href="/en/">Home</a>
