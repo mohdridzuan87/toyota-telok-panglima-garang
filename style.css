@@ -727,3 +727,10 @@ html.theme-apple .btn-wa,html.theme-apple .btn-tt,html.theme-apple .btn-tiktok,h
 
 /* telefon mendatar: buang TikTok dan WhatsApp dari header juga (Wan 6 Dis) */
 @media (max-height:500px) and (max-width:950px){html body .top .btn-tt,html body .top .btn-wa{display:none!important}}
+
+/* telefon: header maksimum 2 baris, 6 pil muat satu baris (Wan 6 Dis) */
+@media (max-width:430px){html body .top{gap:2px;padding-left:4px;padding-right:4px}html body .top .btn-mx{padding:0 4px;font-size:10px}}
+
+/* telefon mendatar: pil 2 baris supaya header maksimum 2 baris (Wan 6 Dis) */
+@media (max-height:500px) and (max-width:950px){.cb{display:inline}html body .top{gap:4px}html body .top .btn-mx{padding:0 7px;font-size:11px}html body .top .btn-mx[href*="maxcheck"],html body .top .btn-mx.btn-cmp,html body .top .btn-mx.btn-car{width:min-content;max-width:140px;white-space:normal;text-align:center;line-height:1.05}}
+@media (max-height:500px) and (max-width:950px){html body .top .btn-mx.btn-cmp:not(.btn-car){width:auto}}
