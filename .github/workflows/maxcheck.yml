@@ -1,6 +1,6 @@
 name: Kemas kini jadual service Maxcheck
 
-# 1-4hb, 7, 15, 22 & 28hb (hari sama dengan update.yml dan pricelist.yml; 3 kali: 1:10, 3:40 dan 6:10 pagi waktu Malaysia): baca laman Maxcheck Toyota Malaysia, jana semula gambar
+# 1-4hb, 7, 15, 22 & 28hb (hari sama dengan update.yml dan pricelist.yml; 3 kali: 1:05, 3:35 dan 6:05 pagi waktu Malaysia): baca laman Maxcheck Toyota Malaysia, jana semula gambar
 # jadual yang berubah, dan terbitkan. Boleh juga dijalankan manual (Run workflow).
 on:
   workflow_dispatch:
