@@ -8,11 +8,11 @@ const WAICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 
 
 const S = {
   ms: {
-    crumb: "Banding Service", hubCrumb: "Kos Service",
-    title: "Banding Kos Service Toyota: Sehingga 3 Kereta, Setahun & 100,000km | Wan Jasni",
+    crumb: "Banding Harga Service", hubCrumb: "Kos Service",
+    title: "Banding Harga Service Toyota: Sehingga 3 Kereta, Setahun & 100,000km | Wan Jasni",
     desc: date => `Banding kos service Toyota untuk sehingga 3 kereta. Jumlah setiap tahun dan jumlah sehingga 100,000km, ikut jadual Maxcheck Toyota Malaysia. Semakan ${date}.`,
     eye: "Toyota Maxcheck", upd: d => `Dikemas kini: ${d}`,
-    h1: "Banding Kos Service Toyota",
+    h1: "Banding Harga Service Toyota",
     lead: "Bandingkan kos service sehingga 3 kereta Toyota. Pilih model dan varian, dan jadual terus tunjuk jumlah setiap tahun serta jumlah sehingga 100,000km, ikut jadual Maxcheck Toyota Malaysia.",
     noteH: "Nota Penting", note: "Harga di halaman ini berdasarkan jadual Toyota Maxcheck, untuk rujukan sahaja. Sila sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre. Halaman ini dikendalikan oleh Sales Advisor Toyota, bukan Service Advisor.",
     toolH: "Pilih Kereta Untuk Dibanding",
@@ -40,11 +40,11 @@ const S = {
     }
   },
   en: {
-    crumb: "Service Compare", hubCrumb: "Service Cost",
-    title: "Compare Toyota Service Cost: Up To 3 Cars, Per Year & 100,000km | Wan Jasni",
+    crumb: "Service Price Compare", hubCrumb: "Service Cost",
+    title: "Compare Toyota Service Prices: Up To 3 Cars, Per Year & 100,000km | Wan Jasni",
     desc: date => `Compare Toyota service cost for up to 3 cars. The cost for each year and the total up to 100,000km, following the Toyota Malaysia Maxcheck schedule. Checked ${date}.`,
     eye: "Toyota Maxcheck", upd: d => `Updated: ${d}`,
-    h1: "Compare Toyota Service Cost",
+    h1: "Compare Toyota Service Prices",
     lead: "Compare the service cost of up to 3 Toyota cars. Pick the model and variant, and the table shows the cost for each year and the total up to 100,000km, following the Toyota Malaysia Maxcheck schedule.",
     noteH: "Important Note", note: "Prices on this page are based on the Toyota Maxcheck schedule and are for reference only. Please confirm the final amount with your Service Advisor at a Toyota Service Centre. This page is run by a Toyota Sales Advisor, not a Service Advisor.",
     toolH: "Pick The Cars To Compare",

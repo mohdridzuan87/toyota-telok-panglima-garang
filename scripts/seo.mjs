@@ -48,7 +48,7 @@ const TXT = {
     dir: "harga", home: "/", locale: "ms-MY", og: "ms_MY",
     privacy: "Laman ni guna Google Analytics (cookies) untuk kira pelawat dan klik butang. Nama atau nombor telefon awak tak dihantar kepada Google Analytics. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">Cara Google guna data</a>.",
     month: s => s, // nama bulan kekal English (Wan, 3 Dis 2026)
-    navHome: "Utama", navList: "Harga Promosi", swSheet: "Senarai Harga Rasmi", swLabel: "Pilih paparan harga", navCalc: "Kalkulator Loan", navCmp: "Banding Service", wa: "WhatsApp Wan Jasni",
+    navHome: "Utama", navList: "Harga Promosi", swSheet: "Senarai Harga Rasmi", swLabel: "Pilih paparan harga", navCalc: "Kalkulator Loan", navCmp: "Banding Harga Service", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Salam Wan Jasni, saya nak tanya pasal Toyota ${n}.`, waGeneral: "Salam Wan Jasni, saya nak tanya pasal kereta Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
@@ -102,7 +102,7 @@ const TXT = {
     dir: "en/price", home: "/en/", locale: "en-MY", og: "en_MY",
     privacy: "This site uses Google Analytics (cookies) to count visitors and button taps. Your name and phone number are not sent to Google Analytics. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">How Google uses data</a>.",
     month: s => s,
-    navHome: "Home", navList: "Promo Price", swSheet: "Official Price List", swLabel: "Choose a price view", navCalc: "Loan Calculator", navCmp: "Service Compare", wa: "WhatsApp Wan Jasni",
+    navHome: "Home", navList: "Promo Price", swSheet: "Official Price List", swLabel: "Choose a price view", navCalc: "Loan Calculator", navCmp: "Service Price Compare", wa: "WhatsApp Wan Jasni",
     waMsg: n => `Hi Wan Jasni, I'd like to ask about the Toyota ${n}.`, waGeneral: "Hi Wan Jasni, I'd like to ask about a Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
