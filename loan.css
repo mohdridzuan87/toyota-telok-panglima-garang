@@ -33,3 +33,7 @@
 .lc-eg{margin-top:14px;padding:16px;border-radius:16px;background:var(--soft);font-size:15px}
 .lc-eg b{white-space:nowrap}
 @media(max-width:760px){.lc-grid{grid-template-columns:1fr}.lc-out{position:static}}
+/* jadual teks (fakta, tip, bantuan): sel boleh bungkus baris dan rata kiri; pages.css asalnya untuk angka (nowrap, rata kanan) */
+.lc-page .p-table td{white-space:normal;text-align:left}
+.lc-page .p-table th[scope=row]{width:34%;vertical-align:top}
+.lc-page .p-actions{margin-top:14px}

@@ -119,7 +119,17 @@ export function buildSearch(root, { models = [] } = {}) {
     ["bm", "loan-calculator/index.html", "/loan-calculator/", "loan", "loan calculator kalkulator kira ansuran bulanan instalment monthly payment deposit flat rate kadar eir faedah interest tempoh tahun 9 hutang pinjaman bank"],
     ["en", "en/loan-calculator/index.html", "/en/loan-calculator/", "loan", "loan calculator kalkulator kira ansuran bulanan instalment monthly payment deposit flat rate kadar eir faedah interest tempoh tahun 9 hutang pinjaman bank"],
     ["bm", "service/index.html", "/service/", "service", "service servis maxcheck kos cost harga price compulsory 1st 2nd pertama kedua berkala periodic maintenance semua model all models"],
-    ["en", "en/service/index.html", "/en/service/", "service", "service servis maxcheck kos cost harga price compulsory 1st 2nd pertama kedua berkala periodic maintenance semua model all models"]
+    ["en", "en/service/index.html", "/en/service/", "service", "service servis maxcheck kos cost harga price compulsory 1st 2nd pertama kedua berkala periodic maintenance semua model all models"],
+    ["bm", "toyota-banting/index.html", "/toyota-banting/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" banting"],
+    ["en", "en/toyota-banting/index.html", "/en/toyota-banting/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" banting"],
+    ["bm", "toyota-klang/index.html", "/toyota-klang/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" klang"],
+    ["en", "en/toyota-klang/index.html", "/en/toyota-klang/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" klang"],
+    ["bm", "toyota-shah-alam/index.html", "/toyota-shah-alam/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" shah alam"],
+    ["en", "en/toyota-shah-alam/index.html", "/en/toyota-shah-alam/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" shah alam"],
+    ["bm", "toyota-sijangkang/index.html", "/toyota-sijangkang/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" sijangkang"],
+    ["en", "en/toyota-sijangkang/index.html", "/en/toyota-sijangkang/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" sijangkang"],
+    ["bm", "toyota-jenjarom/index.html", "/toyota-jenjarom/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" jenjarom"],
+    ["en", "en/toyota-jenjarom/index.html", "/en/toyota-jenjarom/", "home", "sales advisor toyota kawasan area jarak distance masa travel time drive laluan route showroom telok panglima garang kuala langat selangor google maps"+" jenjarom"]
   ]) {
     const h = clean(read(rel));
     if (h) add(l, kind, u, first(h, /<h1\b[^>]*>([\s\S]*?)<\/h1>/), metaDesc(h), phrases(h), extra);

@@ -6,6 +6,7 @@ import { careSection } from "./care.mjs";
 import { buildSearch } from "./search.mjs";
 import { rebatePage, rebateRows, rebateUrl, rebateText } from "./rebate-pages.mjs";
 import { loanPage, loanUrl, loanText } from "./loan-page.mjs";
+import { AREAS, areaPage, areaUrl, areaText } from "./area-pages.mjs";
 import { serviceCostPage, serviceCostUrl, serviceCostText } from "./service-hub.mjs";
 import { servicePage, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText, serviceNote } from "./service-pages.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
@@ -562,6 +563,7 @@ ${D.models.map(m => `      <li><a href="${urlOf(lang, m.id).slice(lang === "en" 
     <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>${Object.keys(SERVICE).length ? `\n    <p class="price-all"><a href="${lang === "en" ? "../maxcheck/" : "maxcheck/?lang=bm"}">${serviceHubText(lang)} →</a></p>` : ""}${REBATE ? `\n    <p class="price-all"><a href="${rebateUrl(lang).slice(lang === "en" ? 4 : 1)}">${rebateText(lang, T.month(REBATE.month))} →</a></p>` : ""}
     <p class="price-all"><a href="${loanUrl(lang).slice(lang === "en" ? 4 : 1)}">${loanText(lang)} →</a></p>${Object.keys(SERVICE).length ? `
     <p class="price-all"><a href="${serviceCostUrl(lang).slice(lang === "en" ? 4 : 1)}">${serviceCostText(lang)} →</a></p>` : ""}
+    <p class="price-all">${AREAS.map(a => `<a href="${areaUrl(lang, a.id).slice(lang === "en" ? 4 : 1)}">${areaText(lang, a.id)}</a>`).join(" · ")}</p>
   </div>
 </section>
 <!-- SEO-HARGA:END -->`;
@@ -598,6 +600,9 @@ Price facts (data checked ${ctx.date.en}):
 ## Toyota service cost (hub)
 - [Toyota service cost, Compulsory 1st and 2nd Service for every model](${HOME}/en/service/) (Bahasa Malaysia: ${HOME}/service/)
 
+## Toyota Sales Advisor by area (travel time to the showroom measured on Google Maps)
+${AREAS.map(a => `- [Toyota Sales Advisor ${a.name}](${HOME}${areaUrl("en", a.id)}): ${a.km} km, about ${a.min} minutes to the showroom (Bahasa Malaysia: ${HOME}${areaUrl("ms", a.id)})`).join("\n")}
+
 ## Toyota loan calculator
 - [Toyota car loan calculator, monthly instalment estimate, flat rate vs EIR](${HOME}/en/loan-calculator/) (Bahasa Malaysia: ${HOME}/loan-calculator/)
 
@@ -616,6 +621,7 @@ function sitemap(D, lastmod) {
   const rows = [pair("/", "/en/"), pair(urlOf("ms"), urlOf("en")), ...D.models.map(m => pair(urlOf("ms", m.id), urlOf("en", m.id)))];
   rows.splice(1, 0, ...["pricelist", "maxcheck", "brochure"].map(p => `  <url><loc>${HOME}/${p}/</loc><lastmod>${lastmod}</lastmod></url>`));
   rows.push(pair(loanUrl("ms"), loanUrl("en")));
+  for (const a of AREAS) rows.push(pair(areaUrl("ms", a.id), areaUrl("en", a.id)));
   if (Object.keys(SERVICE).length) rows.push(pair(serviceCostUrl("ms"), serviceCostUrl("en")));
   if (REBATE) rows.push(pair(rebateUrl("ms"), rebateUrl("en")).replace(/<lastmod>[^<]*/g, "<lastmod>" + REBATE.checkedAt));
   for (const [id, m] of Object.entries(SERVICE)) rows.push(pair(serviceUrl("ms", id), serviceUrl("en", id)).replace(/<lastmod>[^<]*/g, "<lastmod>" + m.checkedAt));
@@ -730,6 +736,12 @@ export function buildSeo(root, data) {
     write(loanUrl(lang).slice(1) + "index.html", loanPage(lang, D, ctx, {
       shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, listUrl: urlOf(lang), rebateUrl: REBATE ? rebateUrl(lang) : "", svcUrl: "/maxcheck/" + (lang === "ms" ? "?lang=bm" : ""),
       css: stampOf("loan.css"), fmtDate: () => ctx.date.en
+    })); pages++;
+  }
+  for (const lang of ["ms", "en"]) for (const a of AREAS) {
+    const T = TXT[lang];
+    write(areaUrl(lang, a.id).slice(1) + "index.html", areaPage(lang, a, ctx, {
+      shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("loan.css"), listUrl: urlOf(lang), loanUrl: loanUrl(lang), rebateUrl: REBATE ? rebateUrl(lang) : "", svcUrl: serviceCostUrl(lang), fmtDate: () => ctx.date.en
     })); pages++;
   }
   const found = buildSearch(root, { models: D.models }); // selepas semua halaman siap ditulis
