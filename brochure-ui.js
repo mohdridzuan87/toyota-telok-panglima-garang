@@ -1,4 +1,4 @@
-// /brochure/: kad model -> pilih varian -> e-brochure rasmi terus dipapar (gambar setiap muka surat).
+// /brochure/: kad model -> pilih varian -> E-Brochure rasmi terus dipapar (gambar setiap muka surat).
 // Skrin penuh: satu muka surat sekali, leret kiri/kanan, ikut telefon tegak atau melintang. Kongsi PDF Toyota ke WhatsApp.
 // Data & gambar dari repo wanjasni-brochure (window.BROCHURES), dikemas kini setiap 10 hari oleh GitHub Actions.
 (() => {
@@ -11,20 +11,20 @@
   const bmMonth = d => d; // nama bulan kekal English (Wan, 3 Dis 2026)
   const texts = () => EN ? {
     pick: "Choose a variant", lang: "Brochure language", pages: n => `${n} pages`, full: "Full screen", share: "Share PDF to WhatsApp", pdf: "Open PDF",
-    close: "Close", zoom: "Zoom in", fit: "Fit", prev: "Previous page", next: "Next page", covers: "This e-brochure covers:",
+    close: "Close", zoom: "Zoom in", fit: "Fit", prev: "Previous page", next: "Next page", covers: "This E-Brochure covers:",
     tapHint: "Tap any page to view it full screen. Turn your phone sideways for wide pages.",
-    variants: n => n > 1 ? `${n} variants` : "1 e-brochure", updated: d => `Updated: ${d}`,
+    variants: n => n > 1 ? `${n} variants` : "1 E-Brochure", updated: d => `Updated: ${d}`,
     failed: "The brochures could not be loaded. Check your connection and refresh, or open the Toyota Malaysia brochure page.",
-    msg: (n, pdf, link) => `Toyota ${n} e-brochure (PDF, official from Toyota Malaysia):\n${pdf}\n\nView online: ${link}`,
-    alt: (n, i, t) => `Toyota ${n} e-brochure, page ${i} of ${t}`
+    msg: (n, pdf, link) => `Toyota ${n} E-Brochure (PDF, official from Toyota Malaysia):\n${pdf}\n\nView online: ${link}`,
+    alt: (n, i, t) => `Toyota ${n} E-Brochure, page ${i} of ${t}`
   } : {
     pick: "Pilih varian", lang: "Bahasa brochure", pages: n => `${n} muka surat`, full: "Skrin penuh", share: "Kongsi PDF ke WhatsApp", pdf: "Buka PDF",
-    close: "Tutup", zoom: "Besarkan", fit: "Muat skrin", prev: "Muka surat sebelum", next: "Muka surat seterusnya", covers: "E-brochure ni untuk:",
+    close: "Tutup", zoom: "Besarkan", fit: "Muat skrin", prev: "Muka surat sebelum", next: "Muka surat seterusnya", covers: "E-Brochure ni untuk:",
     tapHint: "Tekan mana-mana muka surat untuk tengok skrin penuh. Pusing telefon melintang untuk muka surat yang lebar.",
-    variants: n => n > 1 ? `${n} varian` : "1 e-brochure", updated: d => `Dikemas kini: ${d}`,
-    failed: "E-brochure tak dapat dimuatkan. Semak internet dan refresh, atau buka laman e-brochure Toyota Malaysia.",
-    msg: (n, pdf, link) => `E-brochure Toyota ${n} (PDF rasmi dari Toyota Malaysia):\n${pdf}\n\nTengok terus: ${link}`,
-    alt: (n, i, t) => `E-brochure Toyota ${n}, muka surat ${i} daripada ${t}`
+    variants: n => n > 1 ? `${n} varian` : "1 E-Brochure", updated: d => `Dikemas kini: ${d}`,
+    failed: "E-Brochure tak dapat dimuatkan. Semak internet dan refresh, atau buka laman E-Brochure Toyota Malaysia.",
+    msg: (n, pdf, link) => `E-Brochure Toyota ${n} (PDF rasmi dari Toyota Malaysia):\n${pdf}\n\nTengok terus: ${link}`,
+    alt: (n, i, t) => `E-Brochure Toyota ${n}, muka surat ${i} daripada ${t}`
   };
   let T = texts();
   if (!B || !B.models) { list.innerHTML = `<p class="p-note">${T.failed}</p>`; return; }
@@ -49,7 +49,7 @@
   function render() {
     const m = cur, v = m.variants[vi], d = doc(), n = d.pages.length;
     view.hidden = false;
-    view.innerHTML = `<div class="mx-head"><div><p class="mx-kicker">E-brochure · ${T.pages(n)}${d.mb ? ` · PDF ${d.mb} MB` : ""}</p><h3>Toyota ${esc(m.name)}</h3></div>
+    view.innerHTML = `<div class="mx-head"><div><p class="mx-kicker">E-Brochure · ${T.pages(n)}${d.mb ? ` · PDF ${d.mb} MB` : ""}</p><h3>Toyota ${esc(m.name)}</h3></div>
         <button type="button" class="mx-close" aria-label="${T.close}">✕</button></div>
       ${m.variants.length > 1 ? `<p class="mx-pick">${T.pick}</p><div class="mx-variants">${m.variants.map((x, i) => `<button type="button" data-v="${i}" class="${i === vi ? "on" : ""}">${esc(vname(x))}</button>`).join("")}</div>`
         : `<p class="mx-pick"><b>${esc(vname(v))}</b></p>`}
@@ -121,7 +121,7 @@
 
   // ---------- BM | EN di halaman sama ----------
   const year = new Date(B.checkedAt || Date.now()).getFullYear();
-  const titles = { en: `Toyota e-Brochure ${year} Malaysia, Every Model | Wan Jasni`, bm: `E-Brochure Toyota ${year} Malaysia, Semua Model | Wan Jasni` };
+  const titles = { en: `Toyota E-Brochure ${year} Malaysia, Every Model | Wan Jasni`, bm: `E-Brochure Toyota ${year} Malaysia, Semua Model | Wan Jasni` };
   const langBtns = [...document.querySelectorAll(".p-lang a[data-lang]")];
   const markLang = () => {
     langBtns.forEach(a => { if (a.dataset.lang === (EN ? "en" : "bm")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });

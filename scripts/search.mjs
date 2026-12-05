@@ -32,8 +32,8 @@ const oneLang = (h, lang) => {
 };
 
 const T = {
-  bm: { home: "Halaman utama", price: "Harga & ansuran", service: "Harga service", rebate: "Rebate", faq: "Soalan lazim", care: "Penjagaan kereta", sheet: "Senarai harga rasmi", mx: "Maxcheck", br: "E-brochure" },
-  en: { home: "Home page", price: "Price & instalment", service: "Service price", rebate: "Rebate", faq: "FAQ", care: "Car care", sheet: "Official price list", mx: "Maxcheck", br: "E-brochure" }
+  bm: { home: "Halaman utama", price: "Harga & ansuran", service: "Harga service", rebate: "Rebate", faq: "Soalan lazim", care: "Penjagaan kereta", sheet: "Senarai harga rasmi", mx: "Maxcheck", br: "E-Brochure" },
+  en: { home: "Home page", price: "Price & instalment", service: "Service price", rebate: "Rebate", faq: "FAQ", care: "Car care", sheet: "Official price list", mx: "Maxcheck", br: "E-Brochure" }
 };
 // kata kunci tambahan (apa yang orang taip, tak semestinya tertulis di halaman itu)
 const EXTRA = {
@@ -114,11 +114,11 @@ export function buildSearch(root, { models = [] } = {}) {
     const h = clean(read(rel));
     if (h) add(l, "rebate", u, first(h, /<h1\b[^>]*>([\s\S]*?)<\/h1>/), metaDesc(h), phrases(h), "rebate rebat promosi promo promotion diskaun discount offer tawaran bulan month");
   }
-  // 5) Maxcheck (+ penjagaan kereta), senarai harga rasmi, e-brochure: halaman dua bahasa
+  // 5) Maxcheck (+ penjagaan kereta), senarai harga rasmi, E-Brochure: halaman dua bahasa
   for (const [kind, rel, u, extra] of [
     ["mx", "maxcheck/index.html", "/maxcheck/", "maxcheck service servis jadual schedule gambar image kos cost harga price berkala periodic kilometer km whatsapp download"],
     ["sheet", "pricelist/index.html", "/pricelist/", "senarai harga rasmi official price list pricelist semenanjung otr download kongsi share"],
-    ["br", "brochure/index.html", "/brochure/", "brochure brosur e-brochure ebrochure katalog catalogue spesifikasi specification spec ciri features pdf " + modelNames.join(" ")]
+    ["br", "brochure/index.html", "/brochure/", "brochure brosur E-Brochure ebrochure katalog catalogue spesifikasi specification spec ciri features pdf " + modelNames.join(" ")]
   ]) {
     const h = clean(read(rel));
     if (!h) continue;

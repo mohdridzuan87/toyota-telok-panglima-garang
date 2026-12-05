@@ -383,7 +383,7 @@ function powerSections(MXD, L, link) {
 }
 
 // /maxcheck/ dan /pricelist/ (arahan Wan): SATU halaman setiap satu, English lalai, butang BM | EN di halaman sama (?lang=bm)
-const BR_BASE = "https://mohdridzuan87.github.io/wanjasni-brochure/"; // repo berasingan untuk gambar e-brochure (laman utama kekal kecil)
+const BR_BASE = "https://mohdridzuan87.github.io/wanjasni-brochure/"; // repo berasingan untuk gambar E-Brochure (laman utama kekal kecil)
 const SHEETS = {
   mx: {
     dir: "maxcheck", section: "maxcheck", crumb: "Maxcheck", global: "MAXCHECK",
@@ -408,13 +408,13 @@ const SHEETS = {
   br: {
     dir: "brochure", section: "brochure", crumb: "Brochure", remote: true,
     source: "https://www.toyota.com.my/en/price-and-model-tools/model-brochures.html",
-    title: y => `Toyota e-Brochure ${y} Malaysia, Every Model | Wan Jasni`,
+    title: y => `Toyota E-Brochure ${y} Malaysia, Every Model | Wan Jasni`,
     titleBm: y => `E-Brochure Toyota ${y} Malaysia, Semua Model | Wan Jasni`,
-    desc: () => "Read the official Toyota Malaysia e-brochure for every model straight away, full screen on your phone in portrait or landscape, and share the PDF on WhatsApp. E-brochure rasmi Toyota setiap model.",
-    eye: "E-brochure", h1: ["Toyota e-brochure", "E-brochure Toyota"],
-    lead: () => ["Choose your model and variant to read its official e-brochure straight away, no download needed. View it full screen in portrait or landscape, then share the PDF on WhatsApp. From the model brochures page on the Toyota Malaysia website.", "Tekan model dan varian kereta awak, terus keluar e-brochure rasmi, tak perlu download. Boleh tengok skrin penuh, tegak atau melintang, dan kongsi PDF ke WhatsApp. Rujukan e-brochure di laman Toyota Malaysia."],
+    desc: () => "Read the official Toyota Malaysia E-Brochure for every model straight away, full screen on your phone in portrait or landscape, and share the PDF on WhatsApp. E-Brochure rasmi Toyota setiap model.",
+    eye: "E-Brochure", h1: ["Toyota E-Brochure", "E-Brochure Toyota"],
+    lead: () => ["Choose your model and variant to read its official E-Brochure straight away, no download needed. View it full screen in portrait or landscape, then share the PDF on WhatsApp. From the model brochures page on the Toyota Malaysia website.", "Tekan model dan varian kereta awak, terus keluar E-Brochure rasmi, tak perlu download. Boleh tengok skrin penuh, tegak atau melintang, dan kongsi PDF ke WhatsApp. Rujukan E-Brochure di laman Toyota Malaysia."],
     noscript: "Enable JavaScript to view the brochures, or open the model brochures page on the Toyota Malaysia website.",
-    src: ["Source: model brochures on the Toyota Malaysia website ›", "Sumber: e-brochure di laman Toyota Malaysia ›"]
+    src: ["Source: model brochures on the Toyota Malaysia website ›", "Sumber: E-Brochure di laman Toyota Malaysia ›"]
   }
 };
 function sheetPage(kind, MXD, ctx, root) {
@@ -491,7 +491,7 @@ ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
     ${kind === "mx" ? `<a class="vc-jump" href="#vehicle-care">${L("Vehicle Care &amp; Aircond Service", "Penjagaan Kereta &amp; Service Aircond")} ↓</a>` : ""}
   </div>
   ${kind === "mx" ? `<aside class="sv-note" role="note"><b>${L(serviceNote("en").h, serviceNote("ms").h)}</b><p>${L(serviceNote("en").p, serviceNote("ms").p)}</p></aside>` : ""}
-  ${kind === "br" ? `<div class="br-grid" id="brList"><p class="p-note">${L("Loading brochures…", "Sedang memuatkan e-brochure…")}</p></div>
+  ${kind === "br" ? `<div class="br-grid" id="brList"><p class="p-note">${L("Loading brochures…", "Sedang memuatkan E-Brochure…")}</p></div>
   <div class="mx-view br-view" id="brView" hidden></div>` : `<div class="mx-powers" id="mxList">${kind === "pl" ? `<div class="mx-power mx-ice">${bodyGrid(MXD.groups, L)}</div>` : powerSections(MXD, L, mxLink)}</div>
   <div class="mx-view" id="mxView" hidden></div>`}
   <noscript><p class="p-note">${C.noscript}</p></noscript>
@@ -584,7 +584,7 @@ Price facts (data checked ${ctx.date.en}):
 - [Home (English)](${HOME}/en/)
 - [Full Toyota price list (English)](${HOME}/en/price/)
 - [Senarai harga penuh Toyota (Bahasa Malaysia)](${HOME}/harga/)
-- [Official Toyota e-brochures by model, view online and share as PDF](${HOME}/brochure/) (English; Bahasa Malaysia: ${HOME}/brochure/?lang=bm)
+- [Official Toyota E-Brochures by model, view online and share as PDF](${HOME}/brochure/) (English; Bahasa Malaysia: ${HOME}/brochure/?lang=bm)
 - [Official Toyota price lists by model, Peninsular Malaysia](${HOME}/pricelist/) (English; Bahasa Malaysia: ${HOME}/pricelist/?lang=bm)
 - [Toyota Maxcheck periodic service schedules by model](${HOME}/maxcheck/) (English; Bahasa Malaysia: ${HOME}/maxcheck/?lang=bm)
 
