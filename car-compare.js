@@ -101,7 +101,12 @@
       cells.forEach(function (c) { var td = el("td", c[1] || "", c[0]); if (c[2]) td.appendChild(el("span", "cc-sub", c[2])); tr.appendChild(td); });
       body.appendChild(tr);
     }
-    function section(text) { var tr = el("tr", "cc-sec"), th = el("th", "", text); th.colSpan = n + 1; tr.appendChild(th); body.appendChild(tr); }
+    // Baris tajuk bahagian (Dimensions, In-vehicle features...) ulang nama model + varian di setiap lajur supaya senang tahu kereta mana (Wan 6 Dis 2026)
+    function section(text) {
+      var tr = el("tr", "cc-sec cc-r"), th = el("th", "", text); th.scope = "row"; tr.appendChild(th);
+      cars.forEach(function (x) { var td = el("td", "cc-sec-car"); td.appendChild(el("span", "cc-sn", x.c.m)); td.appendChild(el("span", "cc-sv", x.c.v)); tr.appendChild(td); });
+      body.appendChild(tr);
+    }
     var minMo = Math.min.apply(null, cars.map(function (x) { return x.mo; }));
     var svs = cars.map(function (x) { return x.c.sv; }).filter(function (v) { return v != null; }), minSv = svs.length ? Math.min.apply(null, svs) : null;
     var minPrice = Math.min.apply(null, cars.map(function (x) { return x.c.price; }));
