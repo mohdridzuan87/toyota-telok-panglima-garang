@@ -5,7 +5,7 @@
 import { careSection } from "./care.mjs";
 import { buildSearch } from "./search.mjs";
 import { rebatePage, rebateRows, rebateUrl, rebateText } from "./rebate-pages.mjs";
-import { loanPage, loanUrl, loanText } from "./loan-page.mjs";
+import { loanPage, loanUrl, loanText, buildLoanCalcJs } from "./loan-page.mjs";
 import { faqPage, faqUrl, faqText } from "./faq-page.mjs";
 import { AREAS, areaPage, areaUrl, areaText } from "./area-pages.mjs";
 import { compareUrl, compareText, comparePage } from "./service-compare-page.mjs";
@@ -713,6 +713,7 @@ export function buildSeo(root, data) {
   const v = existsSync(cssFile) ? [...readFileSync(cssFile, "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : "1";
   const ctx = { year: when.getUTCFullYear(), date: { ms: fmt("en-GB"), en: fmt("en-GB") }, month: { ms: TXT.ms.month(monthEn), en: monthEn }, v, siteDate };
   const verOf = f => [...readFileSync(path.join(root, f), "utf8").replace(/\r/g, "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36);
+  { const lcJs = buildLoanCalcJs(readFileSync(path.join(root, "app.js"), "utf8")), lcF = path.join(root, "loan-calc.js"); if (!existsSync(lcF) || readFileSync(lcF, "utf8").replace(/\r\n/g, "\n") !== lcJs) writeFileSync(lcF, lcJs); } // kalkulator penuh /loan-calculator/ dijana daripada app.js
   ctx.cv = verOf("colview.js"); ctx.dv = verOf("data.js"); ctx.lv = verOf("loan-calc.js");
   const srchCss = "search.css?v=" + verOf("search.css"), srchJs = "search.js?v=" + verOf("search.js");
   SEARCH_HEAD = `<link rel="stylesheet" href="/${srchCss}">\n<script src="/${srchJs}" defer></script>\n`;

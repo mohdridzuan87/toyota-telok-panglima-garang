@@ -1,38 +1,99 @@
 /* Halaman /loan-calculator/ dan /en/loan-calculator/ (guna asas pages.css) */
-.lc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start;margin-top:18px}
-.lc-in,.lc-out{border:1px solid var(--line);border-radius:22px;padding:20px;background:#fff}
-.lc-out{background:var(--soft);position:sticky;top:76px}
-.lc-lbl{display:block;margin:16px 0 8px;font-size:13px;font-weight:700;color:var(--grey)}
-.lc-lbl:first-child{margin-top:0}
-.lc-chips{display:flex;flex-wrap:wrap;gap:8px}
-.lc-chips button{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer}
-.lc-chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.lc-chips button:hover:not(.on){border-color:var(--ink)}
-.lc-tog{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;font-weight:600;cursor:pointer}
-.lc-tog input{width:20px;height:20px;accent-color:var(--blue)}
-.lc-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:18px}
-.lc-row label{font-size:13px;font-weight:700;color:var(--grey)}
-.lc-row output{font-size:15px;font-weight:800}
-.lc-in input[type=range]{width:100%;height:6px;margin:10px 0 2px;border-radius:999px;-webkit-appearance:none;appearance:none;outline:0;background:linear-gradient(90deg,var(--blue) var(--p,50%),#d9d9de var(--p,50%))}
-.lc-in input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
-.lc-in input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--blue);cursor:pointer}
-.lc-eir{margin-top:8px;font-size:13px;color:var(--grey)}
-.lc-kick{font-size:13px;font-weight:700;color:var(--grey)}
-.lc-big{display:flex;align-items:baseline;gap:6px;margin:4px 0 10px;font-weight:800;letter-spacing:-.02em}
-.lc-big span{font-size:clamp(40px,8vw,56px);line-height:1}
-.lc-big small{font-size:16px;color:var(--grey);font-weight:700}
-.lc-out dl{border-top:1px solid var(--line)}
-.lc-out dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.lc-out dl div[hidden]{display:none}
-.lc-out dt{color:var(--grey)}
-.lc-out dd{font-weight:700;text-align:right}
-.lc-out .p-btn{width:100%;margin-top:14px}
-.lc-fine{margin-top:10px;font-size:12px;color:var(--grey)}
+/* Kalkulator penuh (sama seperti laman utama): gaya disalin dari style.css, diskop kepada .lc-page. */
+.lc-page .calc{--red:#eb0a1e;--ink:#0b0b0c;--line:#e3e3e6;--line-d:#2c2c31;--mute:#6b6b73;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Inter",Helvetica,Arial,sans-serif;--fb:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Inter",Helvetica,Arial,sans-serif;--grad-dark:linear-gradient(90deg,#ff3b47 0%,#ff7a1a 55%,#ffc25c 100%);font-family:var(--fb);color:var(--ink);letter-spacing:-.01em;text-align:left}
+.lc-page .calc *{box-sizing:border-box}
+.lc-page .calc button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.lc-page .kicker{font-family:var(--fd);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.lc-page .kicker.light{color:#9a9aa3}
+.lc-page .hint,.lc-page .fine{font-size:12.5px;color:var(--mute)}
+.lc-page .fine{line-height:1.6}
+.lc-page .calc{display:grid;grid-template-columns:1.1fr .9fr;margin-top:18px;background:#fff;border:1px solid var(--line)}
+.lc-page .calc-in{padding:32px}
+.lc-page .lbl,.lc-page .flbl{display:block;font-family:var(--fd);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+.lc-page .calc-in>.lbl:first-child{margin-top:0}
+.lc-page .row-lbl{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+.lc-page .row-lbl .lbl{margin:0 0 10px}
+.lc-page output{font-family:var(--fd);font-weight:800;font-size:15px}
+.lc-page .chips{display:flex;flex-wrap:wrap;gap:8px}
+.lc-page .chips button{padding:9px 14px;border:1px solid var(--line);font-size:13px;font-weight:600;background:#fff;transition:border-color .15s}
+.lc-page .chips button:hover{border-color:#999}
+.lc-page .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lc-page .chips.cols button{display:inline-flex;align-items:center;gap:8px}
+.lc-page .chips.cols i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
+.lc-page .chips.cols button.on i{border-color:#fff}
+.lc-page .chips.cols em{font-style:normal;color:var(--red);font-weight:700}
+.lc-page .chips.cols button.on em{color:#ff8a94}
+.lc-page .reb-toggle{display:flex;align-items:center;gap:10px;margin-top:22px;padding:12px 14px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.lc-page .reb-toggle input{width:18px;height:18px;accent-color:var(--red);flex:none}
+.lc-page .reb-toggle:has(input:disabled){color:var(--mute);cursor:default}
+.lc-page .reb-note{font-family:var(--fd);font-weight:700;font-size:15px;color:var(--red);margin-top:2px}
+.lc-page .brk div[hidden]{display:none}
+.lc-page .money{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding:6px 0}
+.lc-page .money span{font-size:16px;color:var(--mute)}
+.lc-page .money input{border:0;outline:0;font-family:var(--fd);font-weight:800;font-size:28px;width:100%;background:none;color:var(--ink)}
+.lc-page input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:linear-gradient(90deg,var(--red) var(--p,50%),#ddd var(--p,50%));border-radius:4px;outline:none}
+.lc-page input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--red);box-shadow:0 2px 8px rgba(235,10,30,.35);cursor:pointer}
+.lc-page input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--red);cursor:pointer}
+.lc-page .ncd{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line)}
+.lc-page .ncd button{padding:10px 4px;border-right:1px solid var(--line);font-family:var(--fd);font-weight:800;font-size:14px;line-height:1.2}
+.lc-page .ncd button:last-child{border-right:0}
+.lc-page .ncd button small{display:block;font-family:var(--fb);font-weight:500;font-size:10.5px;color:var(--mute)}
+.lc-page .ncd button.on{background:var(--ink);color:#fff}
+.lc-page .ncd button.on small{color:#bbb}
+.lc-page .hint{margin-top:10px}
+.lc-page .calc-out{background:var(--ink);color:#fff;padding:32px;display:flex;flex-direction:column}
+.lc-page .big{font-family:var(--fd);font-weight:900;font-size:clamp(48px,6vw,68px);line-height:1;margin:10px 0 24px;display:flex;align-items:baseline;gap:8px}
+.lc-page .big small{font-size:16px;font-weight:600;color:#9a9aa3}
+.lc-page .brk{border-top:1px solid var(--line-d)}
+.lc-page .brk div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-d);font-size:14px}
+.lc-page .brk dt{color:#b0b0b8}
+.lc-page .brk dd{font-weight:700;font-family:var(--fd);text-align:right}
+.lc-page .brk .sep{margin-top:14px;border-top:1px solid var(--line-d)}
+.lc-page .calc-out .btn{margin-top:24px}
+.lc-page .calc-out .fine{color:#8d8d96;margin-top:14px}
+.lc-page .chips button,.lc-page .reb-toggle{border-radius:10px}
+.lc-page .ncd{border-radius:10px;overflow:hidden}
+.lc-page .calc{border-radius:18px;overflow:hidden}
+.lc-page .big #rMonthly{background-image:var(--grad-dark);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.lc-page .calc-out dl .minor dt,.lc-page .calc-out dl .minor dd{font-size:.86em;opacity:.72}
+.lc-page .calc-out dl .minor dt{padding-left:12px}
+.lc-page .toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.lc-page .toggles .reb-toggle{margin-top:0}
+@media (max-width:620px){.lc-page .toggles{grid-template-columns:1fr}}
+
+
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.lc-page .step-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lc-page .step-btn:hover{border-color:var(--red);color:var(--red)}
+.lc-page .step-btn:active{transform:scale(.94)}
+.lc-page .stepper output{min-width:58px;text-align:center}
+.lc-page .row-lbl:has(.stepper){align-items:center}
+.lc-page .row-lbl:has(.stepper) .lbl{margin:0}
+.lc-page .row-lbl:has(.stepper)+input{margin-top:10px}
+.lc-page .row-lbl.dep-row{align-items:center;gap:10px}
+.lc-page .row-lbl.dep-row .lbl{margin:0}
+.lc-page .row-lbl.dep-row+input{margin-top:12px}
+.lc-page .dep-edit{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.lc-page .dep-box{display:inline-flex;align-items:center;gap:6px;border:1px solid #c9c9d1;border-radius:10px;padding:7px 12px;background:#fff;cursor:text}
+.lc-page .dep-box>span{font-size:14px;color:var(--mute)}
+.lc-page .dep-box input{border:0;outline:0;background:none;width:7.5ch;min-width:0;text-align:right;font-family:var(--fd);font-weight:800;font-size:17px;color:var(--ink);padding:0}
+.lc-page .rate-box{padding:7px 10px}
+.lc-page .rate-box input{width:4.4ch}
+.lc-page .rate-eir{margin-top:8px}
+.lc-page .dep-box:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(235,10,30,.14)}
+.lc-page .calc>*{min-width:0}
+.lc-page .calc-out .btn{white-space:normal;text-align:center;line-height:1.3}
+@media (max-width:760px){
+  .lc-page .calc{grid-template-columns:1fr;margin-left:-16px;margin-right:-16px;border-left:0;border-right:0;border-radius:0}
+  .lc-page .calc-in,.lc-page .calc-out{padding:22px 16px}
+  .lc-page .ncd{grid-template-columns:repeat(3,1fr)}
+  .lc-page .ncd button:nth-child(3){border-right:0}
+  .lc-page .ncd button:nth-child(-n+3){border-bottom:1px solid var(--line)}
+}
 .lc-steps{margin:10px 0 0 20px}
 .lc-steps li{margin:6px 0}
 .lc-eg{margin-top:14px;padding:16px;border-radius:16px;background:var(--soft);font-size:15px}
 .lc-eg b{white-space:nowrap}
-@media(max-width:760px){.lc-grid{grid-template-columns:1fr}.lc-out{position:static}}
 /* jadual teks (fakta, tip, bantuan): sel boleh bungkus baris dan rata kiri; pages.css asalnya untuk angka (nowrap, rata kanan) */
 .lc-page .p-table td{white-space:normal;text-align:left}
 .lc-page .p-table th[scope=row]{width:34%;vertical-align:top}

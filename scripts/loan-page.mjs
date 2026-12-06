@@ -1,15 +1,54 @@
 // Halaman /loan-calculator/ (BM) dan /en/loan-calculator/ (EN): loan calculator Toyota berdiri sendiri + penerangan kadar flat, EIR, deposit dan rebate.
 // Rumus sama dengan kalkulator laman utama (app.js). Dipanggil oleh scripts/seo.mjs.
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Markup kalkulator penuh diambil terus daripada laman utama (index.html / en/index.html) supaya sentiasa sama.
+function mainCalcHtml(lang) {
+  const src = readFileSync(join(SITE, lang === "ms" ? "index.html" : "en/index.html"), "utf8");
+  const a = src.indexOf('<div class="calc">'), b = src.indexOf("</section>", a);
+  if (a < 0 || b < 0) throw new Error("loan-page: kalkulator laman utama tidak dijumpai");
+  const h = src.slice(a, b).replace(/\s*<\/div>\s*$/, ""); // buang penutup .wrap
+  const o = (h.match(/<div[\s>]/g) || []).length, c = (h.match(/<\/div>/g) || []).length;
+  if (o !== c) throw new Error(`loan-page: div tidak seimbang (${o}/${c})`);
+  return h.replace('class="btn btn-wa wide"', 'class="p-btn p-wa wide"');
+}
+
+// loan-calc.js dijana daripada app.js (bahagian kalkulator sahaja) supaya rumus sentiasa sama dengan laman utama.
+export function buildLoanCalcJs(appJs) {
+  const cut = (from, to) => {
+    const i = appJs.indexOf(from), j = appJs.indexOf(to, i);
+    if (i < 0 || j < 0) throw new Error("loan-page: penanda app.js tidak dijumpai: " + from);
+    return appJs.slice(i, j);
+  };
+  const head = cut("const D = window.TOYOTA", "// data-wa: mesej lalai");
+  const fill = appJs.match(/^ *const fill = r => .*$/m);
+  if (!fill) throw new Error("loan-page: fungsi fill tidak dijumpai");
+  const calc = cut("/* ---------- KALKULATOR ---------- */", "/* ---------- PAUTAN DALAM");
+  return `/* DIJANA oleh scripts/seo.mjs daripada app.js (kalkulator penuh laman utama). Jangan sunting tangan. */
+(() => {
+  ${head.trim()}
+  ${fill[0].trim()}
+  document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
+  ${calc.trim()}
+  const want = byId(new URLSearchParams(location.search).get("model") || "");
+  if (want && calcModels.includes(want)) calcSet(want.id);
+})();
+`;
+}
+
 export const loanUrl = lang => `${lang === "ms" ? "" : "/en"}/loan-calculator/`;
 
 const S = {
   ms: {
     crumb: "Loan Calculator",
     title: "Loan Calculator Toyota Malaysia: Kira Ansuran Bulanan | Wan Jasni",
-    desc: date => `Loan calculator Toyota untuk Semenanjung Malaysia: pilih model dan varian, laraskan deposit, tempoh sehingga 9 tahun dan kadar faedah, terus nampak anggaran ansuran sebulan. Harga semakan ${date}.`,
+    desc: date => `Loan calculator Toyota untuk Semenanjung Malaysia: pilih model, varian dan warna, laraskan booking, deposit, tempoh sehingga 9 tahun, kadar faedah dan NCD, terus nampak anggaran ansuran sebulan serta anggaran insurans. Harga semakan ${date}.`,
     eye: "Semenanjung Malaysia", upd: d => `Dikemas kini: ${d}`,
     h1: "Loan Calculator Toyota Malaysia",
-    lead: "Kira anggaran ansuran bulanan kereta Toyota awak dalam beberapa saat. Pilih model dan varian, ubah deposit, tempoh loan dan kadar faedah, terus nampak bayaran sebulan. Harga OTR ikut senarai harga Toyota Malaysia.",
+    lead: "Kira anggaran ansuran bulanan kereta Toyota awak dalam beberapa saat. Pilih model, varian dan warna, ubah booking, deposit, tempoh loan, kadar faedah dan NCD, terus nampak bayaran sebulan dan anggaran insurans. Harga OTR ikut senarai harga Toyota Malaysia.",
     cModel: "Model", cGrade: "Varian", dep: "Deposit", yrs: "Berapa tahun loan", rate: "Kadar faedah (flat) setahun",
     kick: "Anggaran bayaran sebulan", perMonth: "/bulan",
     rPrice: "Harga OTR (tanpa rebate)", rNet: "Harga selepas rebate", rDep: "Deposit", rLoan: "Jumlah loan", rInt: "Jumlah faedah", rTotal: "Jumlah semua bayaran",
@@ -29,6 +68,7 @@ const S = {
       ["Tempoh loan paling lama berapa tahun?", "Loan calculator ini sokong sehingga 9 tahun, iaitu tempoh paling lama untuk sewa beli kereta baharu di Malaysia."],
       ["Harga dalam loan calculator ni dah tolak rebate ke?", `Harga OTR dipapar tanpa rebate, untuk Semenanjung Malaysia, sudah termasuk SST dan belum termasuk insurans (semakan ${date}). Awak boleh pilih sama ada nak tolak rebate bulan ini sebelum kira loan.`],
       ["Anggaran ni sama dengan tawaran bank ke?", "Tidak semestinya. Ini anggaran sahaja dan bukan tawaran pinjaman. Kadar, kelayakan dan jumlah akhir ditentukan oleh bank selepas semakan permohonan."],
+      ["Adakah insurans dan warna premium dikira sekali?", "Ya. Pilih warna untuk nampak tambahan harga warna premium, dan loan calculator ini beri anggaran insurans tahun pertama (ikut NCD awak). Awak boleh pilih masukkan insurans dalam loan atau bayar berasingan."],
       ["Macam mana nak semak loan saya dengan bank?", "Tekan butang hantar kepada Wan Jasni, nanti butiran pilihan awak terus masuk WhatsApp. Wan Jasni boleh tolong semak dengan bank."]
     ],
     links: "Lihat juga", lPrice: "Senarai Harga Toyota Semua Model", lReb: "Rebate Toyota Bulan Ini", lSvc: "Harga Service Toyota",
@@ -39,10 +79,10 @@ const S = {
   en: {
     crumb: "Loan Calculator",
     title: "Toyota Car Loan Calculator Malaysia: Monthly Instalment | Wan Jasni",
-    desc: date => `Toyota car loan calculator for Peninsular Malaysia: pick a model and variant, adjust the deposit, loan period up to 9 years and the flat rate, and see your estimated monthly instalment. Prices checked ${date}.`,
+    desc: date => `Toyota car loan calculator for Peninsular Malaysia: pick a model, variant and colour, adjust the booking, deposit, loan period up to 9 years, flat rate and NCD, and see your estimated monthly instalment and insurance estimate. Prices checked ${date}.`,
     eye: "Peninsular Malaysia", upd: d => `Updated: ${d}`,
     h1: "Toyota Car Loan Calculator Malaysia",
-    lead: "Work out the estimated monthly instalment for your Toyota in seconds. Pick a model and variant, change the deposit, loan period and flat rate, and see the monthly payment. OTR prices follow the Toyota Malaysia price list.",
+    lead: "Work out the estimated monthly instalment for your Toyota in seconds. Pick a model, variant and colour, change the booking, deposit, loan period, flat rate and NCD, and see the monthly payment and insurance estimate. OTR prices follow the Toyota Malaysia price list.",
     cModel: "Model", cGrade: "Variant", dep: "Deposit", yrs: "Loan period", rate: "Flat interest rate per year",
     kick: "Estimated monthly payment", perMonth: "/month",
     rPrice: "OTR price (before rebate)", rNet: "Price after rebate", rDep: "Deposit", rLoan: "Loan amount", rInt: "Total interest", rTotal: "Total payments",
@@ -62,6 +102,7 @@ const S = {
       ["What is the longest loan period?", "This loan calculator supports up to 9 years, the longest hire purchase period for a new car in Malaysia."],
       ["Does the price in this calculator already deduct the rebate?", `OTR prices are shown before rebate, for Peninsular Malaysia, including SST and excluding insurance (checked ${date}). You can choose whether to deduct this month's rebate before the loan is calculated.`],
       ["Is this estimate the same as a bank offer?", "Not necessarily. It is an estimate only and not a loan offer. The rate, eligibility and final amount are decided by the bank after it reviews the application."],
+      ["Are insurance and premium colours included?", "Yes. Pick a colour to see any premium colour surcharge, and the loan calculator gives a first-year insurance estimate based on your NCD. You can choose to include the insurance in the loan or pay it separately."],
       ["How do I get my loan checked with a bank?", "Tap the send button to Wan Jasni and your selection goes straight into WhatsApp. Wan Jasni can help check it with the bank."]
     ],
     links: "See also", lPrice: "Full Toyota Price List", lReb: "Toyota Rebates This Month", lSvc: "Toyota Service Prices",
@@ -76,8 +117,6 @@ export const loanText = lang => S[lang].link;
 export function loanPage(lang, D, ctx, h) {
   const { shell, esc, waBtn, crumbs, home, navHome, css, priceUrl, listUrl, rebateUrl, svcUrl, fmtDate } = h;
   const T = S[lang], date = fmtDate(), faq = T.faq(date);
-  const wa = esc(`https://wa.me/60163313607?text=${encodeURIComponent(T.waMsg)}`);
-  const WAICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg>';
   const body = `<nav class="p-crumb" aria-label="Breadcrumb"><a href="${home}">${navHome}</a> › <span>${T.crumb}</span></nav>
 <section class="p-hero">
   <p class="p-eye">${T.eye}</p>
@@ -86,36 +125,7 @@ export function loanPage(lang, D, ctx, h) {
   <p class="p-lead">${T.lead}</p>
 </section>
 <section id="calc" aria-label="${T.h1}">
-  <div class="lc-grid">
-    <div class="lc-in">
-      <span class="lc-lbl">${T.cModel}</span><div class="lc-chips" id="lcModels"></div>
-      <span class="lc-lbl">${T.cGrade}</span><div class="lc-chips" id="lcGrades"></div>
-      <label class="lc-tog"><input type="checkbox" id="lcReb" checked><span id="lcRebLbl"></span></label>
-      <div class="lc-row"><label for="lcDep">${T.dep}</label><output id="lcDepOut"></output></div>
-      <input type="range" id="lcDep" min="0" max="90" step="1" value="10">
-      <div class="lc-row"><label for="lcYears">${T.yrs}</label><output id="lcYearsOut"></output></div>
-      <input type="range" id="lcYears" min="1" max="9" step="1" value="9">
-      <div class="lc-row"><label for="lcRate">${T.rate}</label><output id="lcRateOut"></output></div>
-      <input type="range" id="lcRate" min="1.5" max="4.5" step="0.01" value="2.3">
-      <p class="lc-eir" id="lcEir"></p>
-    </div>
-    <div class="lc-out">
-      <p class="lc-kick">${T.kick}</p>
-      <p class="lc-big"><small>RM</small><span id="lcMonthly">0</span><small>${T.perMonth}</small></p>
-      <dl>
-        <div><dt>${T.rPrice}</dt><dd id="lcPrice"></dd></div>
-        <div id="lcRebRow"><dt>Rebate</dt><dd id="lcRebAmt"></dd></div>
-        <div><dt>${T.rNet}</dt><dd id="lcNet"></dd></div>
-        <div><dt>${T.rDep}</dt><dd id="lcDepAmt"></dd></div>
-        <div><dt>${T.rLoan}</dt><dd id="lcLoan"></dd></div>
-        <div><dt>${T.rInt}</dt><dd id="lcInt"></dd></div>
-        <div><dt>${T.rTotal}</dt><dd id="lcTotal"></dd></div>
-      </dl>
-      <a class="p-btn p-wa" id="lcSend" href="${wa}" target="_blank" rel="noopener">${WAICO}<span>${T.send}</span></a>
-      <a class="p-btn p-ghost" id="lcFull" href="${home}#kalkulator">${T.full}</a>
-      <p class="lc-fine">${T.fine}</p>
-    </div>
-  </div>
+  ${mainCalcHtml(lang)}
 </section>
 <section>
   <h2>${T.howH}</h2>
