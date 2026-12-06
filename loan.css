@@ -162,11 +162,11 @@
 .lc-page .lc-car{display:none}
 @media (min-width:1240px){
   .lc-page .mv{grid-template-rows:auto minmax(0,1fr)}
-  .lc-page .mv .lc-car{display:block;position:relative;grid-column:1 / -1;grid-row:2;align-self:stretch;margin:0;min-height:0;contain:size;border-radius:14px;background:radial-gradient(110% 90% at 50% 45%,#f1f1f3,#fff 72%);overflow:hidden;transition:opacity .2s}
+  .lc-page .mv .lc-car{display:block;position:relative;grid-column:1 / -1;grid-row:2;align-self:stretch;margin:0;padding:0;border:0;box-shadow:none;min-height:0;contain:size;border-radius:14px;background:none;overflow:hidden;transition:opacity .2s}
   .lc-page .mv .lc-car.tiny{visibility:hidden}
   .lc-page .mv.side .mv-col:first-child{grid-column:1;grid-row:1}
   .lc-page .mv.side .mv-col:last-of-type{grid-column:2;grid-row:1 / span 2}
   .lc-page .mv.side .lc-car{grid-column:1;grid-row:2;margin-top:8px}
-  .lc-page .mv .lc-car img{position:absolute;left:8px;right:8px;top:14px;bottom:22px;width:calc(100% - 16px);height:calc(100% - 36px);object-fit:contain;opacity:0;transition:opacity .35s ease;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+  .lc-page .mv .lc-car img{position:absolute;left:8px;right:8px;top:14px;bottom:22px;width:calc(100% - 16px);height:calc(100% - 36px);object-fit:contain;opacity:0;transition:opacity .35s ease;mix-blend-mode:multiply}
   .lc-page .mv .lc-car figcaption{position:absolute;left:0;right:0;bottom:4px;font-size:11px;line-height:1.2;color:var(--mute);text-align:center}
 }
