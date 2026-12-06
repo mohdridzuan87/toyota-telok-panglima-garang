@@ -104,4 +104,5 @@
 .lc-page .mv .chips{gap:6px}
 .lc-page .mv .chips button{padding:7px 10px;font-size:12.5px}
 .lc-page .mv .lbl{margin-top:0}
+.lc-page .mv .chips+.lbl{margin-top:22px}
 @media (max-width:620px){.lc-page .mv{grid-template-columns:1fr}.lc-page .mv-col+.mv-col .lbl{margin-top:22px}}
