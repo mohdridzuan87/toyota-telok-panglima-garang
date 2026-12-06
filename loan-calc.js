@@ -18,7 +18,7 @@
     locale: "en-MY", from: "from",
     month: s => s, rebNote: (mo, r) => `${mo} rebate: −${r}*`, rebToggle: (mo, r) => r ? `Deduct ${mo} rebate (${r}*)` : "No rebate this month for this variant",
     wsLbl: c => `Windscreen (cover ${c})`,
-    eir: (e, y) => `<b>EIR ±${e}%</b> a year (the effective rate for a ${y}-year flat rate, as BNM requires).`,
+    eir: (e, y, r) => `<b>EIR ±${e}%</b> a year (the effective rate for a ${y}-year flat rate, as BNM requires). - Average rate ${r}%`,
     depCap: n => `The deposit is more than the price after rebate, so it is counted as ${n}.`,
     depTot: p => p == null ? "Total deposit" : `Total deposit (${p}%)`,
     depLines: (b, bal, tot) => `Booking: ${b}\nBalance deposit: ${bal}\nTotal deposit (incl. booking): ${tot}`,
@@ -62,7 +62,7 @@ Insurance: included in the loan (±${i})`,
     month: s => s,
     rebNote: (mo, r) => `Rebate ${mo}: −${r}*`, rebToggle: (mo, r) => r ? `Tolak rebate ${mo} (${r}*)` : "Varian ni takde rebate bulan ni",
     wsLbl: c => `Windscreen (cover ${c})`,
-    eir: (e, y) => `<b>EIR ±${e}%</b> setahun (kadar efektif untuk kadar flat ${y} tahun, ikut panduan BNM).`,
+    eir: (e, y, r) => `<b>EIR ±${e}%</b> setahun (kadar efektif untuk kadar flat ${y} tahun, ikut panduan BNM). - Kadar purata ${r}%`,
     depCap: n => `Deposit lebih daripada harga selepas rebate, jadi dikira ${n}.`,
     depTot: p => p == null ? "Jumlah deposit" : `Jumlah deposit (${p}%)`,
     depLines: (b, bal, tot) => `Booking: ${b}\nBaki deposit: ${bal}\nJumlah deposit (termasuk booking): ${tot}`,
@@ -281,7 +281,7 @@ Insurans: masuk dalam loan (±${i})`,
     $("cDepCap").hidden = !capped; $("cDepCap").textContent = capped ? L.depCap(rm(net)) : "";
     $("cYearsOut").textContent = L.years(years);
     if (document.activeElement !== rateBox) rateBox.value = rate.toFixed(2);
-    $("cEir").innerHTML = rate > 0 && years ? L.eir(flatToEir(rate, years).toFixed(2), years) : "";
+    $("cEir").innerHTML = rate > 0 && years ? L.eir(flatToEir(rate, years).toFixed(2), years, +(+rate).toFixed(2)) : "";
     $("cNcdOut").textContent = ncdV + "%";
     [...$("cNcd").children].forEach((b, i) => b.classList.toggle("on", i === C.ncd));
     $("rMonthly").textContent = num(monthly);
