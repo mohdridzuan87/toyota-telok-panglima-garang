@@ -68,6 +68,21 @@ export function buildLoanCalcJs(appJs) {
   ${calc.trim()}
   const want = byId(new URLSearchParams(location.search).get("model") || "");
   if (want && calcModels.includes(want)) calcSet(want.id);
+  // Desktop: besarkan kalkulator supaya memenuhi tinggi skrin (bahagian bawah hanya nampak bila skrol). Rujukan tinggi tetap supaya tidak melompat bila tukar model.
+  const calcBox = document.querySelector(".calc");
+  function fitCalc() {
+    if (!calcBox) return;
+    calcBox.style.zoom = ""; calcBox.style.minHeight = "";
+    if (innerWidth < 1240) return;
+    const top = calcBox.getBoundingClientRect().top + scrollY, pw = calcBox.parentElement.clientWidth, avail = innerHeight - top - 14;
+    const h0 = Math.max(calcBox.offsetHeight, 560);
+    const z = Math.min(1.8, pw / 1150, avail / h0);
+    if (z > 1.02) { calcBox.style.zoom = z.toFixed(3); calcBox.style.minHeight = Math.max(0, avail / z).toFixed(0) + "px"; }
+    else if (avail > calcBox.offsetHeight) calcBox.style.minHeight = avail.toFixed(0) + "px";
+  }
+  fitCalc();
+  addEventListener("resize", fitCalc);
+  addEventListener("load", fitCalc);
 })();
 `;
 }

@@ -114,7 +114,7 @@
 
 /* Desktop (>=1240px): kalkulator muat satu skrin tanpa skrol. Tiga lajur: Model/Varian/Warna | input | keputusan. */
 @media (min-width:1240px){
-  .lc-page .p-wrap{max-width:1380px}
+  .lc-page .p-wrap{max-width:min(96vw,1800px)}
   .lc-page main>section:not(#calc):not(.lc-hero),.lc-page .p-crumb{max-width:960px;margin-left:auto;margin-right:auto}
   .lc-page .p-crumb{display:none}
   .lc-page main section.lc-hero{padding:8px 0 0;text-align:left}
