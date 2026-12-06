@@ -44,12 +44,16 @@ jobs:
       - name: Commit jika berubah
         id: commit
         run: |
-          git add -A img/side pricelist maxcheck brochure en harga rebate service llms.txt sitemap.xml index.html search-index.json
+          git add -A img/side pricelist maxcheck brochure en harga rebate service llms.txt sitemap.xml index.html search-index.json loan-calculator loan-calc.js banding-service service-compare-data.js faq toyota-banting toyota-jenjarom toyota-klang toyota-shah-alam toyota-sijangkang
           if git diff --cached --quiet; then echo "Tiada perubahan"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Senarai harga rasmi dikemas kini automatik ($(TZ=Asia/Kuala_Lumpur date +%F))"
-          git pull --rebase -q
+          # fail dijana yang tak masuk senarai git add jangan gagalkan run: simpan sementara, beri amaran
+          if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+            echo "::warning::Ada fail dijana belum di-commit (tambah ke senarai git add):"; git status --porcelain --untracked-files=no
+          fi
+          git pull --rebase --autostash -q
           git push
           echo "pushed=yes" >> "$GITHUB_OUTPUT"
       - name: Sahkan laman langsung sudah guna data baru
