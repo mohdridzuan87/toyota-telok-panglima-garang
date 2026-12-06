@@ -117,7 +117,8 @@
   .lc-page .p-wrap{max-width:1380px}
   .lc-page main>section:not(#calc):not(.lc-hero),.lc-page .p-crumb{max-width:960px;margin-left:auto;margin-right:auto}
   .lc-page .p-crumb{display:none}
-  .lc-page main section.lc-hero{padding:8px 0 0;display:flex;align-items:baseline;gap:14px;text-align:left}
+  .lc-page main section.lc-hero{padding:8px 0 0;text-align:left}
+  .lc-page .lc-hero .p-upd-under{margin:3px 0 0}
   .lc-page .lc-hero h1{font-size:23px;line-height:1.15;margin:0}
   .lc-page main section#calc{padding:8px 0 0}
   .lc-page .calc{margin-top:6px;grid-template-columns:minmax(0,1fr) 350px}

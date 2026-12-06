@@ -153,7 +153,7 @@ export function loanPage(lang, D, ctx, h) {
   const body = `<nav class="p-crumb" aria-label="Breadcrumb"><a href="${home}">${navHome}</a> › <span>${T.crumb}</span></nav>
 <section class="p-hero lc-hero">
   <h1>${T.h1}</h1>
-  <span class="p-upd">${T.upd(date)}</span>
+  <p class="p-upd-under"><span class="p-upd">${T.upd(date)}</span></p>
 </section>
 <section id="calc" aria-label="${T.h1}">
   ${mainCalcHtml(lang)}
