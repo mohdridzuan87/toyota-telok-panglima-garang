@@ -118,14 +118,16 @@ export function loanPage(lang, D, ctx, h) {
   const { shell, esc, waBtn, crumbs, home, navHome, css, priceUrl, listUrl, rebateUrl, svcUrl, fmtDate } = h;
   const T = S[lang], date = fmtDate(), faq = T.faq(date);
   const body = `<nav class="p-crumb" aria-label="Breadcrumb"><a href="${home}">${navHome}</a> › <span>${T.crumb}</span></nav>
-<section class="p-hero">
-  <p class="p-eye">${T.eye}</p>
+<section class="p-hero lc-hero">
   <h1>${T.h1}</h1>
-  <p class="p-upd-under"><span class="p-upd">${T.upd(date)}</span></p>
-  <p class="p-lead">${T.lead}</p>
+  <span class="p-upd">${T.upd(date)}</span>
 </section>
 <section id="calc" aria-label="${T.h1}">
   ${mainCalcHtml(lang)}
+</section>
+<section class="lc-intro">
+  <p class="p-eye">${T.eye}</p>
+  <p class="p-lead">${T.lead}</p>
 </section>
 <section>
   <h2>${T.howH}</h2>

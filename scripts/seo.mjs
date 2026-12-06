@@ -221,13 +221,13 @@ ${mmBlock({
     `<a class="mm-i" href="${carCompareUrl(lang)}"${cur === "car" ? ' aria-current="page"' : ""}>${carNavText(lang)}</a>`,
     `<a class="mm-i" href="/maxcheck/${lang === "ms" ? "?lang=bm" : ""}"${cur === "mx" ? ' aria-current="true"' : ""}>${lang === "ms" ? "Harga Service" : "Service Price"}</a>`,
     `<a class="mm-i" href="${compareUrl(lang)}"${cur === "cmp" ? ' aria-current="page"' : ""}>${T.navCmp}</a>`,
-    `<a class="mm-i" href="${T.home}#kalkulator">${T.navCalc}</a>`],
+    `<a class="mm-i" href="${loanUrl(lang)}">${T.navCalc}</a>`],
   langs: `<div class="mm-lang" role="group" aria-label="Language / Bahasa"><a href="${P.ms}"${lang === "ms" ? ' aria-current="page"' : ""} hreflang="ms">BM</a><a href="${P.en}"${lang === "en" ? ' aria-current="page"' : ""} hreflang="en">EN</a></div>`,
   wa: `<a class="mm-wa" href="${esc(waLink(waMsg))}" target="_blank" rel="noopener">${WAICO}<span>${lang === "ms" ? "Mesej" : "Message"}<br>Wan Jasni</span></a>`
 })}
 <header class="p-top">
   <a class="p-mx p-hhome" href="${T.home}">Home</a>
-  <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${T.home}#kalkulator">${T.navCalc}</a></nav>
+  <nav class="p-nav"><a class="p-nhome" href="${T.home}">Home</a>${searchBtn(lang === "ms" ? "Cari" : "Search")}<a href="${loanUrl(lang)}">${T.navCalc}</a></nav>
   <a class="p-mx" href="/brochure/${lang === "ms" ? "?lang=bm" : ""}">Brochure</a>
   <a class="p-mx p-price" href="${urlOf(lang)}"${cur === "pl" ? ' aria-current="true"' : ""}>Price</a>
   <a class="p-mx p-cmp p-ccar" href="${carCompareUrl(lang)}"${cur === "car" ? ' aria-current="page"' : ""}>${carNavText(lang)}</a>
@@ -513,13 +513,13 @@ ${mmBlock({
     A("mm-i", "/en/car-compare/", "/banding-kereta/", carNavText("en"), carNavText("ms")),
     A("mm-i", "/maxcheck/", "/maxcheck/?lang=bm", "Service Price", "Harga Service", cur("mx")),
     A("mm-i", "/en/service-compare/", "/banding-service/", E.navCmp, M.navCmp),
-    A("mm-i", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)],
+    A("mm-i", loanUrl("en"), loanUrl("ms"), E.navCalc, M.navCalc)],
   langs: `<div class="p-lang mm-lang" role="group" aria-label="Language / Bahasa"><a href="${path_}?lang=bm" data-lang="bm" lang="ms">BM</a><a href="${path_}" data-lang="en" aria-current="page">EN</a></div>`,
   wa: A("mm-wa", esc(waLink(E.waGeneral)), esc(waLink(M.waGeneral)), `${WAICO}<span>Message<br>Wan Jasni</span>`, `${WAICO}<span>Mesej<br>Wan Jasni</span>`, ext)
 })}
 <header class="p-top">
   <a class="p-mx p-hhome" href="/en/">Home</a>
-  <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", "/en/#kalkulator", "/#kalkulator", E.navCalc, M.navCalc)}</nav>
+  <nav class="p-nav"><a class="p-nhome" href="/en/">Home</a>${searchBtn(L("Search", "Cari"))}${A("", loanUrl("en"), loanUrl("ms"), E.navCalc, M.navCalc)}</nav>
   <a class="p-mx" href="/brochure/"${cur("br")}>Brochure</a>
   ${A("p-mx p-price", "/en/price/", "/harga/", "Price", "Price", cur("pl"))}
   ${A("p-mx p-cmp p-ccar", "/en/car-compare/", "/banding-kereta/", carNavText("en"), carNavText("ms"))}

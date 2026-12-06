@@ -106,3 +106,52 @@
 .lc-page .mv .lbl{margin-top:0}
 .lc-page .mv .chips+.lbl{margin-top:22px}
 @media (max-width:620px){.lc-page .mv{grid-template-columns:1fr}.lc-page .mv-col+.mv-col .lbl{margin-top:22px}}
+
+/* Halaman kalkulator khusus: kalkulator dahulu, teks penerangan di bawah (lead dipindah ke bawah kalkulator). */
+.lc-page .lc-hero{padding-bottom:0}
+.lc-page .lc-intro{padding-top:30px}
+.lc-page .lc-intro .p-eye{margin:0 0 6px;text-align:center}
+
+/* Desktop (>=1240px): kalkulator muat satu skrin tanpa skrol. Tiga lajur: Model/Varian/Warna | input | keputusan. */
+@media (min-width:1240px){
+  .lc-page .p-wrap{max-width:1380px}
+  .lc-page main>section:not(#calc):not(.lc-hero),.lc-page .p-crumb{max-width:960px;margin-left:auto;margin-right:auto}
+  .lc-page .p-crumb{display:none}
+  .lc-page main section.lc-hero{padding:8px 0 0;display:flex;align-items:baseline;gap:14px;text-align:left}
+  .lc-page .lc-hero h1{font-size:23px;line-height:1.15;margin:0}
+  .lc-page main section#calc{padding:8px 0 0}
+  .lc-page .calc{margin-top:6px;grid-template-columns:minmax(0,1fr) 350px}
+  .lc-page .calc-in{display:grid;grid-template-columns:minmax(0,450px) minmax(0,1fr);column-gap:24px;align-content:start;padding:12px 18px 14px}
+  .lc-page .calc-in>*{grid-column:2}
+  .lc-page .calc-in>.mv{grid-column:1;grid-row:1 / span 30}
+  .lc-page .calc-in .lbl{margin:10px 0 5px;font-size:10.5px}
+  .lc-page .calc-in>.lbl:first-child,.lc-page .mv .lbl{margin-top:0}
+  .lc-page .mv .chips+.lbl{margin-top:14px}
+  .lc-page .calc-in .chips,.lc-page .mv .chips{gap:5px}
+  .lc-page .calc-in .chips button,.lc-page .mv .chips button{padding:5px 9px;font-size:12px}
+  .lc-page .calc-in .chips.cols button{gap:6px}
+  .lc-page .calc-in .chips.cols i{width:12px;height:12px}
+  .lc-page .calc-in .money{padding:2px 0}
+  .lc-page .calc-in .money input{font-size:22px}
+  .lc-page .calc-in .toggles{margin-top:10px;gap:8px}
+  .lc-page .calc-in .reb-toggle{padding:7px 10px;font-size:12.5px;gap:8px}
+  .lc-page .calc-in .row-lbl{margin-top:10px}
+  .lc-page .calc-in .row-lbl .lbl{margin:0 0 4px}
+  .lc-page .calc-in output{font-size:14px}
+  .lc-page .calc-in .hint{display:none}
+  .lc-page .calc-in .hint.rate-eir,.lc-page .calc-in #cDepCap:not([hidden]){display:block;margin-top:4px;font-size:11.5px;line-height:1.35}
+  .lc-page .calc-in .dep-box{padding:4px 10px}
+  .lc-page .calc-in .dep-box input{font-size:15px}
+  .lc-page .calc-in .step-btn{width:28px;height:28px;font-size:17px}
+  .lc-page .calc-in .row-lbl.dep-row+input,.lc-page .calc-in .row-lbl:has(.stepper)+input{margin-top:6px}
+  .lc-page .calc-in .ncd button{padding:6px 2px;font-size:13px}
+  .lc-page .calc-in .ncd button small{font-size:9.5px}
+  .lc-page .calc-out{padding:12px 18px 12px}
+  .lc-page .calc-out .kicker{font-size:10px}
+  .lc-page .calc-out .big{font-size:clamp(42px,3.6vw,54px);margin:2px 0 6px}
+  .lc-page .calc-out .big small{font-size:14px}
+  .lc-page .brk div{padding:3px 0;font-size:12px;line-height:1.25}
+  .lc-page .brk .sep{margin-top:5px}
+  .lc-page .calc-out .p-btn{margin-top:9px;min-height:38px;padding:7px 16px;font-size:14px}
+  .lc-page .calc-out .fine{margin-top:6px;font-size:10px;line-height:1.35}
+}
