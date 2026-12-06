@@ -98,3 +98,10 @@
 .lc-page .p-table td{white-space:normal;text-align:left}
 .lc-page .p-table th[scope=row]{width:34%;vertical-align:top}
 .lc-page .p-actions{margin-top:14px}
+
+/* Model (kiri) dan Varian (kanan) sebelah-menyebelah (sama seperti laman utama) */
+.lc-page .mv{display:grid;grid-template-columns:1.3fr 1fr;gap:0 18px;align-items:start}
+.lc-page .mv .chips{gap:6px}
+.lc-page .mv .chips button{padding:7px 10px;font-size:12.5px}
+.lc-page .mv .lbl{margin-top:0}
+@media (max-width:620px){.lc-page .mv{grid-template-columns:1fr}.lc-page .mv-col+.mv-col .lbl{margin-top:22px}}

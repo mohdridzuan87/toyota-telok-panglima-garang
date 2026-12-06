@@ -716,3 +716,10 @@ html body .top .nav a.nav-home{display:none}
 /* telefon mendatar: pil 2 baris supaya header maksimum 2 baris (Wan 6 Dis) */
 @media (max-height:500px) and (max-width:950px){.cb{display:inline}html body .top{gap:4px}html body .top .btn-mx{padding:0 7px;font-size:11px}html body .top .btn-mx[href*="maxcheck"],html body .top .btn-mx.btn-cmp,html body .top .btn-mx.btn-car{width:min-content;max-width:140px;white-space:normal;text-align:center;line-height:1.05}}
 @media (max-height:500px) and (max-width:950px){html body .top .btn-mx.btn-cmp:not(.btn-car){width:auto}}
+
+/* loan calculator: Model (kiri) dan Varian (kanan) sebelah-menyebelah supaya lebih padat (Wan 6 Dis) */
+.mv{display:grid;grid-template-columns:1.3fr 1fr;gap:0 18px;align-items:start}
+.mv .chips{gap:6px}
+.mv .chips button{padding:7px 10px;font-size:12.5px}
+.mv .lbl{margin-top:0}
+@media (max-width:620px){.mv{grid-template-columns:1fr}.mv-col+.mv-col .lbl{margin-top:22px}}
