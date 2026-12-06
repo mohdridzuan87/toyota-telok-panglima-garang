@@ -121,14 +121,15 @@
   .lc-page .lc-hero h1{font-size:23px;line-height:1.15;margin:0}
   .lc-page main section#calc{padding:8px 0 0}
   .lc-page .calc{margin-top:6px;grid-template-columns:minmax(0,1fr) 350px}
-  .lc-page .calc-in{display:grid;grid-template-columns:minmax(0,450px) minmax(0,1fr);column-gap:24px;align-content:start;padding:12px 18px 14px}
+  .lc-page .calc-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);column-gap:24px;align-content:start;padding:12px 18px 14px}
   .lc-page .calc-in>*{grid-column:2}
-  .lc-page .calc-in>.mv{grid-column:1;grid-row:1 / span 30}
+  .lc-page .calc-in{grid-template-rows:repeat(30,auto) minmax(0,1fr)}
+  .lc-page .calc-in>.mv{grid-column:1;grid-row:1 / span 31}
   .lc-page .calc-in .lbl{margin:10px 0 5px;font-size:10.5px}
   .lc-page .calc-in>.lbl:first-child,.lc-page .mv .lbl{margin-top:0}
   .lc-page .mv .chips+.lbl{margin-top:14px}
-  .lc-page .calc-in .chips,.lc-page .mv .chips{gap:5px}
-  .lc-page .calc-in .chips button,.lc-page .mv .chips button{padding:5px 9px;font-size:12px}
+  .lc-page .calc-in .chips,.lc-page .mv .chips{gap:4px 5px}
+  .lc-page .calc-in .chips button,.lc-page .mv .chips button{padding:4px 9px;font-size:12px}
   .lc-page .calc-in .chips.cols button{gap:6px}
   .lc-page .calc-in .chips.cols i{width:12px;height:12px}
   .lc-page .calc-in .money{padding:2px 0}
@@ -150,8 +151,22 @@
   .lc-page .calc-out .kicker{font-size:10px}
   .lc-page .calc-out .big{font-size:clamp(42px,3.6vw,54px);margin:2px 0 6px}
   .lc-page .calc-out .big small{font-size:14px}
-  .lc-page .brk div{padding:3px 0;font-size:12px;line-height:1.25}
+  .lc-page .brk div{padding:2px 0;font-size:12px;line-height:1.2}
   .lc-page .brk .sep{margin-top:5px}
-  .lc-page .calc-out .p-btn{margin-top:9px;min-height:38px;padding:7px 16px;font-size:14px}
+  .lc-page .calc-out .p-btn{margin-top:7px;min-height:36px;padding:6px 16px;font-size:14px}
   .lc-page .calc-out .fine{margin-top:6px;font-size:10px;line-height:1.35}
+}
+
+/* Gambar kereta ikut warna (Wan 6 Dis 2026): ruang kosong lajur kiri di desktop; disorok pada skrin kecil.
+   Gambar diletak absolute supaya TIDAK menambah tinggi kalkulator (kekal muat skrin tanpa skrol). */
+.lc-page .lc-car{display:none}
+@media (min-width:1240px){
+  .lc-page .mv{grid-template-rows:auto minmax(0,1fr)}
+  .lc-page .mv .lc-car{display:block;position:relative;grid-column:1 / -1;grid-row:2;align-self:stretch;margin:0;min-height:0;contain:size;border-radius:14px;background:radial-gradient(110% 90% at 50% 45%,#f1f1f3,#fff 72%);overflow:hidden;transition:opacity .2s}
+  .lc-page .mv .lc-car.tiny{visibility:hidden}
+  .lc-page .mv.side .mv-col:first-child{grid-column:1;grid-row:1}
+  .lc-page .mv.side .mv-col:last-of-type{grid-column:2;grid-row:1 / span 2}
+  .lc-page .mv.side .lc-car{grid-column:1;grid-row:2;margin-top:8px}
+  .lc-page .mv .lc-car img{position:absolute;left:8px;right:8px;top:14px;bottom:22px;width:calc(100% - 16px);height:calc(100% - 36px);object-fit:contain;opacity:0;transition:opacity .35s ease;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+  .lc-page .mv .lc-car figcaption{position:absolute;left:0;right:0;bottom:4px;font-size:11px;line-height:1.2;color:var(--mute);text-align:center}
 }

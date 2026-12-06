@@ -334,6 +334,7 @@ Insurans: masuk dalam loan (±${i})`,
   function calc() {
     const g = C.m.grades[C.g], col = g.cols[C.c];
     colourChips();
+    if (typeof carSync === "function") carSync(); // gambar kereta ikut warna (hanya /loan-calculator/, lihat scripts/loan-page.mjs)
     const price = +$("cPrice").value.replace(/[^\d]/g, "") || 0;
     const colP = col ? col.p || 0 : 0, reb = g.rebate || 0;
     $("cReb").disabled = !reb; $("cRebLbl").textContent = L.rebToggle(MONTH, rm(reb));

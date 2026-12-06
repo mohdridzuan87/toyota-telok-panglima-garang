@@ -13,7 +13,14 @@ function mainCalcHtml(lang) {
   const h = src.slice(a, b).replace(/\s*<\/div>\s*$/, ""); // buang penutup .wrap
   const o = (h.match(/<div[\s>]/g) || []).length, c = (h.match(/<\/div>/g) || []).length;
   if (o !== c) throw new Error(`loan-page: div tidak seimbang (${o}/${c})`);
-  return h.replace('class="btn btn-wa wide"', 'class="p-btn p-wa wide"');
+  let out = h.replace('class="btn btn-wa wide"', 'class="p-btn p-wa wide"');
+  // Gambar kereta yang berubah ikut warna: anak ketiga .mv (lajur kiri, bawah Warna); dipaparkan pada desktop sahaja (loan.css)
+  const s = out.indexOf('<div class="mv">');
+  if (s < 0) throw new Error("loan-page: .mv tidak dijumpai");
+  let d = 0, k = s;
+  for (const t of out.slice(s).matchAll(/<div[\s>]|<\/div>/g)) { d += t[0] === "</div>" ? -1 : 1; if (d === 0) { k = s + t.index; break; } }
+  const fig = '<figure class="lc-car"><img id="cCar" alt="" width="640" height="360" decoding="async"><figcaption id="cCarCap"></figcaption></figure>';
+  return out.slice(0, k) + fig + out.slice(k);
 }
 
 // loan-calc.js dijana daripada app.js (bahagian kalkulator sahaja) supaya rumus sentiasa sama dengan laman utama.
@@ -27,11 +34,37 @@ export function buildLoanCalcJs(appJs) {
   const fill = appJs.match(/^ *const fill = r => .*$/m);
   if (!fill) throw new Error("loan-page: fungsi fill tidak dijumpai");
   const calc = cut("/* ---------- KALKULATOR ---------- */", "/* ---------- PAUTAN DALAM");
+  const tintJs = cut("/* ---------- Warnakan gambar", "/* ---------- MODEL ----------"); // lum, lightestImg, tint
   return `/* DIJANA oleh scripts/seo.mjs daripada app.js (kalkulator penuh laman utama). Jangan sunting tangan. */
 (() => {
   ${head.trim()}
   ${fill[0].trim()}
   document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
+  ${tintJs.trim()}
+  // Gambar kereta ikut model/varian/warna (sama logik dengan renderModel() laman utama); laluan mutlak kerana halaman ini di /loan-calculator/
+  const carEl = document.getElementById("cCar"), carCap = document.getElementById("cCarCap");
+  let carTok = 0, carKey = "";
+  const carFig = carEl && carEl.parentNode;
+  const mvEl = document.querySelector(".calc .mv"), mvCol2 = mvEl && mvEl.querySelectorAll(".mv-col")[1];
+  // Lajur Varian/Warna tinggi (cth. Hilux 7 warna): gambar pindah ke bawah senarai Model (lajur kiri) supaya kalkulator tidak membesar
+  if (mvCol2 && window.ResizeObserver) new ResizeObserver(() => mvEl.classList.toggle("side", mvCol2.offsetHeight > 400)).observe(mvCol2);
+  if (carFig && window.ResizeObserver) new ResizeObserver(() => carFig.classList.toggle("tiny", carFig.clientHeight < 80)).observe(carFig); // ruang tak cukup (cth. Hilux banyak warna): sorok, jangan tolak kalkulator
+  function carSync() {
+    if (!carEl) return;
+    const m = C.m, g = m.grades[C.g], col = g.cols[C.c], key = m.id + "|" + C.g + "|" + C.c;
+    if (key === carKey) return;
+    carKey = key;
+    const tok = ++carTok, P = "/";
+    carEl.style.opacity = 0;
+    const show = src => { const pre = new Image(); pre.onload = () => { if (tok !== carTok) return; carEl.src = src; carEl.style.opacity = 1; }; pre.src = src; };
+    const base = col && !col.img ? lightestImg(g) : null;
+    if (col && col.img) show(P + col.img);
+    else if (base) tint(P + base.img, col.hex, base.hex).then(show, () => show(P + m.cut));
+    else show(P + m.cut);
+    const illus = base || (col && col.illus);
+    carEl.alt = "Toyota " + g.name + (col ? L.colourWord + col.n : "") + (illus ? " (" + L.illus + ")" : "");
+    if (carCap) carCap.textContent = "Toyota " + g.name + (col ? " · " + col.n : "") + (illus ? " · " + L.illus : "");
+  }
   ${calc.trim()}
   const want = byId(new URLSearchParams(location.search).get("model") || "");
   if (want && calcModels.includes(want)) calcSet(want.id);

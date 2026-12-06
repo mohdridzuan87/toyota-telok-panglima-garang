@@ -106,6 +106,54 @@ Insurans: masuk dalam loan (±${i})`,
   const MONTH = L.month(D.rebateMonth || "");
   const fill = r => r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min) * 100) + "%");
   document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
+  /* ---------- Warnakan gambar (untuk warna yang Toyota tiada gambar) ---------- */
+  const lum = h => { const n = parseInt(String(h || "#888").slice(1), 16); return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114; };
+  const lightestImg = g => g.cols.filter(c => c.img).sort((a, b) => lum(b.hex) - lum(a.hex))[0] || null;
+  const tintCache = new Map();
+  const tint = (src, hex, baseHex) => {
+    const key = src + "|" + hex;
+    // Warna sasaran lebih cerah daripada gambar asal (cth. putih dari kelabu): cerahkan dahulu sebelum diwarnakan
+    const lift = Math.min(2.4, Math.max(1, lum(hex) / Math.max(40, lum(baseHex))));
+    if (!tintCache.has(key)) tintCache.set(key, new Promise((ok, fail) => {
+      const im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = () => {
+        try {
+          const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+          const x = c.getContext("2d");
+          x.filter = `grayscale(1) brightness(${(1.08 * lift).toFixed(2)})`; x.drawImage(im, 0, 0); x.filter = "none";
+          x.globalCompositeOperation = "multiply"; x.fillStyle = hex; x.fillRect(0, 0, c.width, c.height);
+          x.globalCompositeOperation = "destination-in"; x.drawImage(im, 0, 0); // kekalkan latar lutsinar
+          ok(c.toDataURL("image/webp", 0.85));
+        } catch (e) { fail(e); }
+      };
+      im.onerror = fail; im.src = src;
+    }));
+    return tintCache.get(key);
+  };
+  // Gambar kereta ikut model/varian/warna (sama logik dengan renderModel() laman utama); laluan mutlak kerana halaman ini di /loan-calculator/
+  const carEl = document.getElementById("cCar"), carCap = document.getElementById("cCarCap");
+  let carTok = 0, carKey = "";
+  const carFig = carEl && carEl.parentNode;
+  const mvEl = document.querySelector(".calc .mv"), mvCol2 = mvEl && mvEl.querySelectorAll(".mv-col")[1];
+  // Lajur Varian/Warna tinggi (cth. Hilux 7 warna): gambar pindah ke bawah senarai Model (lajur kiri) supaya kalkulator tidak membesar
+  if (mvCol2 && window.ResizeObserver) new ResizeObserver(() => mvEl.classList.toggle("side", mvCol2.offsetHeight > 400)).observe(mvCol2);
+  if (carFig && window.ResizeObserver) new ResizeObserver(() => carFig.classList.toggle("tiny", carFig.clientHeight < 80)).observe(carFig); // ruang tak cukup (cth. Hilux banyak warna): sorok, jangan tolak kalkulator
+  function carSync() {
+    if (!carEl) return;
+    const m = C.m, g = m.grades[C.g], col = g.cols[C.c], key = m.id + "|" + C.g + "|" + C.c;
+    if (key === carKey) return;
+    carKey = key;
+    const tok = ++carTok, P = "/";
+    carEl.style.opacity = 0;
+    const show = src => { const pre = new Image(); pre.onload = () => { if (tok !== carTok) return; carEl.src = src; carEl.style.opacity = 1; }; pre.src = src; };
+    const base = col && !col.img ? lightestImg(g) : null;
+    if (col && col.img) show(P + col.img);
+    else if (base) tint(P + base.img, col.hex, base.hex).then(show, () => show(P + m.cut));
+    else show(P + m.cut);
+    const illus = base || (col && col.illus);
+    carEl.alt = "Toyota " + g.name + (col ? L.colourWord + col.n : "") + (illus ? " (" + L.illus + ")" : "");
+    if (carCap) carCap.textContent = "Toyota " + g.name + (col ? " · " + col.n : "") + (illus ? " · " + L.illus : "");
+  }
   /* ---------- KALKULATOR ---------- */
   // Anggaran insurans komprehensif, tarif Semenanjung (sama seperti Toyota Loan Calculator Wan):
   // asas ikut cc untuk RM1,000 pertama + RM26 setiap RM1,000 seterusnya, tolak NCD, +SST 8% + duti setem RM10, +20%
@@ -195,6 +243,7 @@ Insurans: masuk dalam loan (±${i})`,
   function calc() {
     const g = C.m.grades[C.g], col = g.cols[C.c];
     colourChips();
+    if (typeof carSync === "function") carSync(); // gambar kereta ikut warna (hanya /loan-calculator/, lihat scripts/loan-page.mjs)
     const price = +$("cPrice").value.replace(/[^\d]/g, "") || 0;
     const colP = col ? col.p || 0 : 0, reb = g.rebate || 0;
     $("cReb").disabled = !reb; $("cRebLbl").textContent = L.rebToggle(MONTH, rm(reb));
