@@ -29,6 +29,11 @@ function grab(html, name) {
 }
 
 const clean = s => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+// boot capacity: Toyota tulis "475", "460L", "Up to 306 L", atau "N/A" / "-" / "UMWT to advise" (= tiada maklumat)
+export const bootVal = s => {
+  const v = clean(s), m = v.match(/^(up to\s+)?(\d[\d,]*)\s*(l|liter|litre)?$/i);
+  return m ? (m[1] ? "Up to " : "") + m[2] + " L" : "";
+};
 
 async function main() {
   const res = await fetch(PAGE, { headers: UA });
@@ -42,13 +47,16 @@ async function main() {
   const groups = cmp.results.otherSpec.map(g => ({
     k: g.name, h: clean(g.header), rows: g.rowLabels.filter(r => r.type === "text").map(r => [r.name, clean(r.label)])
   }));
+  // Wan 7 Dis 2026: boot capacity dalam Ukuran (data Toyota ada, cuma baris tersorok)
+  const meas = groups.find(g => g.k === "measurements");
+  if (meas && !meas.rows.some(r => r[0] === "bootcapacity")) meas.rows.push(["bootcapacity", "Boot Capacity"]);
   const variants = [];
   for (const m of models) for (const v of m.variants || []) {
     const d = (v.details || [])[0]; if (!d) continue;
     const g = {};
     for (const grp of groups) {
       const src = d[grp.k] || {}, o = {};
-      for (const [key] of grp.rows) { const val = clean(src[key]); if (val && val !== "-") o[key] = val; }
+      for (const [key] of grp.rows) { const val = key === "bootcapacity" ? bootVal(src[key]) : clean(src[key]); if (val && val !== "-") o[key] = val; }
       if (Object.keys(o).length) g[grp.k] = o;
     }
     const sum = d.summary || {};
