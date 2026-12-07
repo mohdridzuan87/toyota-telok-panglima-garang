@@ -197,6 +197,30 @@
     document.body.appendChild(sp);
     document.body.appendChild(a);
 
+    // Halaman loan calculator, desktop (>=1240px): butang duduk dalam lajur input, tepat di bawah NCD (Wan 7 Dis 2026).
+    // Ia anak "slot" supaya ruangnya kekal bila diseret (jadi terapung/fixed); skrin lain kekal terapung kanan bawah pada <body>.
+    const host = document.querySelector(".lc-page .calc-in");
+    const slot = host ? host.appendChild(Object.assign(document.createElement("div"), { className: "wa-fab-slot" })) : null;
+    const mq = window.matchMedia("(min-width:1240px)");
+    // Kotak kalkulator dibesarkan dengan CSS zoom (loan-calc.js fitCalc) supaya muat skrin; zoom songsang pada butang menjaga saiz asal
+    // dan menjadikan kedudukan seretan (fixed) tepat dalam piksel skrin.
+    const effZoom = el => { let z = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) z *= parseFloat(getComputedStyle(e).zoom) || 1; return z; };
+    const fit = () => { const z = a.parentNode === document.body ? 1 : effZoom(a.parentNode); a.style.zoom = Math.abs(z - 1) > 0.001 ? (1 / z).toFixed(4) : ""; };
+    const settle = () => {
+      a.classList.remove("wa-fab-free");
+      a.style.left = a.style.top = a.style.right = a.style.bottom = "";
+      const want = slot && mq.matches ? slot : document.body;
+      if (a.parentNode !== want) want.appendChild(a);
+      fit();
+    };
+    settle();
+    if (slot) {
+      if (mq.addEventListener) mq.addEventListener("change", settle); else mq.addListener(settle);
+      // fitCalc (loan-calc.js) tukar zoom bila saiz tetingkap berubah / halaman siap dimuat: kira semula selepas ia selesai
+      const refit = () => requestAnimationFrame(() => { fit(); if (a.style.left) place(parseFloat(a.style.left) || 0, parseFloat(a.style.top) || 0); });
+      window.addEventListener("resize", refit); window.addEventListener("load", refit);
+    }
+
     // Boleh diseret ke mana-mana dalam halaman. Kedudukan TIDAK disimpan: bila bertukar halaman (atau kembali dari cache), ia balik ke kanan bawah.
     // Klik biasa (gerak <6px) tetap buka WhatsApp; selepas diseret, klik itu dibatalkan.
     a.draggable = false;
@@ -219,7 +243,7 @@
       const dx = e.clientX - sx, dy = e.clientY - sy;
       if (!moved) {
         if (Math.hypot(dx, dy) < 6) return;
-        moved = true; a.classList.add("wa-fab-drag");
+        moved = true; a.classList.add("wa-fab-drag", "wa-fab-free");
         a.style.right = "auto"; a.style.bottom = "auto";
       }
       place(ox + dx, oy + dy);
@@ -236,8 +260,8 @@
     a.addEventListener("click", e => { if (swallow) { e.preventDefault(); e.stopPropagation(); } }, true);
     // Kekalkan dalam skrin bila saiz tetingkap/orientasi berubah (hanya jika sudah diseret)
     window.addEventListener("resize", () => { if (a.style.left) place(parseFloat(a.style.left) || 0, parseFloat(a.style.top) || 0); });
-    // Kembali dari cache pelayar (butang Back): tetapkan semula ke kanan bawah
-    window.addEventListener("pageshow", e => { if (e.persisted) { a.style.left = a.style.top = a.style.right = a.style.bottom = ""; } });
+    // Kembali dari cache pelayar (butang Back): tetapkan semula ke kedudukan asal (kanan bawah, atau slot loan calculator)
+    window.addEventListener("pageshow", e => { if (e.persisted) settle(); });
   };
   document.body ? add() : document.addEventListener("DOMContentLoaded", add);
 })();

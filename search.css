@@ -73,6 +73,12 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
 .wa-fab:focus-visible{outline:3px solid #0b6b32;outline-offset:3px}
 @media (max-width:420px){.wa-fab{gap:6px;padding:9px 13px 9px 10px;font-size:11px}.wa-fab svg{width:18px;height:18px}}
 .wa-fab-space{height:61px;height:calc(61px + env(safe-area-inset-bottom))}
+/* Loan calculator desktop: butang duduk dalam lajur input di bawah NCD (slot disisip search.js); diseret = .wa-fab-free (fixed, ruang slot kekal) */
+.wa-fab-slot{display:none}
+@media (min-width:1240px){
+  .lc-page .calc-in>.wa-fab-slot{display:block;grid-column:2;min-height:42px;margin-top:12px;pointer-events:none}
+  .wa-fab-slot .wa-fab:not(.wa-fab-free){position:static!important;pointer-events:auto}
+}
 @media print{.wa-fab,.wa-fab-space{display:none}}
 
 /* Butang WhatsApp di header: 30% lebih kecil pada pelayar desktop (>=981px; telefon/tablet kekal). Ikut ukuran asal: laman utama 17px/11px 22px, halaman dalam 13px/9px 16px. */
