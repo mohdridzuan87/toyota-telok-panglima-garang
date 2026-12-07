@@ -164,7 +164,7 @@ const S = {
 };
 
 export const carCompareText = lang => S[lang].link;
-export const carNavText = lang => (lang === "ms" ? "Banding Kereta" : "Compare Cars");
+export const carNavText = lang => (lang === "ms" ? "Perbandingan Kereta" : "Compare Cars");
 
 export function carComparePage(lang, ctx, h) {
   const { shell, esc, crumbs, home, navHome, css, listUrl, loanUrl, svcUrl, fmtDate } = h;
