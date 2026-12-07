@@ -6,7 +6,21 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   gtag("js", new Date());
-  gtag("config", ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const cfg = { allow_google_signals: false, allow_ad_personalization_signals: false };
+  // Pelawat dari app TikTok (Wan 8 Dec 2026): TikTok sekat pautan redirect (wanjasni.my/tt), jadi bio guna wanjasni.my biasa.
+  // Browser dalam app TikTok ada tanda dalam user agent; pada halaman pertama lawatan, tanda sumber "tiktok" ditambah
+  // pada laporan Google sahaja (alamat dalam browser tak berubah, tiada redirect).
+  try {
+    const q = new URLSearchParams(location.search);
+    const ref = document.referrer ? new URL(document.referrer).hostname : "";
+    const landing = ref !== location.hostname;
+    const tt = /musical_ly|BytedanceWebview|trill_|\bTikTok\b/i.test(navigator.userAgent) || /(^|\.)tiktok\.com$/.test(ref);
+    if (tt && landing && !q.has("utm_source")) {
+      q.set("utm_source", "tiktok"); q.set("utm_medium", /(^|\.)tiktok\.com$/.test(ref) ? "referral" : "in_app");
+      cfg.page_location = location.origin + location.pathname + "?" + q + location.hash;
+    }
+  } catch (e) { /* abaikan: lawatan tetap dikira */ }
+  gtag("config", ID, cfg);
   const s = document.createElement("script");
   s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
   document.head.appendChild(s);

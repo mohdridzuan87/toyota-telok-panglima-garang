@@ -209,7 +209,7 @@ ${MARK}
 <link rel="manifest" href="/manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css?v=${v}">
-${SEARCH_HEAD}<script src="/analytics.js?v=1" defer></script>
+${SEARCH_HEAD}<script src="/analytics.js?v=2" defer></script>
 <script src="/open-app.js?v=1" defer></script>
 ${head}${jsonld.map(ld).join("\n")}
 </head>
@@ -502,7 +502,7 @@ ${oldLinks}<script>(function(){var l=new URLSearchParams(location.search).get("l
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css?v=${ctx.v}">
 ${SEARCH_HEAD}<link rel="stylesheet" href="/maxcheck.css?v=${stamp("maxcheck.css")}">
-${kind === "mx" ? `<link rel="stylesheet" href="/service.css?v=${stamp("service.css")}">\n` : ""}<script src="/analytics.js?v=1" defer></script>
+${kind === "mx" ? `<link rel="stylesheet" href="/service.css?v=${stamp("service.css")}">\n` : ""}<script src="/analytics.js?v=2" defer></script>
 <script src="/open-app.js?v=1" defer></script>
 ${ld(crumbs([["Home", "/en/"], [C.crumb, path_]]))}
 </head>
