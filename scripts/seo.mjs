@@ -12,6 +12,7 @@ import { compareUrl, compareText, comparePage } from "./service-compare-page.mjs
 import { carCompareUrl, carNavText, carComparePage, carCompareData } from "./car-compare-page.mjs";
 import { serviceCostPage, serviceCostUrl, serviceCostText, serviceCompareData } from "./service-hub.mjs";
 import { servicePage, serviceUrl, serviceHubUrl, serviceHubText, serviceLinkText, serviceNote } from "./service-pages.mjs";
+import { recordHistory, historyEvents, historyPage, historyUrl, historyText, updatesPage, updatesUrl } from "./history.mjs";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -20,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const HOME = "https://wanjasni.my";
 const WA = "https://wa.me/60163313607";
 const TIKTOK = "https://www.tiktok.com/@wan.jasni";
+let HIST = null; // data/history.json (diisi dalam buildSeo)
 const MARK = "<!-- Dijana oleh scripts/seo.mjs — jangan sunting tangan -->";
 // Andaian ansuran = nilai lalai kalkulator laman
 const DEP = 10, YEARS = 9, RATE = 2.3; // Wan: kekal 10%. Mesti sama dengan app.js (est) & nilai lalai slider #cDep
@@ -341,6 +343,7 @@ ${switchBar(lang)}
   <h1>${T.h1(esc(n), ctx.year)}</h1>
   <p class="p-upd-under"><span class="p-upd">${T.updated(ctx.date[lang])}</span></p>
   <p class="p-lead">${T.lead(esc(n), from, to, m.grades.length, ctx.date[lang])}${maxReb ? (CHOICE[m.id] ? T.choiceLead(ctx.month[lang], choiceR(CHOICE[m.id])) : T.rebLead(ctx.month[lang], maxReb)) : T.noRebLead(ctx.month[lang])}${van ? "" : T.fromMonthly(rm(monthly(cheapest)))}</p>
+  <p class="p-hist"><a href="${historyUrl(lang, m.id)}">${historyText(lang, esc(n))}</a></p>
   ${colView || `<img class="p-car" src="/${esc(m.cut)}" alt="Toyota ${esc(n)} ${ctx.year}" width="720" height="300" fetchpriority="high">`}
 </section>
 <section>
@@ -658,6 +661,10 @@ Price facts (data checked ${ctx.date.en}):
 ## Toyota Sales Advisor by area (travel time to the showroom measured on Google Maps)
 ${AREAS.map(a => `- [Toyota Sales Advisor ${a.name}](${HOME}${areaUrl("en", a.id)}): ${a.km} km, about ${a.min} minutes to the showroom (Bahasa Malaysia: ${HOME}${areaUrl("ms", a.id)})`).join("\n")}
 
+## Toyota price history and change log (updated automatically)
+- [Toyota price & rebate change log, newest first](${HOME}${updatesUrl("en")}) (Bahasa Malaysia: ${HOME}${updatesUrl("ms")})
+${D.models.map(m => `- [Toyota ${m.name} price & rebate history](${HOME}${historyUrl("en", m.id)}) (Bahasa Malaysia: ${HOME}${historyUrl("ms", m.id)})`).join("\n")}
+
 ## Toyota car buying FAQ (loan, deposit, price, promotions)
 - [Toyota car buying FAQ](${HOME}/en/faq/) (Bahasa Malaysia: ${HOME}/faq/)
 
@@ -683,6 +690,7 @@ function sitemap(D, lastmod) {
   for (const a of AREAS) rows.push(pair(areaUrl("ms", a.id), areaUrl("en", a.id)));
   if (Object.keys(SERVICE).length) rows.push(pair(serviceCostUrl("ms"), serviceCostUrl("en")), pair(compareUrl("ms"), compareUrl("en")));
   if (FEAT) rows.push(pair(carCompareUrl("ms"), carCompareUrl("en")));
+  if (HIST) { rows.push(pair(updatesUrl("ms"), updatesUrl("en"))); for (const m of D.models) rows.push(pair(historyUrl("ms", m.id), historyUrl("en", m.id))); }
   if (REBATE) rows.push(pair(rebateUrl("ms"), rebateUrl("en")).replace(/<lastmod>[^<]*/g, "<lastmod>" + REBATE.checkedAt));
   for (const [id, m] of Object.entries(SERVICE)) rows.push(pair(serviceUrl("ms", id), serviceUrl("en", id)).replace(/<lastmod>[^<]*/g, "<lastmod>" + m.checkedAt));
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -830,6 +838,14 @@ export function buildSeo(root, data) {
       shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("loan.css"), listUrl: urlOf(lang), loanUrl: loanUrl(lang), rebateUrl: REBATE ? rebateUrl(lang) : "", svcUrl: serviceCostUrl(lang), fmtDate: () => ctx.date.en
     })); pages++;
   }
+  // Sejarah harga & rebate + kemas kini (Wan 7 Dec 2026): semua auto daripada data.js
+  HIST = recordHistory(root, D);
+  { const ev = historyEvents(HIST);
+    for (const lang of ["ms", "en"]) {
+      const T = TXT[lang], hh = { shell, esc, waBtn, crumbs, home: T.home, navHome: T.navHome, css: stampOf("rebate.css"), priceUrl: id => urlOf(lang, id) };
+      for (const m of D.models) { write(historyUrl(lang, m.id).slice(1) + "index.html", historyPage(lang, D, m, HIST, ev, ctx, hh)); pages++; }
+      write(updatesUrl(lang).slice(1) + "index.html", updatesPage(lang, D, HIST, ev, ctx, hh)); pages++;
+    } }
   const found = buildSearch(root, { models: D.models }); // selepas semua halaman siap ditulis
   write("llms.txt", llmsTxt(D, ctx));
   write("sitemap.xml", sitemap(D, D.updatedAt || D.checkedAt));

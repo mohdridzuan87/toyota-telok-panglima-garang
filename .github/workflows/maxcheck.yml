@@ -48,7 +48,7 @@ jobs:
       - name: Commit jika berubah
         id: commit
         run: |
-          git add -A img/side maxcheck pricelist brochure en harga rebate service data/service.json llms.txt sitemap.xml index.html search-index.json loan-calculator loan-calc.js banding-service service-compare-data.js faq toyota-banting toyota-jenjarom toyota-klang toyota-shah-alam toyota-sijangkang
+          git add -A img/side maxcheck pricelist brochure en harga rebate service data/service.json llms.txt sitemap.xml index.html search-index.json loan-calculator loan-calc.js banding-service service-compare-data.js faq toyota-banting toyota-jenjarom toyota-klang toyota-shah-alam toyota-sijangkang kemas-kini data/history.json
           if git diff --cached --quiet; then echo "Tiada perubahan"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

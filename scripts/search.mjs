@@ -114,6 +114,16 @@ export function buildSearch(root, { models = [] } = {}) {
     const h = clean(read(rel));
     if (h) add(l, "rebate", u, first(h, /<h1\b[^>]*>([\s\S]*?)<\/h1>/), metaDesc(h), phrases(h), "rebate rebat promosi promo promotion diskaun discount offer tawaran bulan month");
   }
+  // 4a) sejarah harga, kemas kini (scripts/history.mjs)
+  const HX = "sejarah history harga price naik turun perubahan change rebate bulan month rekod record kemas kini update";
+  for (const [l, dir, sub] of [["bm", "harga", "sejarah"], ["en", "en/price", "history"]]) for (const id of dirs(dir)) {
+    const h = clean(read(`${dir}/${id}/${sub}/index.html`));
+    if (h) add(l, "price", `/${dir}/${id}/${sub}/`, first(h, /<h1\b[^>]*>([\s\S]*?)<\/h1>/), metaDesc(h), phrases(h), HX);
+  }
+  for (const [l, rel, u, extra] of [["bm", "kemas-kini/index.html", "/kemas-kini/", HX], ["en", "en/updates/index.html", "/en/updates/", HX]]) {
+    const h = clean(read(rel));
+    if (h) add(l, "price", u, first(h, /<h1\b[^>]*>([\s\S]*?)<\/h1>/), metaDesc(h), phrases(h), extra);
+  }
   // 4b) loan calculator + halaman kawasan + hab service
   for (const [l, rel, u, kind, extra] of [
     ["bm", "loan-calculator/index.html", "/loan-calculator/", "loan", "loan calculator kalkulator kira ansuran bulanan instalment monthly payment deposit flat rate kadar eir faedah interest tempoh tahun 9 hutang pinjaman bank"],

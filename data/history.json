@@ -1,0 +1,2425 @@
+{
+ "note": "Harga OTR (Individual Private, Semenanjung Malaysia, termasuk SST, tanpa insurans) dan rebate setiap varian Toyota, direkod oleh wanjasni.my daripada laman Toyota Malaysia. g = { 'model|varian': [harga OTR RM, rebate RM] }. Snapshot baharu hanya bila ada perubahan.",
+ "checkedAt": "2026-12-07",
+ "names": {
+  "gr-supra": "GR Supra",
+  "gr86": "GR86",
+  "gr-yaris": "GR Yaris",
+  "corolla-cross": "Corolla Cross",
+  "hilux": "Hilux",
+  "corolla": "Corolla",
+  "camry": "Camry",
+  "zenix": "Innova Zenix",
+  "fortuner": "Fortuner",
+  "harrier": "Harrier",
+  "vios": "Vios",
+  "yaris": "Yaris",
+  "veloz": "Veloz",
+  "alphard": "Alphard",
+  "vellfire": "Vellfire",
+  "hiace": "Hiace",
+  "hiace-slwb": "Hiace SLWB",
+  "gr-corolla": "GR Corolla",
+  "bz4x": "bZ4X",
+  "urban-cruiser": "Urban Cruiser",
+  "yaris-cross": "Yaris Cross"
+ },
+ "snapshots": [
+  {
+   "d": "2026-01-04",
+   "month": "January 2026",
+   "g": {
+    "gr-supra|GR Supra M/T": [
+     698000,
+     0
+    ],
+    "gr-supra|GR Supra A/T": [
+     708000,
+     0
+    ],
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-yaris|GR Yaris": [
+     315600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     5000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     5000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     5000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     3000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     0
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     0
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     0
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     0
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     0
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     0
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     0
+    ],
+    "harrier|Harrier 2.0 Luxury SE": [
+     277000,
+     0
+    ],
+    "harrier|Harrier 2.0 Luxury": [
+     274000,
+     0
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     5000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     5000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     7500
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     7500
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     123000,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-01-04 / 2026-01-04"
+  },
+  {
+   "d": "2026-02-19",
+   "month": "February 2026",
+   "g": {
+    "gr-supra|GR Supra M/T": [
+     698000,
+     0
+    ],
+    "gr-supra|GR Supra A/T": [
+     708000,
+     0
+    ],
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     5000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     4000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     5000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     3000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     0
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     0
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     0
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     0
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     5000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     5000
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     0
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     0
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     0
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     0
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     0
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     0
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     0
+    ],
+    "harrier|Harrier 2.0 Luxury SE": [
+     277000,
+     0
+    ],
+    "harrier|Harrier 2.0 Luxury": [
+     274000,
+     0
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     7500
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     7500
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     123000,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-02-18 / 2026-02-19"
+  },
+  {
+   "d": "2026-04-02",
+   "month": "March 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     5000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     5000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     4000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     5000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     5000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     5000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     3000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     0
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     0
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     5000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     5000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     5000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     5000
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     0
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     0
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     0
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     0
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     0
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     0
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     0
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     7500
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     7500
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     123000,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-04-02 / 2026-04-02"
+  },
+  {
+   "d": "2026-04-24",
+   "month": "April 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     7000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     7000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     7000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     6000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     6000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     6000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     6000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     6000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     3500
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     7000
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     7000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     5000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     7000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     5000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     5000
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     8000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     8000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     7000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     7000
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     6000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     6000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     6000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     8500
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     8500
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     123000,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-04-24 / 2026-04-24"
+  },
+  {
+   "d": "2026-06-02",
+   "month": "May 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     9000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     9000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     9000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     7000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     7000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     7000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     7000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     7000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     4000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     7000
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     7000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     9000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     9000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     9000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     9000
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     0
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     0
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     8000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     8000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     7000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     7000
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     6000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     6000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     6000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     10500
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     10500
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-06-02 / 2026-06-02"
+  },
+  {
+   "d": "2026-07-26",
+   "month": "July 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     11000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     11000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     11000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     12000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     12000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     8000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     9000
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     9000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     11000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     11000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     11000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     11000
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     10000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     9000
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     9000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     9000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     9000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     11500,
+     9000
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     11500,
+     9000
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     3000
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-07-16 / 2026-07-26"
+  },
+  {
+   "d": "2026-08-02",
+   "month": "August 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     11000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     11000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     11000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     12000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     12000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     8000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     9000
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     9000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     11000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     11000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     11000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     11000
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     10000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     9000
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     9000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     9000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     9000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     11500,
+     9000
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     11500,
+     9000
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     3000
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-08-02 / 2026-08-02"
+  },
+  {
+   "d": "2026-09-14",
+   "month": "September 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     11000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     11000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     11000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     12000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     12000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     12000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     8000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     15000
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     15000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     11000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     11000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     11000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     11000
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     10000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     18000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     9000
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     9000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     9000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     9000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     11500
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     11500
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     3000
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-09-14 / 2026-09-14"
+  },
+  {
+   "d": "2026-10-02",
+   "month": "October 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     13000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     14000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     14000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     9000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     18000
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     18000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     12000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     14000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     12000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     12000
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     12000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     20000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     11000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     10000
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     11000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     11000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     11000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     14500
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     14500
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     3000
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-10-02 / 2026-10-02"
+  },
+  {
+   "d": "2026-11-06",
+   "month": "November 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     13000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     14000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     14000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     9000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     18000
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     18000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     12000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     14000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     12000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     12000
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     12000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     20000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     11000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     10000
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     11000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     11000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     11000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     91600,
+     14500
+    ],
+    "yaris|Yaris 1.5E AT": [
+     88000,
+     14500
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     3000
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-11-06 / 2026-11-06"
+  },
+  {
+   "d": "2026-11-17",
+   "month": "November 2026",
+   "g": {
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     13000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     14000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     14000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     9000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     18000
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     18000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     12000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     14000
+    ],
+    "vios|Vios 1.5E AT": [
+     90600,
+     12000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     12000
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     12000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     20000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     11000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     10000
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     11000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     11000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     11000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     96400,
+     0
+    ],
+    "yaris|Yaris 1.5E AT": [
+     90400,
+     0
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     3000
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ]
+   },
+   "src": "arkib 2026-11-17 / 2026-11-17"
+  },
+  {
+   "d": "2026-11-30",
+   "month": "November 2026",
+   "g": {
+    "vios|Vios 1.5E AT": [
+     90600,
+     12000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     12000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     14000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     12000
+    ],
+    "yaris|Yaris 1.5E AT": [
+     90400,
+     0
+    ],
+    "yaris|Yaris 1.5G AT": [
+     96400,
+     0
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     18000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     18000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     13000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     20000
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     12000
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     5000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     11000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     11000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     11000
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     11000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     9000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     14000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     14000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ]
+   }
+  },
+  {
+   "d": "2026-12-01",
+   "month": "December 2026",
+   "g": {
+    "vios|Vios 1.5E AT": [
+     90600,
+     12000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     12000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     14000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     12000
+    ],
+    "yaris|Yaris 1.5E AT": [
+     90400,
+     7500,
+     5000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     96400,
+     7500,
+     5000
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     18000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     18000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     13000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     20000
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     12000
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     5000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     11000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     11000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     11000
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     11000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     9000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     14000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     14000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     0
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     0
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ]
+   }
+  },
+  {
+   "d": "2026-12-02",
+   "month": "December 2026",
+   "g": {
+    "vios|Vios 1.5E AT": [
+     90600,
+     12000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     12000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     14000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     12000
+    ],
+    "yaris|Yaris 1.5E AT": [
+     90400,
+     7500,
+     5000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     96400,
+     7500,
+     5000
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     18000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     18000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     13000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     20000
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     12000
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     5000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     11000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     11000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     11000
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     11000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     9000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     14000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     14000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     80000
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     40000
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ]
+   }
+  }
+ ],
+ "liveFrom": "2026-11-24"
+}
