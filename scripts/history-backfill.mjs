@@ -10,11 +10,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promoMonth } from "./promo-month.mjs";
 import { promoOverride } from "./promo-override.mjs";
-import { seedFromGit } from "./history.mjs";
+import { seedFromGit, prependSnaps } from "./history.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = process.env.WB_CACHE || path.join(ROOT, "..", "wayback-cache"); // HTML arkib (di luar repo)
-const FROM = "202601", TO = "20261123"; // selepas ini guna sejarah git laman
+// Wan 8 Dec 2026: tambah 2025 -> WB_FROM=202501 WB_TO=20251231 node scripts/history-backfill.mjs --prepend
+//   (--prepend: snapshot disambung di DEPAN data/history.json sedia ada, varian semasa sahaja; tiada benih semula)
+const FROM = process.env.WB_FROM || "202601", TO = process.env.WB_TO || "20261123"; // selepas ini guna sejarah git laman
 const PL = "www.toyota.com.my/en/price-and-model-tools/price-list.html", PR = "www.toyota.com.my/en/promotions/monthly-promo.html";
 const UA = { headers: { "User-Agent": "Mozilla/5.0 (wanjasni price history backfill)" } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -113,4 +115,4 @@ for (const D of Ds) {
   if (D.checkedAt === "2026-08-02" && D.rebateMonth === "July 2026") D.rebateMonth = "August 2026";
   if (["2026-07-26", "2026-08-02"].includes(D.checkedAt)) for (const m of D.models) if (m.id === "yaris") for (const g of m.grades) if (g.rebate === 11500) { g.rebate = 9000; g.gift = 2500; }
 }
-seedFromGit(ROOT, Ds);
+if (process.argv.includes("--prepend")) prependSnaps(ROOT, Ds); else seedFromGit(ROOT, Ds);

@@ -298,6 +298,27 @@ export function updatesPage(lang, D, H, ev, ctx, h) {
   });
 }
 
+// Sambung snapshot lebih awal (arkib, cth. 2025) di DEPAN data/history.json sedia ada (Wan 8 Dec 2026).
+// Hanya varian yang sama dengan rekod sedia ada; varian lain (nama/model berbeza) diabaikan atas arahan Wan.
+export function prependSnaps(root, Ds) {
+  const f = path.join(root, HIST_FILE), H = JSON.parse(readFileSync(f, "utf8")), first = H.snapshots[0];
+  // varian yang sudah ada dalam rekod (bukan senarai hari ini sahaja) supaya varian lama tak dilabel "baru" pada Jan 2026
+  const keep = new Set(H.snapshots.flatMap(x => Object.keys(x.g))), T = emptyH();
+  for (const D of Ds) if ((D.checkedAt || D.updatedAt) < first.d) addSnap(T, D);
+  const pre = [];
+  for (const s of T.snapshots) {
+    const g = {}; for (const k in s.g) if (keep.has(k)) g[k] = s.g[k];
+    if (!Object.keys(g).length) continue;
+    const last = pre[pre.length - 1];
+    if (last && keyEq(last.g, g) && last.month === s.month) continue; // sama selepas ditapis
+    pre.push({ ...s, g });
+  }
+  H.snapshots = [...pre, ...H.snapshots];
+  writeFileSync(f, JSON.stringify(H, null, 1) + "\n");
+  console.log(`Ditambah di depan: ${pre.length} snapshot (${pre.map(s => s.d + " " + s.month + " " + Object.keys(s.g).length + " varian").join(", ")})`);
+  return H;
+}
+
 // Benih: bina sejarah daripada semua versi data.js dalam git (versi tanpa rebateMonth dilangkau)
 // pre = snapshot lebih awal (arkib Wayback, sudah tersusun ikut tarikh) yang didahulukan
 export function seedFromGit(root, pre = []) {
