@@ -102,6 +102,11 @@
       body.appendChild(tr);
     }
     // Baris tajuk bahagian (Dimensions, In-vehicle features...) ulang nama model + varian di setiap lajur supaya senang tahu kereta mana (Wan 6 Dis 2026)
+    // Tajuk besar "Car Features": satu sel penuh, di tengah, tanpa nama model (supaya tak berganda dengan bahagian Engine) (Wan 7 Dis 2026)
+    function banner(text) {
+      var tr = el("tr", "cc-sec cc-feat cc-r"), th = el("th", "", text); th.scope = "colgroup"; th.colSpan = cars.length + 1; tr.appendChild(th);
+      body.appendChild(tr);
+    }
     function section(text) {
       var tr = el("tr", "cc-sec cc-r"), th = el("th", "", text); th.scope = "row"; tr.appendChild(th);
       cars.forEach(function (x) { var td = el("td", "cc-sec-car"); td.appendChild(el("span", "cc-sn", x.c.m)); td.appendChild(el("span", "cc-sv", x.c.v)); tr.appendChild(td); });
@@ -117,7 +122,7 @@
     }), "sc-total");
     row(L.service, cars.map(function (x) { return x.c.sv == null ? [L.noSvc, "cc-na"] : [rm(x.c.sv), many && svs.length > 1 && x.c.sv === minSv ? "sc-low" : ""]; }), "sc-total");
     // ciri kereta (data banding model Toyota Malaysia), ikut kumpulan dan urutan Toyota
-    section(L.features);
+    banner(L.features);
     D.g.forEach(function (g) {
       var rows = g.r.filter(function (r) { return cars.some(function (x) { return x.c.f[g.k] && x.c.f[g.k][r[0]]; }); });
       if (!rows.length) return;
