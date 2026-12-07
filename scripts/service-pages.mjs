@@ -171,6 +171,18 @@ ${totals}
 ${extrasBlock(T, name, v, esc, false)}`;
 }
 
+// Tajuk & description khas ikut carian sebenar Search Console (Wan, 8 Dec 2026):
+// /en/service/prius/ keluar untuk "toyota prius maintenance cost" (kedudukan 7.4, 137 impresi, 0 klik).
+// Harga & km dikira automatik dari data Maxcheck, jadi kekal tepat bila jadual Toyota berubah.
+const SEO_OVERRIDE = {
+  en: {
+    prius: {
+      title: (n, y, lo, hi) => `Toyota ${n} Maintenance Cost Malaysia ${y}: ${lo} to ${hi} | Wan Jasni`,
+      desc: (n, code, lo, hi, k0, k1, date) => `How much is Toyota ${n} maintenance in Malaysia? ${code} service costs ${lo} to ${hi} per visit, from ${k0} to ${k1}. Toyota Maxcheck prices, checked ${date}.`
+    }
+  }
+};
+
 export const serviceNote = lang => ({ h: S[lang].noteH, p: S[lang].note });
 const noteBox = T => `<aside class="sv-note" role="note"><b>${T.noteH}</b><p>${T.note}</p></aside>`;
 
@@ -178,7 +190,7 @@ export function servicePage(lang, id, m, ctx, helpers) {
   const { shell, esc, crumbs, home, navHome, effective, fmtDate, stale, related, css, assets } = helpers;
   const T = S[lang], n = [m.name.replace(/^Toyota\s+/i, ""), ...(m.also || [])].join(" & "), date = fmtDate(m.checkedAt);
   const first = m.variants.find(v => v.ok);
-  let lead = T.leadImg(esc(n)), desc = T.descImg(n, date), faq = [];
+  let lead = T.leadImg(esc(n)), desc = T.descImg(n, date), faq = [], titleOv = null;
   if (first) {
     const prices = first.packages.map(priceOf), lo = money(Math.min(...prices)), hi = money(Math.max(...prices));
     const eff = effective(first.effective), hasPk = first.packages[0].price != null;
@@ -190,6 +202,8 @@ export function servicePage(lang, id, m, ctx, helpers) {
     if (!hasPk) desc = desc.replace(/package price|Package Price/, "Total Ala Carte Price");
     const allKm = m.variants.filter(v => v.ok).flatMap(v => mileageRows(v).map(r => r.k));
     desc = desc.replace("1,000km sampai 200,000km", `${km(Math.min(...allKm))} sampai ${km(Math.max(...allKm))}`).replace("1,000km to 200,000km", `${km(Math.min(...allKm))} to ${km(Math.max(...allKm))}`);
+    const ov = SEO_OVERRIDE[lang] && SEO_OVERRIDE[lang][id];
+    if (ov) { titleOv = ov.title(n, ctx.year, lo, hi); desc = ov.desc(n, first.code || n, lo, hi, km(Math.min(...allKm)), km(Math.max(...allKm)), date); }
     const rows = mileageRows(first);
     let pick = [10000, 20000, 40000, 80000, 100000].map(k => rows.find(r => r.k === k)).filter(Boolean);
     if (!pick.length) pick = rows.slice(0, 4);
@@ -258,7 +272,7 @@ if(location.hash==="#jadual")addEventListener("load",function(){setTimeout(funct
 `;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return shell(lang, {
-    title: T.title(n, ctx.year), desc, body, scripts, bodyClass: "sv-page", cur: "mx", foot: T.foot(date),
+    title: titleOv || T.title(n, ctx.year), desc, body, scripts, bodyClass: "sv-page", cur: "mx", foot: T.foot(date),
     paths: { ms: serviceUrl("ms", id), en: serviceUrl("en", id) }, head: `<link rel="stylesheet" href="/maxcheck.css?v=${assets.mxCss}">\n<link rel="stylesheet" href="/service.css?v=${css}">\n`,
     jsonld: [crumbs([[navHome, home], [T.hubCrumb, serviceHubUrl(lang)], [n, serviceUrl(lang, id)]]), ...(faq.length ? [faqLd] : [])], date, waMsg: helpers.waMsg, v: ctx.v
   });
