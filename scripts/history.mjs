@@ -68,6 +68,8 @@ export function historyEvents(H) {
 
 // rebate terakhir setiap bulan promo: { "November 2026": g, ... }
 // tajuk lajur bulan: bulan ringkas (Feb) di atas, tahun di bawah, di tengah (Wan 8 Dec 2026)
+// nama varian: "GR Sport" di baris bawah supaya lajur tak terlalu tinggi (Wan 8 Dec 2026)
+const vname = (esc, s) => esc(s).replace(/ (GR Sport)$/, "<br>$1");
 const monthHead = k => { const [mo, y] = String(k).split(" "); return `<span class="mh"><b>${mo.slice(0, 3)}</b><small>${y || ""}</small></span>`; };
 const byMonth = H => { const o = new Map(); for (const s of H.snapshots) if (s.month) o.set(s.month, s.g); return o; };
 // tarikh harga OTR varian k mula sama dengan harga semasa
@@ -208,9 +210,9 @@ export function historyPage(lang, D, m, H, ev, ctx, h) {
   const hasGift = !!gg || S.some(x => keys.some(k => x.g[k] && x.g[k][2] != null));
   const since = keys.map(k => priceSince(H, k)).sort().pop(); // tarikh terbaru mana-mana varian berubah
   const summary = (pEv ? L.sumPrice(n, pEv) : L.sumSame(n, m.grades.length, lo, hi, since === S[0].d ? L.recStart(start) : fmtD(since))) + (gg ? L.sumGift(mo, (gg.rebate || 0) + gg.gift, gg.rebate || 0, gn, gg.gift) : L.sumReb(mo, maxReb ? rm(maxReb) : "")) + (rEv ? L.sumRebEv(rEv) : "") + L.sumChk(date);
-  const nowRows = m.grades.map((g, i) => `<tr><th scope="row">${esc(g.name)}</th><td>${rm(g.price)}</td><td>${g.gift ? `${L.giftTxt(g.rebate || 0, gn, g.gift)}<br><small>(${L.valTxt((g.rebate || 0) + g.gift)})</small>` : g.rebate ? rm(g.rebate) : L.none}</td><td>${rm(g.price - (g.rebate || 0))}</td><td>${fmtD(priceSince(H, keys[i]))}</td></tr>`);
+  const nowRows = m.grades.map((g, i) => `<tr><th scope="row">${vname(esc, g.name)}</th><td>${rm(g.price)}</td><td>${g.gift ? `${L.giftTxt(g.rebate || 0, gn, g.gift)}<br><small>(${L.valTxt((g.rebate || 0) + g.gift)})</small>` : g.rebate ? rm(g.rebate) : L.none}</td><td>${rm(g.price - (g.rebate || 0))}</td><td>${fmtD(priceSince(H, keys[i]))}</td></tr>`);
   const months = [...byMonth(H).entries()].slice(-24).reverse(); // jadual Rebate Ikut Bulan: 24 bulan terakhir, bulan terkini paling kiri (Wan 7 Dec 2026); data penuh kekal dalam history.json
-  const monthRows = m.grades.map((g, i) => `<tr><th scope="row">${esc(g.name)}</th>${months.map(([, gg]) => { const v = gg[keys[i]]; return `<td>${!v ? L.na : !v[1] ? L.none : v[2] != null ? `${rm(v[1])}<br><small>(${L.cashW} ${rm(v[2])})</small>` : rm(v[1])}</td>`; }).join("")}</tr>`);
+  const monthRows = m.grades.map((g, i) => `<tr><th scope="row">${vname(esc, g.name)}</th>${months.map(([, gg]) => { const v = gg[keys[i]]; return `<td>${!v ? L.na : !v[1] ? L.none : v[2] != null ? `${rm(v[1])}<br><small>(${L.cashW} ${rm(v[2])})</small>` : rm(v[1])}</td>`; }).join("")}</tr>`);
   const logRows = mev.map(e => `<tr><td>${e.d}</td><th scope="row">${esc(e.name)}</th><td>${L.ev[e.t](e)}</td></tr>`);
   const faq = [
     [L.fqLast(n), pEv ? L.faLast(pEv) : L.faLastNone(start, date)],
