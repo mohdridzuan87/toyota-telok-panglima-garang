@@ -121,6 +121,13 @@
       return [rm(x.mo), many && low ? "sc-low" : "", many ? (low ? L.low : "+" + rm(x.mo - minMo)) : ""];
     }), "sc-total");
     row(L.service, cars.map(function (x) { return x.c.sv == null ? [L.noSvc, "cc-na"] : [rm(x.c.sv), many && svs.length > 1 && x.c.sv === minSv ? "sc-low" : ""]; }), "sc-total");
+    // Warranty ikut e-brochure Toyota (Wan 7 Dis 2026): asas + tambahan HEV / BEV di baris kecil
+    var fill = function (s, o) { return String(s || "").replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); };
+    if (L.warranty) row(L.warranty, cars.map(function (x) {
+      var w = x.c.w; if (!w) return [L.none, "cc-na"];
+      var base = fill(w.km ? L.wKm : L.wYears, { y: w.y, km: w.km ? w.km.toLocaleString("en-US") : "" });
+      return [base, "", w.x ? fill(w.x === "bev" ? L.wBev : L.wHev, { y: w.xy }) : ""];
+    }), "cc-w");
     // ciri kereta (data banding model Toyota Malaysia), ikut kumpulan dan urutan Toyota
     banner(L.features);
     D.g.forEach(function (g) {

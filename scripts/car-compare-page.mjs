@@ -87,7 +87,7 @@ export function carCompareData(root, D, SERVICE, FEAT) {
       if (ch?.boot && !spec.measurements?.bootcapacity) spec.measurements = { ...(spec.measurements || {}), bootcapacity: ch.boot };
       if (ch?.gc) spec.measurements = { ...(spec.measurements || {}), groundclearance: ch.gc };
       if (ch?.seat) spec.measurements = { ...(spec.measurements || {}), seating: ch.seat };
-      cars.push({ id: m.id + "-" + cars.filter(c => c.m === m.name).length, m: m.name, v: label, price: g.price, img: img ? "/" + img : "", sv: serviceTotal(SERVICE, row[2]), f: spec });
+      cars.push({ id: m.id + "-" + cars.filter(c => c.m === m.name).length, m: m.name, v: label, price: g.price, img: img ? "/" + img : "", sv: serviceTotal(SERVICE, row[2]), w: ch?.w || null, f: spec });
     }
   }
   // Suspension diletak di bawah Transmisi (Wan 7 Dis 2026); Boot Capacity di hujung Ukuran
@@ -127,7 +127,7 @@ const S = {
       ["Macam mana bayaran bulanan dikira?", `Harga on-the-road ditolak deposit ${DEP}%. Baki ialah jumlah loan. Faedah dikira ${RATE}% setahun (kadar flat) untuk ${YEARS} tahun, ditambah pada loan, kemudian dibahagi ${YEARS * 12} bulan. Ini anggaran standard untuk banding kereta. Untuk ubah deposit, kadar dan tempoh, guna Loan Calculator.`],
       ["Kenapa harga tak ditolak rebate?", "Rebate berubah ikut bulan dan model. Supaya perbandingan sama untuk semua kereta, halaman ini guna harga on-the-road tanpa rebate. Untuk rebate bulan ini, lihat halaman Rebate atau tanya Wan."],
       ["Dari mana jumlah service ini datang?", "Daripada jadual Maxcheck Toyota Malaysia (Package Price), semua service sehingga 100,000km. Jadual Toyota biasanya pasangkan 20,000km dengan 12 bulan, jadi ini sama dengan kira-kira 5 tahun. Kalau model belum ada jadual yang sepadan, ruang itu ditanda –. Untuk butiran setiap tahun, guna Banding Harga Service."],
-      ["Dari mana ciri-ciri kereta ini?", "Daripada data banding model rasmi di laman Toyota Malaysia. Jenis suspension, ground clearance (dan boot capacity bila data itu kosong) diambil daripada E-Brochure rasmi Toyota setiap model. Kapasiti tempat duduk dikira daripada bilangan tali pinggang keledar dalam jadual E-Brochure (bZ4X, Urban Cruiser dan Hilux BEV ikut angka rasmi Toyota). Tanda – bermaksud tiada maklumat. Untuk senarai penuh dan gambar, lihat E-Brochure rasmi setiap model."]
+      ["Dari mana ciri-ciri kereta ini?", "Daripada data banding model rasmi di laman Toyota Malaysia. Jenis suspension, ground clearance (dan boot capacity bila data itu kosong) diambil daripada E-Brochure rasmi Toyota setiap model. Kapasiti tempat duduk dikira daripada bilangan tali pinggang keledar dalam jadual E-Brochure (bZ4X, Urban Cruiser dan Hilux BEV ikut angka rasmi Toyota). Warranty ikut E-Brochure rasmi Toyota, tertakluk pada terma dan syarat. Tanda – bermaksud tiada maklumat. Untuk senarai penuh dan gambar, lihat E-Brochure rasmi setiap model."]
     ],
     hub: "Banding Harga Service", price: "Senarai Harga Toyota Semua Model", loan: "Loan Calculator Toyota", brochure: "E-Brochure Toyota",
     waMsg: "Salam Wan Jasni, saya nak tanya pasal banding kereta Toyota.",
@@ -139,6 +139,8 @@ const S = {
       est: `Anggaran standard: deposit ${DEP}%, kadar flat ${RATE}%, ${YEARS} tahun. Jumlah service dikira untuk 5 tahun atau 100,000km (anggaran 20,000km setahun).`,
       price: "Harga on-the-road (tanpa rebate)*", monthly: "Bayaran bulanan (anggaran)", perMonth: "/bulan", service: "Jumlah service 5 tahun / 100,000km", diff: "Lebih tinggi bulanan dari yang paling murah",
       low: "Paling rendah", features: "Ciri-ciri Kereta", noSvc: "Tiada jadual", none: "–", with: "Ada",
+      warranty: "Warranty", wYears: "{y} tahun, unlimited mileage", wKm: "{y} tahun atau {km} km, mana yang dulu",
+      wHev: "+ {y} tahun warranty hybrid electric (bateri, inverter, ECU)", wBev: "+ {y} tahun warranty battery electric (bateri, inverter, ECU)",
       groups: GROUPS_MS, rows: ROWS_MS,
       loanLink: "Ubah deposit, kadar dan tempoh di Loan Calculator →", svcLink: "Lihat service setiap tahun di Banding Harga Service →",
       nojs: "Alat banding ini perlukan JavaScript. Harga setiap model ada di halaman Senarai Harga.",
@@ -159,7 +161,7 @@ const S = {
       ["How is the monthly payment worked out?", `The on-the-road price less a ${DEP}% deposit is the loan amount. Interest is ${RATE}% a year (flat rate) for ${YEARS} years, added to the loan, then divided by ${YEARS * 12} months. This is a standard estimate to compare cars. To change the deposit, rate and period, use the Loan Calculator.`],
       ["Why is the rebate not deducted?", "Rebates change by month and model. So that every car is compared the same way, this page uses the on-the-road price without rebate. For this month's rebate, see the Rebate page or ask Wan."],
       ["Where does the service total come from?", "From the Toyota Malaysia Maxcheck schedule (Package Price), every service up to 100,000km. Toyota usually pairs 20,000km with 12 months, so this is about 5 years. If a model has no matching schedule yet, the space shows –. For the cost of each year, use Compare Service Price."],
-      ["Where do the car features come from?", "From the official model comparison data on the Toyota Malaysia website. Suspension type, ground clearance (and boot capacity when that data is empty) come from the official Toyota E-Brochure of each model. Seating capacity is counted from the seat belts listed in the E-Brochure specification table (bZ4X, Urban Cruiser and Hilux BEV use Toyota's stated figure). A – means no information. For the full list and photos, see the official E-Brochure of each model."]
+      ["Where do the car features come from?", "From the official model comparison data on the Toyota Malaysia website. Suspension type, ground clearance (and boot capacity when that data is empty) come from the official Toyota E-Brochure of each model. Seating capacity is counted from the seat belts listed in the E-Brochure specification table (bZ4X, Urban Cruiser and Hilux BEV use Toyota's stated figure). Warranty follows the official Toyota E-Brochure, subject to terms and conditions. A – means no information. For the full list and photos, see the official E-Brochure of each model."]
     ],
     hub: "Compare Service Price", price: "Full Toyota Price List", loan: "Toyota Loan Calculator", brochure: "Toyota E-Brochure",
     waMsg: "Hi Wan Jasni, I would like to ask about comparing Toyota cars.",
@@ -171,6 +173,8 @@ const S = {
       est: `Standard estimate: ${DEP}% deposit, ${RATE}% flat rate, ${YEARS} years. The service total covers 5 years or 100,000km (about 20,000km a year).`,
       price: "On-the-road price (without rebate)*", monthly: "Monthly payment (estimate)", perMonth: "/month", service: "Service total, 5 years / 100,000km", diff: "Higher monthly than the cheapest",
       low: "Lowest", features: "Car features", noSvc: "No schedule", none: "–", with: "With",
+      warranty: "Warranty", wYears: "{y} years, unlimited mileage", wKm: "{y} years or {km} km, whichever comes first",
+      wHev: "+ {y}-year hybrid electric warranty (battery, inverter, ECU)", wBev: "+ {y}-year battery electric warranty (battery, inverter, ECU)",
       groups: {}, rows: {},
       loanLink: "Change the deposit, rate and period in the Loan Calculator →", svcLink: "See the service cost for each year in Compare Service Price →",
       nojs: "This comparison tool needs JavaScript. The price of each model is on the Price List page.",
