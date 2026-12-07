@@ -86,6 +86,7 @@ export function carCompareData(root, D, SERVICE, FEAT) {
       if (ch?.s) spec.engine = { ...(spec.engine || {}), suspension: ch.s }; else console.warn("car-compare: suspension tiada untuk", g.name);
       if (ch?.boot && !spec.measurements?.bootcapacity) spec.measurements = { ...(spec.measurements || {}), bootcapacity: ch.boot };
       if (ch?.gc) spec.measurements = { ...(spec.measurements || {}), groundclearance: ch.gc };
+      if (ch?.seat) spec.measurements = { ...(spec.measurements || {}), seating: ch.seat };
       cars.push({ id: m.id + "-" + cars.filter(c => c.m === m.name).length, m: m.name, v: label, price: g.price, img: img ? "/" + img : "", sv: serviceTotal(SERVICE, row[2]), f: spec });
     }
   }
@@ -94,6 +95,7 @@ export function carCompareData(root, D, SERVICE, FEAT) {
     const r = x.rows.filter(y => y[0] !== "suspension");
     if (x.k === "engine") { const i = r.findIndex(y => y[0] === "transmission"); r.splice(i < 0 ? r.length : i + 1, 0, ["suspension", "Suspension Type (Front / Rear)"]); }
     if (x.k === "measurements" && !r.some(y => y[0] === "bootcapacity")) r.push(["bootcapacity", "Boot Capacity"]);
+    if (x.k === "measurements" && !r.some(y => y[0] === "seating")) r.push(["seating", "Seating Capacity (persons)"]);
     if (x.k === "measurements" && !r.some(y => y[0] === "groundclearance")) { const i = r.findIndex(y => y[0] === "wheelbase"); r.splice(i < 0 ? r.length : i + 1, 0, ["groundclearance", "Min. Ground Clearance"]); }
     return { k: x.k, h: x.h, r };
   });
@@ -103,7 +105,7 @@ export function carCompareData(root, D, SERVICE, FEAT) {
 const GROUPS_MS = { engine: "Enjin", measurements: "Ukuran", inVehicleFeats: "Ciri Dalam Kereta", safety: "Keselamatan" };
 const ROWS_MS = {
   engine: "Jenis enjin", displacement: "Sesaran enjin", maxout: "Kuasa maksimum", maxtorque: "Tork maksimum", transmission: "Transmisi", suspension: "Jenis suspension (depan / belakang)",
-  length: "Panjang", width: "Lebar", height: "Tinggi", wheelbase: "Jarak roda (wheelbase)", groundclearance: "Ground clearance", fueltankcapacity: "Kapasiti tangki minyak", bootcapacity: "Kapasiti boot",
+  length: "Panjang", width: "Lebar", height: "Tinggi", wheelbase: "Jarak roda (wheelbase)", groundclearance: "Ground clearance", fueltankcapacity: "Kapasiti tangki minyak", bootcapacity: "Kapasiti boot", seating: "Kapasiti tempat duduk (orang)",
   headsupdisplay: "Heads-up Display (HUD)", wirelesscharger: "Port pengecas", digitalinformationdisplay: "Paparan maklumat digital", entertainmentscreen: "Skrin hiburan",
   applecarplayorandroidauto: "Apple CarPlay / Android Auto", smartentry: "Smart Entry",
   srsairbags: "Beg udara SRS", hillstartassist: "Hill-start Assist", panoramicviewmonitor: "Panoramic View Monitor", blindspotmonitor: "Blind Spot Monitor",
@@ -125,7 +127,7 @@ const S = {
       ["Macam mana bayaran bulanan dikira?", `Harga on-the-road ditolak deposit ${DEP}%. Baki ialah jumlah loan. Faedah dikira ${RATE}% setahun (kadar flat) untuk ${YEARS} tahun, ditambah pada loan, kemudian dibahagi ${YEARS * 12} bulan. Ini anggaran standard untuk banding kereta. Untuk ubah deposit, kadar dan tempoh, guna Loan Calculator.`],
       ["Kenapa harga tak ditolak rebate?", "Rebate berubah ikut bulan dan model. Supaya perbandingan sama untuk semua kereta, halaman ini guna harga on-the-road tanpa rebate. Untuk rebate bulan ini, lihat halaman Rebate atau tanya Wan."],
       ["Dari mana jumlah service ini datang?", "Daripada jadual Maxcheck Toyota Malaysia (Package Price), semua service sehingga 100,000km. Jadual Toyota biasanya pasangkan 20,000km dengan 12 bulan, jadi ini sama dengan kira-kira 5 tahun. Kalau model belum ada jadual yang sepadan, ruang itu ditanda –. Untuk butiran setiap tahun, guna Banding Harga Service."],
-      ["Dari mana ciri-ciri kereta ini?", "Daripada data banding model rasmi di laman Toyota Malaysia. Jenis suspension, ground clearance (dan boot capacity bila data itu kosong) diambil daripada E-Brochure rasmi Toyota setiap model. Tanda – bermaksud tiada maklumat. Untuk senarai penuh dan gambar, lihat E-Brochure rasmi setiap model."]
+      ["Dari mana ciri-ciri kereta ini?", "Daripada data banding model rasmi di laman Toyota Malaysia. Jenis suspension, ground clearance (dan boot capacity bila data itu kosong) diambil daripada E-Brochure rasmi Toyota setiap model. Kapasiti tempat duduk dikira daripada bilangan tali pinggang keledar dalam jadual E-Brochure (bZ4X, Urban Cruiser dan Hilux BEV ikut angka rasmi Toyota). Tanda – bermaksud tiada maklumat. Untuk senarai penuh dan gambar, lihat E-Brochure rasmi setiap model."]
     ],
     hub: "Banding Harga Service", price: "Senarai Harga Toyota Semua Model", loan: "Loan Calculator Toyota", brochure: "E-Brochure Toyota",
     waMsg: "Salam Wan Jasni, saya nak tanya pasal banding kereta Toyota.",
@@ -157,7 +159,7 @@ const S = {
       ["How is the monthly payment worked out?", `The on-the-road price less a ${DEP}% deposit is the loan amount. Interest is ${RATE}% a year (flat rate) for ${YEARS} years, added to the loan, then divided by ${YEARS * 12} months. This is a standard estimate to compare cars. To change the deposit, rate and period, use the Loan Calculator.`],
       ["Why is the rebate not deducted?", "Rebates change by month and model. So that every car is compared the same way, this page uses the on-the-road price without rebate. For this month's rebate, see the Rebate page or ask Wan."],
       ["Where does the service total come from?", "From the Toyota Malaysia Maxcheck schedule (Package Price), every service up to 100,000km. Toyota usually pairs 20,000km with 12 months, so this is about 5 years. If a model has no matching schedule yet, the space shows –. For the cost of each year, use Compare Service Price."],
-      ["Where do the car features come from?", "From the official model comparison data on the Toyota Malaysia website. Suspension type, ground clearance (and boot capacity when that data is empty) come from the official Toyota E-Brochure of each model. A – means no information. For the full list and photos, see the official E-Brochure of each model."]
+      ["Where do the car features come from?", "From the official model comparison data on the Toyota Malaysia website. Suspension type, ground clearance (and boot capacity when that data is empty) come from the official Toyota E-Brochure of each model. Seating capacity is counted from the seat belts listed in the E-Brochure specification table (bZ4X, Urban Cruiser and Hilux BEV use Toyota's stated figure). A – means no information. For the full list and photos, see the official E-Brochure of each model."]
     ],
     hub: "Compare Service Price", price: "Full Toyota Price List", loan: "Toyota Loan Calculator", brochure: "Toyota E-Brochure",
     waMsg: "Hi Wan Jasni, I would like to ask about comparing Toyota cars.",

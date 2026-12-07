@@ -28,19 +28,27 @@
  "v": {
   "new-vios-1-5e-at": {
    "s": "McPherson Strut / Torsion Beam",
-   "src": "vios"
+   "src": "vios",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "new-vios-1-5g-at": {
    "s": "McPherson Strut / Torsion Beam",
-   "src": "vios"
+   "src": "vios",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "vios-hybrid-electric": {
    "s": "McPherson Strut / Torsion Beam",
-   "src": "vios-hev"
+   "src": "vios-hev",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "vios-hev-gr-sport": {
    "s": "McPherson Strut (GR Sport Tuned Coils & Shocks) / Torsion Beam (GR Sport Tuned Coils & Shocks)",
-   "src": "vios-hev-grs"
+   "src": "vios-hev-grs",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "yaris-1-5e-at": {
    "s": "MacPherson Strut with Stabiliser / Torsion Beam with Stabiliser",
@@ -55,35 +63,49 @@
   "yaris-cross": {
    "s": "MacPherson Strut with Stabiliser / Torsion-Beam with Stabiliser",
    "src": "yaris-cross",
-   "gc": "210 mm"
+   "gc": "210 mm",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "yaris-cross-hev": {
    "s": "MacPherson Strut with Stabiliser / Torsion-Beam with Stabiliser",
    "src": "yaris-cross",
-   "gc": "210 mm"
+   "gc": "210 mm",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "corolla-1-8g": {
    "s": "MacPherson Strut with Stabiliser / Double Wishbone with Stabiliser",
-   "src": "corolla"
+   "src": "corolla",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "corolla-gr-sport": {
    "s": "GR Sport Tuned MacPherson Strut with Stabiliser / GR Sport Tuned Double Wishbone with Stabiliser",
-   "src": "corolla-grs"
+   "src": "corolla-grs",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "corolla-cross-1-8v-at": {
    "s": "MacPherson Strut with Stabiliser / Torsion Beam with Stabiliser",
    "src": "corolla-cross",
-   "gc": "161 mm"
+   "gc": "161 mm",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "corolla-cross-hybrid-electric": {
    "s": "MacPherson Strut with Stabiliser / Torsion Beam with Stabiliser",
    "src": "corolla-cross",
-   "gc": "161 mm"
+   "gc": "161 mm",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "corolla-cross-hev-gr-sport": {
    "s": "Sport Tuned MacPherson Strut with Stabiliser / Sport Tuned Torsion Beam with Stabiliser",
    "src": "corolla-cross-grs",
-   "gc": "161 mm"
+   "gc": "161 mm",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "camry": {
    "s": "MacPherson Strut / Double Wishbone",
@@ -97,95 +119,137 @@
   },
   "toyota-veloz-1-5-at": {
    "s": "Macpherson Strut with Stabiliser / Torsion-Beam with Stabiliser",
-   "src": "veloz"
+   "src": "veloz",
+   "seat": "7",
+   "seatFrom": "seatbelts"
   },
   "toyota-innova-zenix-2-0v": {
    "s": "Macpherson Strut with Stabiliser / Torsion-Beam with Stabiliser",
-   "src": "zenix"
+   "src": "zenix",
+   "seat": "8",
+   "seatFrom": "seatbelts"
   },
   "zenix-hybrid-electric": {
    "s": "Macpherson Strut with Stabiliser / Torsion-Beam with Stabiliser",
-   "src": "zenix"
+   "src": "zenix",
+   "seat": "7",
+   "seatFrom": "seatbelts"
   },
   "fortuner-2-4-at-4wd": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / 4-link coil Spring with Lateral Control Rod & Stabiliser",
    "src": "fortuner",
-   "gc": "279 mm"
+   "gc": "279 mm",
+   "seat": "7",
+   "seatFrom": "seatbelts"
   },
   "fortuner-2-7-srz-at-4wd": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / 4-link coil Spring with Lateral Control Rod & Stabiliser",
    "src": "fortuner",
-   "gc": "279 mm"
+   "gc": "279 mm",
+   "seat": "7",
+   "seatFrom": "seatbelts"
   },
   "fortuner-2-8-vrz-at-4wd": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / 4-link coil Spring with Lateral Control Rod & Stabiliser",
    "src": "fortuner",
-   "gc": "279 mm"
+   "gc": "279 mm",
+   "seat": "7",
+   "seatFrom": "seatbelts"
   },
   "hilux-single-cab-2-4-mt-4wd": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / Leaf Spring, Rigid Axle",
-   "src": "hilux"
+   "src": "hilux",
+   "seat": "2",
+   "seatFrom": "seatbelts"
   },
   "hilux-double-cab-2-4e-mt-4wd": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / Leaf Spring, Rigid Axle",
-   "src": "hilux"
+   "src": "hilux",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "hilux-double-cab-2-4e-at-4wd": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / Leaf Spring, Rigid Axle",
-   "src": "hilux"
+   "src": "hilux",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "hilux-double-cab-2-4v-at-4wd": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / Leaf Spring, Rigid Axle",
-   "src": "hilux"
+   "src": "hilux",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "hilux-double-cab-2-8-rouge-at-4wd": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / Leaf Spring, Rigid Axle",
-   "src": "hilux"
+   "src": "hilux",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "hilux-gr-sport": {
    "s": "Independent Double Wishbone with Coil Spring & Stabiliser / Leaf Spring, Rigid Axle (GR Sport Monotube)",
-   "src": "hilux"
+   "src": "hilux",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "hilux-bev": {
    "s": "Independent Double Wishbone with Coil Springs & Stabilizer Bar / De Dion-Type Leaf Spring",
-   "src": "hilux-bev"
+   "src": "hilux-bev",
+   "seat": "5",
+   "seatFrom": "official"
   },
   "harrier-hybrid-electric": {
    "s": "MacPherson Strut with Stabiliser / Trailing Wishbone with Stabiliser",
-   "src": "harrier"
+   "src": "harrier",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "bz4x": {
    "s": "MacPherson Strut / Double Wishbone",
    "src": "bz4x",
-   "gc": "180 mm"
+   "gc": "180 mm",
+   "seat": "5",
+   "seatFrom": "official"
   },
   "urban-cruiser": {
    "s": "MacPherson Strut / 3-Link",
    "src": "urban-cruiser",
-   "gc": "180 mm"
+   "gc": "180 mm",
+   "seat": "5",
+   "seatFrom": "official"
   },
   "alphard-2-4-t-executive-lounge": {
    "s": "MacPherson Strut with Stabiliser / Double Wishbone with Stabiliser",
    "src": "alphard-vellfire",
-   "gc": "158 mm"
+   "gc": "158 mm",
+   "seat": "7",
+   "seatFrom": "seatbelts"
   },
   "vellfire-2-5": {
    "s": "MacPherson Strut with Stabiliser / Double Wishbone with Stabiliser",
    "src": "alphard-vellfire",
-   "gc": "161 mm"
+   "gc": "161 mm",
+   "seat": "7",
+   "seatFrom": "seatbelts"
   },
   "vellfire-hybrid-electric": {
    "s": "MacPherson Strut with Stabiliser / Double Wishbone with Stabiliser",
    "src": "alphard-vellfire",
-   "gc": "161 mm"
+   "gc": "161 mm",
+   "seat": "7",
+   "seatFrom": "seatbelts"
   },
   "gr86-mt": {
    "s": "MacPherson Strut with Stabiliser / Double Wishbone with Stabiliser",
-   "src": "gr86"
+   "src": "gr86",
+   "seat": "4",
+   "seatFrom": "seatbelts"
   },
   "gr86-at": {
    "s": "MacPherson Strut with Stabiliser / Double Wishbone with Stabiliser",
-   "src": "gr86"
+   "src": "gr86",
+   "seat": "4",
+   "seatFrom": "seatbelts"
   },
   "gr-yaris-mt": {
    "s": "MacPherson Strut with Stabiliser, GR-tuned / Double Wishbone with Stabiliser, GR-tuned",
@@ -201,11 +265,15 @@
   },
   "gr-corolla-mt": {
    "s": "MacPherson Strut with Stabiliser, GR-tuned / Double Wishbone with Stabiliser, GR-tuned",
-   "src": "gr-corolla"
+   "src": "gr-corolla",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   },
   "gr-corolla-at": {
    "s": "MacPherson Strut with Stabiliser, GR-tuned / Double Wishbone with Stabiliser, GR-tuned",
-   "src": "gr-corolla"
+   "src": "gr-corolla",
+   "seat": "5",
+   "seatFrom": "seatbelts"
   }
  },
  "ver": {
@@ -343,5 +411,6 @@
    "doc": "gr-corolla-brochure-d23cca"
   }
  },
- "verAt": "2026-12-07"
+ "verAt": "2026-12-07",
+ "seatNote": "Seating capacity: bZ4X, Urban Cruiser, Hilux BEV ikut baris 'Seating Capacity' e-brochure; lain dikira daripada bilangan tali pinggang keledar dalam jadual e-brochure (pilihan Wan 7 Dis 2026). Yaris (cuma 2 tali pinggang belakang disenaraikan), GR Yaris dan Camry (tiada baris) dibiar kosong."
 }
