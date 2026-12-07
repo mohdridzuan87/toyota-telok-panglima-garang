@@ -352,7 +352,7 @@ ${switchBar(lang)}
   ${priceTable(lang, m, `Toyota ${n}: ${T.h2Price(van)}`)}
   <p class="p-note">${T.netNote(ctx.month[lang])}</p>
   ${van ? "" : `<p class="p-note">${T.assume(ctx.month[lang])}</p>`}
-  <div class="p-actions">${van ? "" : `<a class="p-btn p-blue" href="${T.home}?model=${m.id}#kalkulator">${T.calcFull}</a>`}<a class="p-btn p-ghost" href="${T.home}?model=${m.id}#model">${T.seePhotos}</a>${REBATE && rebateRows(REBATE, D).some(r => r.model?.id === m.id) ? `<a class="p-btn p-ghost" href="${rebateUrl(lang)}#${rebateRows(REBATE, D).find(r => r.model?.id === m.id).id}">${rebateText(lang, T.month(REBATE.month))}</a>` : ""}${SERVICE[svcId(m.id)] ? `<a class="p-btn p-ghost" href="${serviceUrl(lang, svcId(m.id))}">${serviceLinkText(lang, esc(m.name))}</a>` : ""}${MX[m.id] ? `<a class="p-btn p-ghost" href="/maxcheck/?model=${MX[m.id]}">${T.mxLink}</a>` : ""}${waBtn(T.waMsg(n), T.wa)}</div>
+  <div class="p-actions">${van ? "" : `<a class="p-btn p-blue" href="${loanUrl(lang)}?model=${m.id}">${T.calcFull}</a>`}<a class="p-btn p-ghost" href="${T.home}?model=${m.id}#model">${T.seePhotos}</a>${REBATE && rebateRows(REBATE, D).some(r => r.model?.id === m.id) ? `<a class="p-btn p-ghost" href="${rebateUrl(lang)}#${rebateRows(REBATE, D).find(r => r.model?.id === m.id).id}">${rebateText(lang, T.month(REBATE.month))}</a>` : ""}${SERVICE[svcId(m.id)] ? `<a class="p-btn p-ghost" href="${serviceUrl(lang, svcId(m.id))}">${serviceLinkText(lang, esc(m.name))}</a>` : ""}${MX[m.id] ? `<a class="p-btn p-ghost" href="/maxcheck/?model=${MX[m.id]}">${T.mxLink}</a>` : ""}${waBtn(T.waMsg(n), T.wa)}</div>
 </section>
 ${!hasView && colourBlocks ? `<section>
   <h2>${T.h2Colour(esc(n))}</h2>
@@ -590,7 +590,7 @@ ${D.models.map(m => `<section id="${m.id}">
 </section>`).join("\n")}
 <p class="p-note">${T.netNote(ctx.month[lang])}</p>
 <p class="p-note">${T.assume(ctx.month[lang])}</p>
-<div class="p-actions"><a class="p-btn p-blue" href="${T.home}#kalkulator">${T.calcFull}</a>${REBATE ? `<a class="p-btn p-ghost" href="${rebateUrl(lang)}">${rebateText(lang, T.month(REBATE.month))}</a>` : ""}${waBtn(T.waGeneral, T.wa)}</div>`;
+<div class="p-actions"><a class="p-btn p-blue" href="${loanUrl(lang)}">${T.calcFull}</a>${REBATE ? `<a class="p-btn p-ghost" href="${rebateUrl(lang)}">${rebateText(lang, T.month(REBATE.month))}</a>` : ""}${waBtn(T.waGeneral, T.wa)}</div>`;
   const listLd = { "@context": "https://schema.org", "@type": "ItemList", name: T.hubH1(ctx.year, ctx.month[lang]), itemListElement: D.models.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: "Toyota " + m.name, url: HOME + urlOf(lang, m.id) })) };
   return shell(lang, { id: "", title: T.hubTitle(ctx.month[lang], ctx.year), desc: T.hubDesc(D.models.length, ctx.date[lang]), body,
     jsonld: [crumbs([[T.navHome, T.home], [T.navList, urlOf(lang)]]), listLd], date: ctx.date[lang], waMsg: T.waGeneral, v: ctx.v });
