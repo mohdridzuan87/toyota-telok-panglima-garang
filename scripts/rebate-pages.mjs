@@ -69,6 +69,29 @@ const S = {
     foot: date => `*Prices may change at any time after the date this site was updated. Prices apply to Peninsular Malaysia only. OTR prices (Individual Private) include SST, without insurance and without rebate. Promotions follow the Toyota Malaysia website (checked ${date}), are subject to terms and conditions and may change at UMW Toyota Motor's discretion. This site is run personally by a sales advisor and is not an official UMW Toyota Motor website.`
   }
 };
+// Tajuk & description ikut carian sebenar Search Console (Wan, 8 Dec 2026): /en/rebate/ kedudukan 7.5, 152 impresi, CTR 0.7%.
+// Orang cari "yaris cross rebate", "rebate hilux", "vios", jadi tajuk sebut model popular dan description papar nilai promo
+// model itu terus dari data Toyota (rebate.json) setiap bulan. Model yang tiada promo bulan itu dilangkau.
+const SEO_PICKS = [["VIOS", "Vios"], ["YARIS CROSS", "Yaris Cross"], ["HILUX", "Hilux"], ["COROLLA CROSS", "Corolla Cross"], ["CAMRY", "Camry"]];
+const SEO_T = {
+  ms: {
+    kind: { upto: "sehingga", from: "dari" },
+    title: (mo, names) => `Rebate Toyota ${mo} Malaysia: ${names.join(", ")} | Wan Jasni`,
+    desc: (mo, list, n) => `Promo Toyota ${mo} di Semenanjung: ${list.join(", ")}. Semua ${n} model + harga OTR. Tertakluk pada terma dan syarat.`
+  },
+  en: {
+    kind: { upto: "up to", from: "from" },
+    title: (mo, names) => `Toyota Rebate ${mo} Malaysia: ${names.join(", ")} | Wan Jasni`,
+    desc: (mo, list, n) => `${mo} Toyota promos, Peninsular Malaysia: ${list.join(", ")}. All ${n} models + OTR price. T&C apply.`
+  }
+};
+function seoMeta(lang, mo, rows) {
+  const L = SEO_T[lang], got = SEO_PICKS.map(([k, label]) => [label, rows.find(r => norm(r.title) === k)]).filter(p => p[1]);
+  if (got.length < 3) return null; // terlalu sedikit model popular berpromo: guna tajuk asal
+  const names = got.filter(p => p[0] !== "Corolla Cross").map(p => p[0]).slice(0, 4);
+  const list = got.map(([label, r]) => `${label} ${L.kind[r.kind] || L.kind.upto} ${rm(r.amount)}`);
+  return { title: L.title(mo, names), desc: L.desc(mo, list, rows.length) };
+}
 export const rebateText = (lang, mo) => S[lang].link(mo);
 
 // jubin Toyota + varian & model laman yang sepadan, nilai tertinggi dahulu
@@ -86,6 +109,7 @@ export function rebatePage(lang, R, D, ctx, helpers) {
   const T = S[lang], mo = month(R.month), date = fmtDate(R.checkedAt), rows = rebateRows(R, D);
   const max = rm(rows[0].amount), top = rows.filter(r => r.amount === rows[0].amount).map(r => r.name).join(", ");
   const faq = T.faq({ mo, n: rows.length, max, top, date });
+  const seo = seoMeta(lang, mo, rows);
   const worth = r => `${rm(r.amount)}*${r.extra ? ` <small>${esc(lang === "en" ? r.extra.replace("Rebate RM5,000 + Aerokit percuma bernilai", "RM5,000 rebate + free aerokit worth") : r.extra)}</small>` : ""}`;
   const summary = rows.map(r => `<tr><th scope="row"><a href="#${r.id}">${esc(r.name)}</a></th><td><small>${T[r.kind]}</small><b>${worth(r)}</b></td></tr>`).join("\n");
   const cards = rows.map(r => `<article class="rb-card" id="${r.id}">
@@ -132,7 +156,7 @@ ${none.length ? `<section>
   const scripts = `<script>(function(){var e=document.getElementById("rbStale");if(!e)return;var p=e.dataset.month.split(" "),m="January February March April May June July August September October November December".split(" ").indexOf(p[0]),n=new Date();if(m>=0&&(n.getFullYear()*12+n.getMonth())>(+p[1]*12+m))e.hidden=false;})();</script>\n`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return shell(lang, {
-    title: T.title(mo), desc: T.desc(mo, rows.length, max, date), body, scripts, bodyClass: "rb-page", cur: "pl", foot: T.foot(date),
+    title: seo ? seo.title : T.title(mo), desc: seo ? seo.desc : T.desc(mo, rows.length, max, date), body, scripts, bodyClass: "rb-page", cur: "pl", foot: T.foot(date),
     paths: { ms: rebateUrl("ms"), en: rebateUrl("en") }, head: `<link rel="stylesheet" href="/rebate.css?v=${css}">\n`,
     jsonld: [crumbs([[navHome, home], [T.crumb, rebateUrl(lang)]]), faqLd], date, waMsg: T.waGeneral(mo), v: ctx.v
   });
