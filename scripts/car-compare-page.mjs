@@ -85,6 +85,7 @@ export function carCompareData(root, D, SERVICE, FEAT) {
       const spec = JSON.parse(JSON.stringify(f?.spec || {})), ch = CH[row[0]];
       if (ch?.s) spec.engine = { ...(spec.engine || {}), suspension: ch.s }; else console.warn("car-compare: suspension tiada untuk", g.name);
       if (ch?.boot && !spec.measurements?.bootcapacity) spec.measurements = { ...(spec.measurements || {}), bootcapacity: ch.boot };
+      if (ch?.gc) spec.measurements = { ...(spec.measurements || {}), groundclearance: ch.gc };
       cars.push({ id: m.id + "-" + cars.filter(c => c.m === m.name).length, m: m.name, v: label, price: g.price, img: img ? "/" + img : "", sv: serviceTotal(SERVICE, row[2]), f: spec });
     }
   }
@@ -93,6 +94,7 @@ export function carCompareData(root, D, SERVICE, FEAT) {
     const r = x.rows.filter(y => y[0] !== "suspension");
     if (x.k === "engine") { const i = r.findIndex(y => y[0] === "transmission"); r.splice(i < 0 ? r.length : i + 1, 0, ["suspension", "Suspension Type (Front / Rear)"]); }
     if (x.k === "measurements" && !r.some(y => y[0] === "bootcapacity")) r.push(["bootcapacity", "Boot Capacity"]);
+    if (x.k === "measurements" && !r.some(y => y[0] === "groundclearance")) { const i = r.findIndex(y => y[0] === "wheelbase"); r.splice(i < 0 ? r.length : i + 1, 0, ["groundclearance", "Min. Ground Clearance"]); }
     return { k: x.k, h: x.h, r };
   });
   return "window.CARS=" + JSON.stringify({ g: groups, c: cars }) + ";\n";
@@ -101,7 +103,7 @@ export function carCompareData(root, D, SERVICE, FEAT) {
 const GROUPS_MS = { engine: "Enjin", measurements: "Ukuran", inVehicleFeats: "Ciri Dalam Kereta", safety: "Keselamatan" };
 const ROWS_MS = {
   engine: "Jenis enjin", displacement: "Sesaran enjin", maxout: "Kuasa maksimum", maxtorque: "Tork maksimum", transmission: "Transmisi", suspension: "Jenis suspension (depan / belakang)",
-  length: "Panjang", width: "Lebar", height: "Tinggi", wheelbase: "Jarak roda (wheelbase)", fueltankcapacity: "Kapasiti tangki minyak", bootcapacity: "Kapasiti boot",
+  length: "Panjang", width: "Lebar", height: "Tinggi", wheelbase: "Jarak roda (wheelbase)", groundclearance: "Ground clearance", fueltankcapacity: "Kapasiti tangki minyak", bootcapacity: "Kapasiti boot",
   headsupdisplay: "Heads-up Display (HUD)", wirelesscharger: "Port pengecas", digitalinformationdisplay: "Paparan maklumat digital", entertainmentscreen: "Skrin hiburan",
   applecarplayorandroidauto: "Apple CarPlay / Android Auto", smartentry: "Smart Entry",
   srsairbags: "Beg udara SRS", hillstartassist: "Hill-start Assist", panoramicviewmonitor: "Panoramic View Monitor", blindspotmonitor: "Blind Spot Monitor",
@@ -116,14 +118,14 @@ const S = {
     eye: "Banding Model", upd: d => `Dikemas kini: ${d}`,
     h1: "Banding Kereta Toyota",
     lead: "Pilih sehingga 3 kereta Toyota dan lihat sebelah-menyebelah: gambar kereta, bayaran bulanan, jumlah service untuk 5 tahun atau 100,000km, dan ciri-ciri kereta.",
-    noteH: "Nota Penting", note: "Bayaran bulanan ialah anggaran sahaja, bukan tawaran pinjaman. Kadar, kelayakan dan jumlah akhir ikut bank. Ciri kereta ikut data banding model di laman Toyota Malaysia, dan jenis suspension ikut E-Brochure rasmi Toyota. Halaman ini dikendalikan oleh Sales Advisor Toyota.",
+    noteH: "Nota Penting", note: "Bayaran bulanan ialah anggaran sahaja, bukan tawaran pinjaman. Kadar, kelayakan dan jumlah akhir ikut bank. Ciri kereta ikut data banding model di laman Toyota Malaysia, dan jenis suspension serta ground clearance ikut E-Brochure rasmi Toyota. Halaman ini dikendalikan oleh Sales Advisor Toyota.",
     toolH: "Pilih Kereta Untuk Dibanding",
     faqH: "Soalan Lazim Banding Kereta",
     faq: [
       ["Macam mana bayaran bulanan dikira?", `Harga on-the-road ditolak deposit ${DEP}%. Baki ialah jumlah loan. Faedah dikira ${RATE}% setahun (kadar flat) untuk ${YEARS} tahun, ditambah pada loan, kemudian dibahagi ${YEARS * 12} bulan. Ini anggaran standard untuk banding kereta. Untuk ubah deposit, kadar dan tempoh, guna Loan Calculator.`],
       ["Kenapa harga tak ditolak rebate?", "Rebate berubah ikut bulan dan model. Supaya perbandingan sama untuk semua kereta, halaman ini guna harga on-the-road tanpa rebate. Untuk rebate bulan ini, lihat halaman Rebate atau tanya Wan."],
       ["Dari mana jumlah service ini datang?", "Daripada jadual Maxcheck Toyota Malaysia (Package Price), semua service sehingga 100,000km. Jadual Toyota biasanya pasangkan 20,000km dengan 12 bulan, jadi ini sama dengan kira-kira 5 tahun. Kalau model belum ada jadual yang sepadan, ruang itu ditanda –. Untuk butiran setiap tahun, guna Banding Harga Service."],
-      ["Dari mana ciri-ciri kereta ini?", "Daripada data banding model rasmi di laman Toyota Malaysia. Jenis suspension (dan boot capacity bila data itu kosong) diambil daripada E-Brochure rasmi Toyota setiap model. Tanda – bermaksud tiada maklumat. Untuk senarai penuh dan gambar, lihat E-Brochure rasmi setiap model."]
+      ["Dari mana ciri-ciri kereta ini?", "Daripada data banding model rasmi di laman Toyota Malaysia. Jenis suspension, ground clearance (dan boot capacity bila data itu kosong) diambil daripada E-Brochure rasmi Toyota setiap model. Tanda – bermaksud tiada maklumat. Untuk senarai penuh dan gambar, lihat E-Brochure rasmi setiap model."]
     ],
     hub: "Banding Harga Service", price: "Senarai Harga Toyota Semua Model", loan: "Loan Calculator Toyota", brochure: "E-Brochure Toyota",
     waMsg: "Salam Wan Jasni, saya nak tanya pasal banding kereta Toyota.",
@@ -148,14 +150,14 @@ const S = {
     eye: "Model Comparison", upd: d => `Updated: ${d}`,
     h1: "Compare Toyota Cars",
     lead: "Pick up to 3 Toyota cars and see them side by side: the car, the monthly payment, the service total for 5 years or 100,000km, and the car features.",
-    noteH: "Important Note", note: "The monthly payment is an estimate only, not a loan offer. Rates, eligibility and the final amount are decided by the bank. Car features follow the model comparison data on the Toyota Malaysia website, and suspension types follow the official Toyota E-Brochure. This page is run by a Toyota Sales Advisor.",
+    noteH: "Important Note", note: "The monthly payment is an estimate only, not a loan offer. Rates, eligibility and the final amount are decided by the bank. Car features follow the model comparison data on the Toyota Malaysia website, and suspension types and ground clearance follow the official Toyota E-Brochure. This page is run by a Toyota Sales Advisor.",
     toolH: "Pick The Cars To Compare",
     faqH: "Car Comparison FAQ",
     faq: [
       ["How is the monthly payment worked out?", `The on-the-road price less a ${DEP}% deposit is the loan amount. Interest is ${RATE}% a year (flat rate) for ${YEARS} years, added to the loan, then divided by ${YEARS * 12} months. This is a standard estimate to compare cars. To change the deposit, rate and period, use the Loan Calculator.`],
       ["Why is the rebate not deducted?", "Rebates change by month and model. So that every car is compared the same way, this page uses the on-the-road price without rebate. For this month's rebate, see the Rebate page or ask Wan."],
       ["Where does the service total come from?", "From the Toyota Malaysia Maxcheck schedule (Package Price), every service up to 100,000km. Toyota usually pairs 20,000km with 12 months, so this is about 5 years. If a model has no matching schedule yet, the space shows –. For the cost of each year, use Compare Service Price."],
-      ["Where do the car features come from?", "From the official model comparison data on the Toyota Malaysia website. Suspension type (and boot capacity when that data is empty) comes from the official Toyota E-Brochure of each model. A – means no information. For the full list and photos, see the official E-Brochure of each model."]
+      ["Where do the car features come from?", "From the official model comparison data on the Toyota Malaysia website. Suspension type, ground clearance (and boot capacity when that data is empty) come from the official Toyota E-Brochure of each model. A – means no information. For the full list and photos, see the official E-Brochure of each model."]
     ],
     hub: "Compare Service Price", price: "Full Toyota Price List", loan: "Toyota Loan Calculator", brochure: "Toyota E-Brochure",
     waMsg: "Hi Wan Jasni, I would like to ask about comparing Toyota cars.",

@@ -40,6 +40,10 @@ jobs:
       - name: Ciri kereta rasmi Toyota untuk halaman /banding-kereta/
         continue-on-error: true   # gagal = data ciri lama dikekalkan
         run: node scripts/features.mjs
+      - name: Semak e-brochure sumber suspension / ground clearance (laman brochure wanjasni.my)
+        id: chassis
+        continue-on-error: true
+        run: node scripts/chassis-check.mjs
       - name: Ambil data terkini dari toyota.com.my (+ gambar warna Toyota Thailand)
         id: update
         run: node scripts/update.mjs
@@ -73,6 +77,11 @@ jobs:
         if: always() && steps.rebate.outcome == 'failure'
         run: |
           echo "::error::Promosi bulanan tak dapat disemak; halaman /rebate/ masih guna data lama."
+          exit 1
+      - name: Lapor jika e-brochure sumber suspension / ground clearance berubah
+        if: always() && steps.chassis.outputs.chassis_changed != ''
+        run: |
+          echo "::error::E-brochure Toyota berubah untuk model dalam data/chassis.json. Semak semula suspension / ground clearance (lihat baris 'E-brochure ... berubah' dalam langkah 'Semak e-brochure'), kemudian jalankan: node scripts/chassis-check.mjs --baseline"
           exit 1
       - name: Lapor jika promo tak sampai ke halaman harga
         if: always() && steps.update.outputs.promo_problems != ''
