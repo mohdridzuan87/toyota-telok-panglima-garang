@@ -2,7 +2,6 @@
  "note": "Harga OTR (Individual Private, Semenanjung Malaysia, termasuk SST, tanpa insurans) dan rebate setiap varian Toyota, direkod oleh wanjasni.my daripada laman Toyota Malaysia. g = { 'model|varian': [harga OTR RM, rebate RM] }. Snapshot baharu hanya bila ada perubahan.",
  "checkedAt": "2026-12-07",
  "names": {
-  "gr-supra": "GR Supra",
   "gr86": "GR86",
   "gr-yaris": "GR Yaris",
   "corolla-cross": "Corolla Cross",
@@ -29,24 +28,12 @@
    "d": "2025-04-07",
    "month": "April 2025",
    "g": {
-    "gr-supra|GR Supra M/T": [
-     645000,
-     0
-    ],
-    "gr-supra|GR Supra A/T": [
-     655000,
-     0
-    ],
     "gr86|GR86 M/T": [
      295000,
      0
     ],
     "gr86|GR86 A/T": [
      305000,
-     0
-    ],
-    "gr-yaris|GR Yaris": [
-     315600,
      0
     ],
     "corolla-cross|Corolla Cross HEV GR Sport": [
@@ -119,14 +106,6 @@
     ],
     "fortuner|Fortuner 2.4 AT 4WD": [
      195880,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury SE": [
-     277000,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury": [
-     274000,
      0
     ],
     "vios|Vios 1.5E AT": [
@@ -172,24 +151,12 @@
    "d": "2025-05-23",
    "month": "May 2025",
    "g": {
-    "gr-supra|GR Supra M/T": [
-     698000,
-     0
-    ],
-    "gr-supra|GR Supra A/T": [
-     708000,
-     0
-    ],
     "gr86|GR86 M/T": [
      295000,
      0
     ],
     "gr86|GR86 A/T": [
      305000,
-     0
-    ],
-    "gr-yaris|GR Yaris": [
-     315600,
      0
     ],
     "corolla-cross|Corolla Cross HEV GR Sport": [
@@ -262,14 +229,6 @@
     ],
     "fortuner|Fortuner 2.4 AT 4WD": [
      195880,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury SE": [
-     277000,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury": [
-     274000,
      0
     ],
     "vios|Vios 1.5E AT": [
@@ -315,24 +274,12 @@
    "d": "2025-06-15",
    "month": "June 2025",
    "g": {
-    "gr-supra|GR Supra M/T": [
-     698000,
-     0
-    ],
-    "gr-supra|GR Supra A/T": [
-     708000,
-     0
-    ],
     "gr86|GR86 M/T": [
      295000,
      0
     ],
     "gr86|GR86 A/T": [
      305000,
-     0
-    ],
-    "gr-yaris|GR Yaris": [
-     315600,
      0
     ],
     "corolla-cross|Corolla Cross HEV GR Sport": [
@@ -407,14 +354,6 @@
      195880,
      0
     ],
-    "harrier|Harrier 2.0 Luxury SE": [
-     277000,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury": [
-     274000,
-     0
-    ],
     "vios|Vios 1.5E AT": [
      90600,
      7000
@@ -458,24 +397,12 @@
    "d": "2025-10-14",
    "month": "October 2025",
    "g": {
-    "gr-supra|GR Supra M/T": [
-     698000,
-     0
-    ],
-    "gr-supra|GR Supra A/T": [
-     708000,
-     0
-    ],
     "gr86|GR86 M/T": [
      296000,
      0
     ],
     "gr86|GR86 A/T": [
      306000,
-     0
-    ],
-    "gr-yaris|GR Yaris": [
-     315600,
      0
     ],
     "corolla-cross|Corolla Cross HEV GR Sport": [
@@ -544,14 +471,6 @@
     ],
     "fortuner|Fortuner 2.4 AT 4WD": [
      195880,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury SE": [
-     277000,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury": [
-     274000,
      0
     ],
     "vios|Vios 1.5E AT": [
@@ -597,24 +516,12 @@
    "d": "2025-11-23",
    "month": "November 2025",
    "g": {
-    "gr-supra|GR Supra M/T": [
-     698000,
-     0
-    ],
-    "gr-supra|GR Supra A/T": [
-     708000,
-     0
-    ],
     "gr86|GR86 M/T": [
      296000,
      0
     ],
     "gr86|GR86 A/T": [
      306000,
-     0
-    ],
-    "gr-yaris|GR Yaris": [
-     315600,
      0
     ],
     "corolla-cross|Corolla Cross HEV GR Sport": [
@@ -683,14 +590,6 @@
     ],
     "fortuner|Fortuner 2.4 AT 4WD": [
      195880,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury SE": [
-     277000,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury": [
-     274000,
      0
     ],
     "vios|Vios 1.5E AT": [
@@ -736,24 +635,12 @@
    "d": "2025-12-03",
    "month": "December 2025",
    "g": {
-    "gr-supra|GR Supra M/T": [
-     698000,
-     0
-    ],
-    "gr-supra|GR Supra A/T": [
-     708000,
-     0
-    ],
     "gr86|GR86 M/T": [
      296000,
      0
     ],
     "gr86|GR86 A/T": [
      306000,
-     0
-    ],
-    "gr-yaris|GR Yaris": [
-     315600,
      0
     ],
     "corolla-cross|Corolla Cross HEV GR Sport": [
@@ -824,14 +711,6 @@
      195880,
      0
     ],
-    "harrier|Harrier 2.0 Luxury SE": [
-     277000,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury": [
-     274000,
-     0
-    ],
     "vios|Vios 1.5E AT": [
      90600,
      12000
@@ -875,24 +754,12 @@
    "d": "2026-01-04",
    "month": "January 2026",
    "g": {
-    "gr-supra|GR Supra M/T": [
-     698000,
-     0
-    ],
-    "gr-supra|GR Supra A/T": [
-     708000,
-     0
-    ],
     "gr86|GR86 M/T": [
      296000,
      0
     ],
     "gr86|GR86 A/T": [
      306000,
-     0
-    ],
-    "gr-yaris|GR Yaris": [
-     315600,
      0
     ],
     "corolla-cross|Corolla Cross HEV GR Sport": [
@@ -963,14 +830,6 @@
      195880,
      0
     ],
-    "harrier|Harrier 2.0 Luxury SE": [
-     277000,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury": [
-     274000,
-     0
-    ],
     "vios|Vios 1.5E AT": [
      90600,
      5000
@@ -1014,14 +873,6 @@
    "d": "2026-02-19",
    "month": "February 2026",
    "g": {
-    "gr-supra|GR Supra M/T": [
-     698000,
-     0
-    ],
-    "gr-supra|GR Supra A/T": [
-     708000,
-     0
-    ],
     "gr86|GR86 M/T": [
      296000,
      0
@@ -1140,14 +991,6 @@
     ],
     "fortuner|Fortuner 2.4 AT 4WD": [
      195880,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury SE": [
-     277000,
-     0
-    ],
-    "harrier|Harrier 2.0 Luxury": [
-     274000,
      0
     ],
     "yaris|Yaris 1.5G AT": [

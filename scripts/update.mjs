@@ -65,7 +65,8 @@ for (const tab of pen.tabs) for (const it of tab.items || []) for (const c of it
   if (![...m.grades.keys()].some(k => k.toLowerCase() === key)) {
     const cls = (g.class || []).join(" ");
     const fuel = /\bBEV\b/i.test(name) || EV_SEG.has(seg) || /battery electric/i.test(cls) ? "EV" : /hybrid|hev/i.test(cls + " " + name) ? "HEV" : /diesel/i.test(cls) ? "Diesel" : "Petrol";
-    m.grades.set(name, { name, fuel, price, url: g.url, pdf: ip && ip.pdfLink || "" });
+    // allNew: Toyota letak "ALL-NEW" pada nama model untuk generasi baru -> sejarah harga varian itu bermula semula (Wan 8 Dec 2026)
+    m.grades.set(name, { name, fuel, price, url: g.url, pdf: ip && ip.pdfLink || "", ...(/\bALL-NEW\b/i.test(String(it.header || "")) ? { allNew: true } : {}) });
   }
   models.set(id, m);
 }
@@ -354,7 +355,7 @@ const out = {
   models: await Promise.all([...models.values()].sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99)).map(async m => {
     const cutFile = path.join(ROOT, "img", "cut", m.id + ".webp");
     if (!existsSync(cutFile)) await exploreCut(m, cutFile); // gambar potongan rasmi Toyota (explore thumbnail) jika ada
-    const grades = [...m.grades.values()].sort((a, b) => a.price - b.price).map(g => ({ name: g.name, fuel: g.fuel, price: g.price, rebate: g.rebate || 0, ...(VOUCHER[m.id] ? { voucher: VOUCHER[m.id] } : {}), ...(GIFT[m.id] && g.rebate ? { gift: GIFT[m.id].amount } : {}), cols: g.cols || [] }));
+    const grades = [...m.grades.values()].sort((a, b) => a.price - b.price).map(g => ({ name: g.name, fuel: g.fuel, price: g.price, rebate: g.rebate || 0, ...(g.allNew ? { allNew: true } : {}), ...(VOUCHER[m.id] ? { voucher: VOUCHER[m.id] } : {}), ...(GIFT[m.id] && g.rebate ? { gift: GIFT[m.id].amount } : {}), cols: g.cols || [] }));
     const firstImg = (grades.flatMap(g => g.cols).find(c => c.img) || {}).img || (await image(m.img)) || "";
     return { id: m.id, name: m.name, type: m.type, url: m.url, cut: existsSync(cutFile) ? "img/cut/" + m.id + ".webp" : firstImg, grades };
   }))
@@ -363,7 +364,7 @@ for (const f of readdirSync(COLDIR)) if (f.endsWith(".webp") && !keepImg.has(f))
 const same = prevData && JSON.stringify({ ...prevData, updatedAt: 0, checkedAt: 0 }) === JSON.stringify({ ...out, updatedAt: 0, checkedAt: 0 });
 out.updatedAt = same ? prevData.updatedAt : today;
 out.checkedAt = today;
-const ordered = { updatedAt: out.updatedAt, checkedAt: out.checkedAt, source: out.source, rebateSource: out.rebateSource, rebateMonth: out.rebateMonth, models: out.models };
+const ordered = { updatedAt: out.updatedAt, checkedAt: out.checkedAt, source: out.source, rebateSource: out.rebateSource, rebateMonth: out.rebateMonth, allNewV: 1, models: out.models }; // allNewV: grades ada tanda allNew (history.mjs)
 mkdirSync(path.dirname(CACHE), { recursive: true });
 for (const k of noPrice) delete cache[k]; // cuba semula pada larian seterusnya
 writeFileSync(CACHE, JSON.stringify(cache, null, 1) + "\n");

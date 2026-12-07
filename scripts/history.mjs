@@ -39,13 +39,59 @@ function addSnap(H, D) {
   return changed;
 }
 
+// Had rekod (Wan 8 Dec 2026): simpan 24 bulan promo terakhir yang ada dalam rekod; varian yang Toyota dah tak jual dipadam selepas GONE_DAYS
+// (bukan serta-merta, supaya kesilapan laman Toyota sehari tak padam sejarah); varian yang baru dapat label "ALL-NEW"
+// (model generasi baru, nama varian boleh kekal sama) -> rekod lama varian itu dipadam, rekod baru bermula.
+export const KEEP_MONTHS = 24, GONE_DAYS = 31;
+const days = (a, b) => (new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 864e5;
+export function pruneHistory(H, D) {
+  const today = D.checkedAt || D.updatedAt, S = H.snapshots, before = JSON.stringify(H);
+  // 1. model baru: kunci yang baru mendapat ALL-NEW. Hanya bila data.js tandakan sokongan (allNewV), supaya data lama
+  //    tanpa tanda tak dikira "semua bukan ALL-NEW". H.allNew = { kunci: tarikh terakhir dilihat ALL-NEW }; kunci yang
+  //    pernah ALL-NEW dalam 365 hari tak dipadam lagi (elak padam bila laman Toyota tersilap buang/letak semula label).
+  if (D.allNewV) {
+    const first = !H.allNew || Array.isArray(H.allNew);
+    if (first) H.allNew = {}; // kali pertama: garis dasar sahaja, tiada pemadaman
+    for (const m of D.models) for (const g of m.grades) if (g.allNew) {
+      const k = m.id + "|" + g.name, seen = H.allNew[k];
+      if (!first && (!seen || days(seen, today) > 365)) for (const s of S) if (s.d < today) delete s.g[k];
+      H.allNew[k] = today;
+    }
+  }
+  // 2. varian tak dijual lagi > GONE_DAYS hari: padam semua rekodnya
+  const live = new Set(Object.keys(snap(D)));
+  const keys = new Set(S.flatMap(s => Object.keys(s.g)));
+  for (const k of keys) {
+    if (live.has(k)) continue;
+    let i = -1; S.forEach((s, j) => { if (s.g[k]) i = j; });
+    const goneAt = S[i + 1] ? S[i + 1].d : today;
+    if (days(goneAt, today) > GONE_DAYS) for (const s of S) delete s.g[k];
+  }
+  // 3. simpan 24 bulan promo terakhir YANG ADA dalam rekod (Wan: ikut bulan seperti direkod, bukan tepat 2 tahun ikut tarikh)
+  const months = []; for (const s of S) if (s.month && !months.includes(s.month)) months.push(s.month);
+  const keepM = new Set(months.slice(-KEEP_MONTHS));
+  // kemas: buang snapshot kosong / bulan lama, dan yang jadi sama dengan sebelumnya selepas dipadam
+  const out = [];
+  for (const s of S) {
+    if ((s.month && !keepM.has(s.month)) || !Object.keys(s.g).length) continue;
+    const p = out[out.length - 1];
+    if (p && keyEq(p.g, s.g) && p.month === s.month) continue;
+    out.push(s);
+  }
+  H.snapshots = out;
+  const ids = new Set(out.flatMap(s => Object.keys(s.g).map(k => split(k)[0])));
+  for (const id of Object.keys(H.names)) if (!ids.has(id)) delete H.names[id];
+  return JSON.stringify(H) !== before;
+}
+
 const NOTE = "Harga OTR (Individual Private, Semenanjung Malaysia, termasuk SST, tanpa insurans) dan rebate setiap varian Toyota, direkod oleh wanjasni.my daripada laman Toyota Malaysia. g = { 'model|varian': [harga OTR RM, rebate RM] }. Snapshot baharu hanya bila ada perubahan.";
 const emptyH = () => ({ note: NOTE, checkedAt: "", names: {}, snapshots: [] });
 
 export function recordHistory(root, D) {
   const f = path.join(root, HIST_FILE);
   const H = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : emptyH();
-  if (addSnap(H, D) || !existsSync(f)) writeFileSync(f, JSON.stringify(H, null, 1) + "\n");
+  const a = addSnap(H, D), b = pruneHistory(H, D);
+  if (a || b || !existsSync(f)) writeFileSync(f, JSON.stringify(H, null, 1) + "\n");
   return H;
 }
 
@@ -102,7 +148,7 @@ const T = {
       gone: () => "Tiada lagi dalam senarai harga Toyota Malaysia"
     },
     how: "Macam Mana Data Ni Dikumpul?",
-    howP: (s, a) => `Laman ni semak senarai harga rasmi Toyota Malaysia (Semenanjung) dan laman promosi bulanan Toyota secara automatik, beberapa kali sebulan. Setiap kali harga OTR, rebate atau varian berubah, perubahan tu direkod di sini dengan tarikh. Rekod bermula ${s}.${a ? ` Rekod sebelum ${a.end} diambil daripada arkib Wayback Machine (web.archive.org) laman Toyota Malaysia yang sama, lebih kurang sebulan sekali, jadi tarikh dalam rekod ialah tarikh perubahan dikesan, bukan semestinya tarikh Toyota ubah harga.${a.miss.length ? ` Bulan tanpa arkib (${a.miss.join(", ")}) tiada dalam rekod.` : ""}` : ""}`,
+    howP: (s, a) => `Laman ni semak senarai harga rasmi Toyota Malaysia (Semenanjung) dan laman promosi bulanan Toyota secara automatik, beberapa kali sebulan. Setiap kali harga OTR, rebate atau varian berubah, perubahan tu direkod di sini dengan tarikh. Rekod bermula ${s}. Rekod disimpan untuk 24 bulan promo terakhir yang ada dalam rekod. Bila Toyota lancar model baru (ALL-NEW), atau sesuatu varian dah tak dijual lebih sebulan, rekod lama varian tu dibuang.${a ? ` Rekod sebelum ${a.end} diambil daripada arkib Wayback Machine (web.archive.org) laman Toyota Malaysia yang sama, lebih kurang sebulan sekali, jadi tarikh dalam rekod ialah tarikh perubahan dikesan, bukan semestinya tarikh Toyota ubah harga.${a.miss.length ? ` Bulan tanpa arkib (${a.miss.join(", ")}) tiada dalam rekod.` : ""}` : ""}`,
     faqH: "Soalan Lazim",
     fqLast: n => `Bila harga Toyota ${n} berubah kali terakhir?`,
     faLastNone: (s, d) => `Tiada perubahan harga OTR direkodkan sejak rekod bermula pada ${s} (semakan terakhir ${d}).`,
@@ -149,7 +195,7 @@ const T = {
       gone: () => "No longer in the Toyota Malaysia price list"
     },
     how: "How Is This Data Collected?",
-    howP: (s, a) => `This site checks the official Toyota Malaysia price list (Peninsular) and the Toyota monthly promotions page automatically, several times a month. Whenever an OTR price, rebate or variant changes, the change is recorded here with its date. Record started ${s}.${a ? ` Records before ${a.end} come from Wayback Machine (web.archive.org) archives of the same Toyota Malaysia pages, roughly once a month, so dates show when a change was detected, not necessarily when Toyota made it.${a.miss.length ? ` Months without an archive (${a.miss.join(", ")}) are not in the record.` : ""}` : ""}`,
+    howP: (s, a) => `This site checks the official Toyota Malaysia price list (Peninsular) and the Toyota monthly promotions page automatically, several times a month. Whenever an OTR price, rebate or variant changes, the change is recorded here with its date. Record started ${s}. Only the latest 24 recorded promo months are kept. When Toyota launches an all-new model, or a variant has not been sold for over a month, that variant's older records are removed.${a ? ` Records before ${a.end} come from Wayback Machine (web.archive.org) archives of the same Toyota Malaysia pages, roughly once a month, so dates show when a change was detected, not necessarily when Toyota made it.${a.miss.length ? ` Months without an archive (${a.miss.join(", ")}) are not in the record.` : ""}` : ""}`,
     faqH: "FAQ",
     fqLast: n => `When did the Toyota ${n} price last change?`,
     faLastNone: (s, d) => `No OTR price change has been recorded since the record started on ${s} (last checked ${d}).`,
