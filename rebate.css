@@ -25,3 +25,9 @@
 .rb-src{margin-top:14px;font-size:13.5px}
 @media (max-width:760px){.rb-cards{grid-template-columns:1fr}}
 @media (max-width:380px){.rb-card{padding:12px}.rb-worth b{font-size:22px}}
+/* Rebate Ikut Bulan: bulan di atas, tahun di bawah, semua di tengah (Wan 8 Dec 2026) */
+.p-months thead th,.p-months td{text-align:center}
+.p-months thead th:first-child{text-align:left}
+.p-months tbody th{min-width:128px}
+.mh{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.mh small{font-weight:500;font-size:.82em;opacity:.75}

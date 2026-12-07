@@ -67,6 +67,8 @@ export function historyEvents(H) {
 }
 
 // rebate terakhir setiap bulan promo: { "November 2026": g, ... }
+// tajuk lajur bulan: bulan ringkas (Feb) di atas, tahun di bawah, di tengah (Wan 8 Dec 2026)
+const monthHead = k => { const [mo, y] = String(k).split(" "); return `<span class="mh"><b>${mo.slice(0, 3)}</b><small>${y || ""}</small></span>`; };
 const byMonth = H => { const o = new Map(); for (const s of H.snapshots) if (s.month) o.set(s.month, s.g); return o; };
 // tarikh harga OTR varian k mula sama dengan harga semasa
 const priceSince = (H, k) => { const S = H.snapshots, now = S[S.length - 1].g[k]; let j = S.length - 1; while (j > 0 && S[j - 1].g[k] && S[j - 1].g[k][0] === now[0]) j--; return S[j].d; };
@@ -230,7 +232,7 @@ export function historyPage(lang, D, m, H, ev, ctx, h) {
 </section>
 <section>
   <h2>${L.hMonth}</h2>
-  ${table([L.thVar, ...months.map(([k]) => esc(k))], monthRows)}${hasGift ? `
+  ${table([L.thVar, ...months.map(([k]) => monthHead(k))], monthRows).replace('class="p-table"', 'class="p-table p-months"')}${hasGift ? `
   <p class="rb-src">${esc(L.giftNote(gn, (gg && gg.gift) || 2500))}</p>` : ""}
 </section>
 <section>
