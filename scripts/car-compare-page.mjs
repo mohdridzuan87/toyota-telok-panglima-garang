@@ -122,7 +122,7 @@ const S = {
       empty: "Pilih sekurang-kurangnya satu kereta untuk mula.",
       est: `Anggaran standard: deposit ${DEP}%, kadar flat ${RATE}%, ${YEARS} tahun. Jumlah service dikira untuk 5 tahun atau 100,000km (anggaran 20,000km setahun).`,
       price: "Harga on-the-road (tanpa rebate)*", monthly: "Bayaran bulanan (anggaran)", perMonth: "/bulan", service: "Jumlah service 5 tahun / 100,000km", diff: "Lebih tinggi bulanan dari yang paling murah",
-      low: "Paling rendah", features: "Ciri kereta", noSvc: "Tiada jadual", none: "–", with: "Ada",
+      low: "Paling rendah", features: "Ciri-ciri Kereta", noSvc: "Tiada jadual", none: "–", with: "Ada",
       groups: GROUPS_MS, rows: ROWS_MS,
       loanLink: "Ubah deposit, kadar dan tempoh di Loan Calculator →", svcLink: "Lihat service setiap tahun di Banding Harga Service →",
       nojs: "Alat banding ini perlukan JavaScript. Harga setiap model ada di halaman Senarai Harga.",
