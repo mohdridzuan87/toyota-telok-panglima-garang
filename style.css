@@ -748,3 +748,6 @@ html body .top .nav a.nav-home{display:none}
 .vh-role{font-size:clamp(15px,2.16vw,32px)}
 .vh-loc{font-size:clamp(12px,1.57vw,24px)}
 @media (max-width:760px){.vh-name{font-size:clamp(28px,8.4vw,39px)}.vh-role{font-size:clamp(11px,3.14vw,17px)}.vh-loc{font-size:clamp(11px,2.45vw,14px)}}
+/* Wan 8 Dec 20:25: lokasi kontras tinggi pada semua gambar (studio putih & gelap): teks putih atas pil merah Toyota */
+.vhero .vh-loc{align-self:flex-start;color:#fff;background:#EB0A1E;padding:.12em .4em .06em;border-radius:4px;margin-top:.35em;text-shadow:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.vhero .vh-name,.vhero .vh-role{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 24px rgba(0,0,0,.55)}
