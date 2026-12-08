@@ -740,3 +740,6 @@ html body .top .nav a.nav-home{display:none}
 /* Wan 8 Dec 19:58: gambar Wan besar 40% (310px -> 434px; telefon .3 -> .42) */
 .vhero{--ph:min(calc(var(--vh-h)*.532),434px)}
 @media (max-width:760px){.vhero{--ph:calc(var(--vh-h)*.42)}}
+/* Wan 8 Dec 20:00: besar lagi 20% (434px -> 521px; telefon .42 -> .504) */
+.vhero{--ph:min(calc(var(--vh-h)*.638),521px)}
+@media (max-width:760px){.vhero{--ph:calc(var(--vh-h)*.504)}}
