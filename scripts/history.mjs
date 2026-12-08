@@ -276,11 +276,11 @@ export function historyPage(lang, D, m, H, ev, ctx, h) {
 </section>
 <section>
   <h2>${L.hNow}</h2>
-  ${table([L.thVar, L.thPrice, L.thReb(esc(mo)), L.thNet, L.thSince], nowRows)}
+  ${table([L.thVar, L.thPrice, L.thReb(esc(mo)), L.thNet, L.thSince], nowRows).replace('class="p-table"', 'class="p-table p-freeze"')}
 </section>
 <section>
   <h2>${L.hMonth}</h2>
-  ${table([L.thVar, ...months.map(([k]) => monthHead(k))], monthRows).replace('class="p-table"', 'class="p-table p-months"')}${hasGift ? `
+  ${table([L.thVar, ...months.map(([k]) => monthHead(k))], monthRows).replace('class="p-table"', 'class="p-table p-months p-freeze"')}${hasGift ? `
   <p class="rb-src">${esc(L.giftNote(gn, (gg && gg.gift) || 2500))}</p>` : ""}
 </section>
 <section>
