@@ -737,3 +737,6 @@ html body .top .nav a.nav-home{display:none}
   .vh-cta{gap:8px;margin-top:10px}
   .vh-cta .btn{padding:9px 14px;font-size:13px}
 }
+/* Wan 8 Dec 19:58: gambar Wan besar 40% (310px -> 434px; telefon .3 -> .42) */
+.vhero{--ph:min(calc(var(--vh-h)*.532),434px)}
+@media (max-width:760px){.vhero{--ph:calc(var(--vh-h)*.42)}}
