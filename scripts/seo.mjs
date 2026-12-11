@@ -244,7 +244,7 @@ ${body}
 </main>
 <footer class="p-foot">
   <div class="p-wrap">
-    <div class="p-me"><img src="/img/wan-card.webp?v=1" alt="Wan Jasni, Toyota Sales Advisor" width="64" height="84" loading="lazy">
+    <div class="p-me"><img src="/img/wan-card-white.webp?v=2" alt="Wan Jasni, Toyota Sales Advisor" width="64" height="84" loading="lazy">
       <div><b>Wan Jasni</b><span>Toyota Sales Advisor · Panglima City Motor Sdn Bhd</span><span>Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor</span></div></div>
     ${waBtn(waMsg, "WhatsApp 016-331 3607")}
     <p>${foot || T.foot(date)}</p>
@@ -554,7 +554,7 @@ ${kind === "mx" ? careSection(L) : ""}
 </main>
 <footer class="p-foot">
   <div class="p-wrap">
-    <div class="p-me"><img src="/img/wan-card.webp?v=1" alt="Wan Jasni, Toyota Sales Advisor" width="64" height="84" loading="lazy">
+    <div class="p-me"><img src="/img/wan-card-white.webp?v=2" alt="Wan Jasni, Toyota Sales Advisor" width="64" height="84" loading="lazy">
       <div><b>Wan Jasni</b><span>Toyota Sales Advisor · Panglima City Motor Sdn Bhd</span><span>Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor</span></div></div>
     ${waFoot}
     <p>${L(E.foot(ctx.date.en), M.foot(ctx.date.ms))}</p>
