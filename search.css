@@ -213,19 +213,19 @@ html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
     background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.14);transition:background .25s,border-color .25s,transform .3s}
   html:not(.hdr-classic) .mm-ico[data-srch]:hover{background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.3);transform:scale(1.06)}
   html:not(.hdr-classic) .mm-ico svg{width:16px;height:16px}
-  html:not(.hdr-classic) .mm-lang{height:38px;box-sizing:border-box;border:1px solid rgba(0,0,0,.16);border-radius:0;background:rgba(0,0,0,.04);overflow:hidden}
+  html:not(.hdr-classic) .mm-lang{height:38px;box-sizing:border-box;border:1px solid rgba(0,0,0,.16);border-radius:12px;background:rgba(0,0,0,.04);overflow:hidden}
   html:not(.hdr-classic) .mm-lang a{display:flex;align-items:center;height:100%;padding:0 13px;font-size:12.5px;font-weight:600;line-height:1;color:rgba(17,20,24,.72);transition:color .2s,background .2s}
   html:not(.hdr-classic) .mm-lang a+a{border-left:1px solid rgba(0,0,0,.12)}
   html:not(.hdr-classic) .mm-lang a:hover{color:#000;background:rgba(0,0,0,.07)}
   html:not(.hdr-classic) .mm-lang a[aria-current]{color:#fff;background:#111418}
-  html:not(.hdr-classic) .mm-tt,html:not(.hdr-classic) .mm-wa{width:38px;height:38px;box-sizing:border-box;border:1px solid rgba(0,0,0,.16);border-radius:0;background:rgba(0,0,0,.04);transition:background .25s,border-color .25s,transform .3s}
+  html:not(.hdr-classic) .mm-tt,html:not(.hdr-classic) .mm-wa{width:38px;height:38px;box-sizing:border-box;border:1px solid rgba(0,0,0,.16);border-radius:12px;background:rgba(0,0,0,.04);transition:background .25s,border-color .25s,transform .3s}
   html:not(.hdr-classic) .mm-tt:hover,html:not(.hdr-classic) .mm-wa:hover{background:rgba(0,0,0,.09);border-color:rgba(0,0,0,.32);transform:scale(1.06)}
   html:not(.hdr-classic) .mm-tt svg{fill:#111418}
   html:not(.hdr-classic) .mm-wa svg{fill:#0f8a45}
 
   /* kotak carian mengembang dalam bar (dibina header-glass.js) */
   html:not(.hdr-classic) .hg-srch{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:0;height:38px;padding:0;opacity:0;overflow:hidden;
-    border:1px solid transparent;border-radius:0;background:rgba(255,255,255,.92);
+    border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.92);
     transition:width .45s cubic-bezier(.2,.8,.2,1),opacity .3s,padding .35s,border-color .3s}
   html:not(.hdr-classic) .mm.hg-open .hg-srch{width:236px;padding:0 8px 0 12px;opacity:1;border-color:rgba(0,0,0,.4)}
   html:not(.hdr-classic) .mm.hg-open .mm-ico[data-srch]{display:none}
