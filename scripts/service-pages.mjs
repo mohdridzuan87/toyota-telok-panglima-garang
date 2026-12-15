@@ -1,6 +1,7 @@
 // Halaman harga service berkala dalam teks: /service/<model>/ (BM) dan /en/service/<model>/ (EN).
 // Data: data/service.json (dijana scripts/service.py daripada PDF Maxcheck rasmi). Dipanggil oleh scripts/seo.mjs.
 // Istilah ikut Maxcheck 100% (Compulsory 1st Service, Advance, Package Price, nama alat ganti); nota Toyota kekal ayat asal.
+import { compareUrl } from "./service-compare-page.mjs";
 export const serviceUrl = (lang, id) => `${lang === "ms" ? "" : "/en"}/service/${id}/`;
 
 const money = n => "RM" + n.toLocaleString("en-MY", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
@@ -35,6 +36,15 @@ const S = {
     hubLink: "Harga Service Ikut Kereta",
     related: "Model Berkaitan",
     imgOnly: "Untuk kod model ini, sila rujuk jadual rasmi Toyota di bawah. Angka dalam PDF tak lulus semakan automatik kami, jadi kami tak taip semula harganya.",
+    imgFaq: {
+      qWhy: n => `Kenapa harga service Toyota ${n} tak ditaip di halaman ini?`,
+      aWhy: "Angka dalam PDF Maxcheck Toyota untuk model ini tak lulus semakan automatik kami (jumlah alat ganti yang bertanda tak sepadan dengan jumlah dalam jadual). Daripada risiko tunjuk harga yang salah, kami papar gambar jadual rasmi Toyota sahaja. Halaman ini dikemas kini automatik bila Toyota keluarkan PDF baharu.",
+      qRead: n => `Macam mana nak baca jadual service Toyota ${n}?`,
+      aRead: code => `Cari kod model ${code} dalam gambar. Setiap baris ialah satu service ikut kilometer (km) atau bulan, mana yang sampai dulu. Ikut istilah Toyota dalam jadual, seperti Package Price dan Total Ala Carte Price. Bahagian Other Service Requirement ialah keperluan service lain di luar pakej.`,
+      qCheck: n => `Macam mana nak tahu harga service Toyota ${n} yang tepat?`,
+      aCheck: "Rujuk jadual rasmi (gambar di atas atau PDF asal Toyota), kemudian sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre kerana harga boleh berubah dan bergantung pada keadaan kereta.",
+      cmp: "Banding Harga Service Model Lain"
+    },
     zoom: "Tekan gambar untuk besarkan", sheetAlt: (n, code) => `Jadual service Maxcheck Toyota ${n} ${code}`,
     extraImg: "Rujuk bahagian “Other Service Requirement” dalam jadual rasmi di bawah.",
     applies: "Nota Toyota: untuk",
@@ -80,6 +90,15 @@ const S = {
     hubLink: "Service Price By Car",
     related: "Related Models",
     imgOnly: "For this model code, please see Toyota's official sheet below. The figures in the PDF did not pass our automatic checks, so we have not retyped them.",
+    imgFaq: {
+      qWhy: n => `Why are the Toyota ${n} service prices not typed out on this page?`,
+      aWhy: "The figures in Toyota's Maxcheck PDF for this model did not pass our automatic checks (the marked parts do not add up to the total in the sheet). Rather than risk showing a wrong price, we show only the image of Toyota's official sheet. This page updates automatically when Toyota publishes a new PDF.",
+      qRead: n => `How do I read the Toyota ${n} service sheet?`,
+      aRead: code => `Find model code ${code} in the image. Each row is one service by kilometre (km) or months, whichever comes first. Toyota's own terms are used in the sheet, such as Package Price and Total Ala Carte Price. Other Service Requirement lists service needs outside the package.`,
+      qCheck: n => `How do I get the exact Toyota ${n} service price?`,
+      aCheck: "Use the official sheet (the image above or Toyota's original PDF), then confirm the final amount with the Service Advisor at a Toyota Service Centre, because prices can change and depend on the car's condition.",
+      cmp: "Compare Service Prices For Other Models"
+    },
     zoom: "Tap the image to enlarge", sheetAlt: (n, code) => `Toyota ${n} ${code} Maxcheck service schedule`,
     extraImg: "See “Other Service Requirement” on the official sheet below.",
     applies: "Toyota's note: applies to",
@@ -217,6 +236,10 @@ export function servicePage(lang, id, m, ctx, helpers) {
     const c1 = first.packages.find(p => p.key === "c1");
     if (c1) faq.unshift([T.qFirst(n), T.aFirst(first.code || first.label, c1.intervals[0][0], km(c1.intervals[0][1]), c1.labour)]);
   }
+  else {   // semua jadual gagal semakan: papar penerangan berguna (bukan harga) supaya halaman tak nipis
+    const F = T.imgFaq, v0 = m.variants[0];
+    faq = [[F.qWhy(n), F.aWhy], [F.qRead(n), F.aRead(v0.code || v0.label)], [F.qCheck(n), F.aCheck]];
+  }
 
   const many = m.variants.length > 1;
   const jump = m.variants.map(v => `<a href="#${slug(v)}"><b>${esc(v.code || v.label)}</b><span>${esc(v.label)}</span></a>`).join("");
@@ -253,7 +276,7 @@ ${faq.length ? `<section>
   <h2>${T.faqH(esc(n))}</h2>
   ${faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n  ")}
 </section>` : ""}
-<p class="sv-find"><a href="${serviceHubUrl(lang)}">${T.hubLink} ›</a></p>`;
+<p class="sv-find"><a href="${serviceHubUrl(lang)}">${T.hubLink} ›</a>${first ? "" : ` · <a href="${compareUrl(lang)}">${T.imgFaq.cmp} ›</a>`}</p>`;
 
   // pemapar gambar Maxcheck (maxcheck-ui.js, mod satu model) dan tab; tanpa JavaScript kedua-dua bahagian kekal kelihatan
   const one = JSON.stringify({ id: m.mx, en: serviceUrl("en", id), bm: serviceUrl("ms", id) });
