@@ -4,6 +4,7 @@
 // Dipanggil oleh scripts/update.mjs selepas data.js ditulis. Boleh jalan sendiri: node scripts/seo.mjs
 import { careSection } from "./care.mjs";
 import { buildSearch } from "./search.mjs";
+import { fitMeta } from "./meta-fit.mjs";
 import { rebatePage, rebateRows, rebateUrl, rebateText } from "./rebate-pages.mjs";
 import { loanPage, loanUrl, loanText, buildLoanCalcJs } from "./loan-page.mjs";
 import { faqPage, faqUrl, faqText } from "./faq-page.mjs";
@@ -847,9 +848,10 @@ export function buildSeo(root, data) {
       write(updatesUrl(lang).slice(1) + "index.html", updatesPage(lang, D, HIST, ev, ctx, hh)); pages++;
     } }
   const found = buildSearch(root, { models: D.models }); // selepas semua halaman siap ditulis
+  const fitted = fitMeta(root);   // tajuk <=60 dan meta <=160 aksara (dipotong Google jika lebih)
   write("llms.txt", llmsTxt(D, ctx));
   write("sitemap.xml", sitemap(D, D.updatedAt || D.checkedAt));
-  console.log(`SEO: ${pages} halaman harga, senarai harga halaman utama, llms.txt, sitemap.xml, indeks carian ${found} entri`);
+  console.log(`SEO: ${pages} halaman harga, tajuk/meta dimuatkan ${fitted}, senarai harga halaman utama, llms.txt, sitemap.xml, indeks carian ${found} entri`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) buildSeo(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));

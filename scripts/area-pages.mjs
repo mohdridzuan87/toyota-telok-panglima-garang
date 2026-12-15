@@ -39,10 +39,10 @@ const LOCAL = {
 const S = {
   ms: {
     crumb: a => `Toyota ${a}`,
-    title: a => `Toyota Sales Advisor ${a}: Wan Jasni, Telok Panglima Garang`,
+    title: a => `Sales Advisor Toyota ${a} | Wan Jasni`,
     desc: (a, min, km, date) => `Sales Advisor Toyota untuk pelanggan ${a}: ${km} km, lebih kurang ${min} minit ke showroom Telok Panglima Garang. Harga OTR, rebate, loan calculator dan harga service. Semakan ${date}.`,
     eye: a => `Untuk pelanggan ${a}`, upd: d => `Dikemas kini: ${d}`,
-    h1: a => `Toyota Sales Advisor ${a}`,
+    h1: a => `Sales Advisor Toyota ${a}`,
     lead: (a, min, km) => `Wan Jasni ialah Sales Advisor Toyota di Panglima City Motor, Telok Panglima Garang. Dari ${a} ke showroom ${km} km, lebih kurang <b>${min} minit</b> memandu. Tanya harga, rebate dan loan terus melalui WhatsApp dulu, tak perlu datang berkali-kali.`,
     factsH: a => `Dari ${a} Ke Showroom`,
     fDist: "Jarak", fTime: "Masa memandu", fRoute: "Laluan terpantas", fAlt: "Laluan kedua", fToll: "Tol", fAddr: "Alamat",
@@ -74,7 +74,7 @@ const S = {
   },
   en: {
     crumb: a => `Toyota ${a}`,
-    title: a => `Toyota Sales Advisor ${a}: Wan Jasni, Telok Panglima Garang`,
+    title: a => `Toyota Sales Advisor ${a} | Wan Jasni`,
     desc: (a, min, km, date) => `Toyota Sales Advisor for ${a} customers: ${km} km, about ${min} minutes to the Telok Panglima Garang showroom. OTR prices, rebates, loan calculator and service prices. Checked ${date}.`,
     eye: a => `For ${a} customers`, upd: d => `Updated: ${d}`,
     h1: a => `Toyota Sales Advisor ${a}`,
