@@ -3,7 +3,7 @@
 @media (min-width:1180px) and (min-height:501px){
   html.hdr-glass{scroll-padding-top:86px}
   html.hdr-glass .mm{
-    top:12px;width:min(1320px,calc(100% - 48px));height:56px;margin:12px auto 0;padding:0 14px 0 24px;gap:0;
+    top:12px;width:calc(100% - 24px);height:56px;margin:12px auto 0;padding:0 14px 0 24px;gap:0;
     border:1px solid rgba(255,255,255,.16);border-radius:18px;
     background:linear-gradient(180deg,rgba(54,56,63,.80),rgba(28,29,34,.84));
     -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
@@ -12,7 +12,7 @@
   }
   /* logo tandatangan gelap -> putih */
   html.hdr-glass .mm-brand{filter:invert(1) brightness(1.5);left:0}
-  html.hdr-glass .mm-panel{height:56px;gap:20px;justify-content:flex-start;padding-left:150px;transition:opacity .3s}
+  html.hdr-glass .mm-panel{height:56px;gap:20px;justify-content:flex-start;padding-left:150px;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
   html.hdr-glass .mm-foot{right:14px;gap:10px}
 
   /* pautan: caret halus, hover membesar + garis bawah + caret terbalik */
@@ -61,3 +61,5 @@
   /* skrin desktop sempit: pautan pudar sementara kotak carian terbuka supaya tak bertindih */
 }
 @media (min-width:1180px) and (max-width:1379px) and (min-height:501px){html.hdr-glass .mm.hg-open .mm-panel{opacity:0;pointer-events:none}}
+/* skrin lebar: pautan di tengah bar; bila kotak carian terbuka ia berganjak ke kiri */
+@media (min-width:1500px) and (min-height:501px){html.hdr-glass .mm-panel{justify-content:center;padding-left:0}html.hdr-glass .mm.hg-open .mm-panel{transform:translateX(-130px)}}
