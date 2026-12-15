@@ -16,7 +16,7 @@
   html.hdr-glass .mm-brand::after{content:"";position:absolute;left:6px;right:6px;bottom:1px;height:2px;border-radius:2px;background:#111418;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   html.hdr-glass .mm-brand:hover,html.hdr-glass .mm-brand:focus-visible{transform:scale(1.16);outline:0}
   html.hdr-glass .mm-brand:hover::after,html.hdr-glass .mm-brand:focus-visible::after{transform:scaleX(1)}
-  html.hdr-glass .mm-panel{height:60px;gap:20px;justify-content:flex-start;padding-left:214px;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+  html.hdr-glass .mm-panel{height:60px;gap:20px;justify-content:center;padding-left:0;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
   html.hdr-glass .mm-foot{right:18px;gap:10px}
 
   /* pautan: caret halus, hover membesar + garis bawah + caret terbalik */
@@ -64,6 +64,8 @@
   html.hdr-glass .hg-x svg{width:11px;height:11px;stroke:currentColor;stroke-width:2.2}
   /* skrin desktop sempit: pautan pudar sementara kotak carian terbuka supaya tak bertindih */
 }
-@media (min-width:1180px) and (max-width:1379px) and (min-height:501px){html.hdr-glass .mm.hg-open .mm-panel{opacity:0;pointer-events:none}}
+@media (min-width:1180px) and (max-width:1499px) and (min-height:501px){html.hdr-glass .mm.hg-open .mm-panel{opacity:0;pointer-events:none}}
 /* skrin lebar: pautan di tengah bar; bila kotak carian terbuka ia berganjak ke kiri */
-@media (min-width:1500px) and (min-height:501px){html.hdr-glass .mm-panel{justify-content:center;padding-left:0}html.hdr-glass .mm.hg-open .mm-panel{transform:translateX(-130px)}}
+@media (min-width:1500px) and (min-height:501px){html.hdr-glass .mm.hg-open .mm-panel{transform:translateX(-130px)}}
+/* skrin desktop sempit (<1300px): TikTok disembunyi, pautan rapat selepas logo supaya tak bertindih dengan ikon kanan */
+@media (min-width:1180px) and (max-width:1299px) and (min-height:501px){html.hdr-glass .mm-panel{justify-content:flex-start;padding-left:224px;gap:12px}html.hdr-glass .mm-tt{display:none}}
