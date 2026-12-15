@@ -279,3 +279,15 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && mm.classList.contains("open")) { set(false); btn.focus(); } });
   (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(() => { if (!mq.matches) set(false); });
 })();
+
+// Pratonton header kaca gelap (desktop sahaja, Wan 15 Dis 2026): aktif hanya bila dibuka dengan ?header=glass (diingat dalam pelayar ini). ?header=off untuk padam.
+(() => {
+  try {
+    const p = new URLSearchParams(location.search).get("header");
+    if (p === "glass") localStorage.setItem("hdrPreview", "glass"); else if (p === "off") localStorage.removeItem("hdrPreview");
+    if (localStorage.getItem("hdrPreview") !== "glass" || !matchMedia("(min-width:1180px) and (min-height:501px)").matches) return;
+    document.documentElement.classList.add("hdr-glass");
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/header-glass.css?v=1"; document.head.appendChild(l);
+    const j = document.createElement("script"); j.src = "/header-glass.js?v=1"; j.defer = true; document.body.appendChild(j);
+  } catch (e) { /* simpanan disekat: header biasa */ }
+})();
