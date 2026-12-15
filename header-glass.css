@@ -1,62 +1,66 @@
-/* Pratonton header "kaca gelap terapung" (Wan 15 Dis 2026, rujukan: Header Design.mp4). Desktop sahaja (>=1180px).
+/* Pratonton header "kaca putih penuh" (Wan 15 Dis 2026, rujukan: Header Design.mp4). Desktop sahaja (>=1180px).
    Aktif hanya bila html.hdr-glass (search.js menambahnya bila dibuka dengan ?header=glass). Padam: ?header=off */
 @media (min-width:1180px) and (min-height:501px){
-  html.hdr-glass{scroll-padding-top:86px}
+  html.hdr-glass{scroll-padding-top:72px}
   html.hdr-glass .mm{
-    top:12px;width:calc(100% - 24px);height:56px;margin:12px auto 0;padding:0 14px 0 24px;gap:0;
-    border:1px solid rgba(255,255,255,.16);border-radius:18px;
-    background:linear-gradient(180deg,rgba(54,56,63,.80),rgba(28,29,34,.84));
-    -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
-    box-shadow:0 14px 34px rgba(0,0,0,.30),0 2px 6px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.09);
-    color:#fff
+    top:0;width:100%;height:60px;margin:0;padding:0 18px 0 26px;gap:0;
+    border:0;border-bottom:1px solid rgba(0,0,0,.1);border-radius:0;
+    background:rgba(255,255,255,.84);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 8px 26px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.9);
+    color:#111418
   }
-  /* logo tandatangan gelap -> putih */
-  html.hdr-glass .mm-brand{filter:invert(1) brightness(1.5);left:0}
-  html.hdr-glass .mm-panel{height:56px;gap:20px;justify-content:flex-start;padding-left:150px;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
-  html.hdr-glass .mm-foot{right:14px;gap:10px}
+  /* logo tandatangan: lebih besar, mengembang sedikit bila hover */
+  html.hdr-glass .mm-brand{width:150px;height:44px;left:0;transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  /* sama macam pautan menu: membesar + garis bawah */
+  html.hdr-glass .mm-brand::after{content:"";position:absolute;left:6px;right:6px;bottom:1px;height:2px;border-radius:2px;background:#111418;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  html.hdr-glass .mm-brand:hover,html.hdr-glass .mm-brand:focus-visible{transform:scale(1.16);outline:0}
+  html.hdr-glass .mm-brand:hover::after,html.hdr-glass .mm-brand:focus-visible::after{transform:scaleX(1)}
+  html.hdr-glass .mm-panel{height:60px;gap:20px;justify-content:flex-start;padding-left:214px;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+  html.hdr-glass .mm-foot{right:18px;gap:10px}
 
   /* pautan: caret halus, hover membesar + garis bawah + caret terbalik */
-  html.hdr-glass .mm-i{position:relative;font-size:13px;font-weight:500;letter-spacing:0;line-height:56px;color:rgba(255,255,255,.74);
+  html.hdr-glass .mm-i{position:relative;font-size:13px;font-weight:500;letter-spacing:0;line-height:60px;color:rgba(17,20,24,.74);
     transition:color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
   html.hdr-glass .mm-i::after{content:"";display:inline-block;width:4px;height:4px;margin:0 0 3px 6px;vertical-align:middle;
     border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;opacity:.4;transform:rotate(45deg);
     transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s,margin .3s}
-  html.hdr-glass .mm-i::before{content:"";position:absolute;left:0;right:15px;bottom:14px;height:2px;border-radius:2px;background:#fff;
+  html.hdr-glass .mm-i::before{content:"";position:absolute;left:0;right:15px;bottom:16px;height:2px;border-radius:2px;background:#111418;
     transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-  html.hdr-glass .mm-i:hover,html.hdr-glass .mm-i:focus-visible{color:#fff;transform:scale(1.16);outline:0}
+  html.hdr-glass .mm-i:hover,html.hdr-glass .mm-i:focus-visible{color:#000;transform:scale(1.16);outline:0}
   html.hdr-glass .mm-i:hover::before,html.hdr-glass .mm-i:focus-visible::before{transform:scaleX(1)}
   html.hdr-glass .mm-i:hover::after,html.hdr-glass .mm-i:focus-visible::after{opacity:.95;margin-bottom:-1px;transform:rotate(-135deg)}
-  html.hdr-glass .mm-i[aria-current]{color:#fff;font-weight:600}
+  html.hdr-glass .mm-i[aria-current]{color:#000;font-weight:600}
 
   /* kanan: butang bulat cari, BM|EN dan ikon dalam bingkai halus */
-  html.hdr-glass .mm-ico[data-srch]{width:38px;height:38px;margin:0;border-radius:50%;color:#fff;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);transition:background .25s,border-color .25s,transform .3s}
-  html.hdr-glass .mm-ico[data-srch]:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);transform:scale(1.06)}
+  html.hdr-glass .mm-ico[data-srch]{width:38px;height:38px;margin:0;border-radius:50%;color:#111418;
+    background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.14);transition:background .25s,border-color .25s,transform .3s}
+  html.hdr-glass .mm-ico[data-srch]:hover{background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.3);transform:scale(1.06)}
   html.hdr-glass .mm-ico svg{width:16px;height:16px}
-  html.hdr-glass .mm-lang{height:38px;box-sizing:border-box;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.05);overflow:hidden}
-  html.hdr-glass .mm-lang a{display:flex;align-items:center;height:100%;padding:0 13px;font-size:12.5px;font-weight:600;line-height:1;color:rgba(255,255,255,.66);transition:color .2s,background .2s}
-  html.hdr-glass .mm-lang a+a{border-left:1px solid rgba(255,255,255,.14)}
-  html.hdr-glass .mm-lang a:hover{color:#fff;background:rgba(255,255,255,.08)}
-  html.hdr-glass .mm-lang a[aria-current]{color:#fff;background:rgba(255,255,255,.16)}
-  html.hdr-glass .mm-tt,html.hdr-glass .mm-wa{width:38px;height:38px;box-sizing:border-box;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.05);transition:background .25s,border-color .25s,transform .3s}
-  html.hdr-glass .mm-tt:hover,html.hdr-glass .mm-wa:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);transform:scale(1.06)}
-  html.hdr-glass .mm-tt svg{fill:#fff}
-  html.hdr-glass .mm-wa svg{fill:#4be07a}
+  html.hdr-glass .mm-lang{height:38px;box-sizing:border-box;border:1px solid rgba(0,0,0,.16);border-radius:0;background:rgba(0,0,0,.04);overflow:hidden}
+  html.hdr-glass .mm-lang a{display:flex;align-items:center;height:100%;padding:0 13px;font-size:12.5px;font-weight:600;line-height:1;color:rgba(17,20,24,.72);transition:color .2s,background .2s}
+  html.hdr-glass .mm-lang a+a{border-left:1px solid rgba(0,0,0,.12)}
+  html.hdr-glass .mm-lang a:hover{color:#000;background:rgba(0,0,0,.07)}
+  html.hdr-glass .mm-lang a[aria-current]{color:#fff;background:#111418}
+  html.hdr-glass .mm-tt,html.hdr-glass .mm-wa{width:38px;height:38px;box-sizing:border-box;border:1px solid rgba(0,0,0,.16);border-radius:0;background:rgba(0,0,0,.04);transition:background .25s,border-color .25s,transform .3s}
+  html.hdr-glass .mm-tt:hover,html.hdr-glass .mm-wa:hover{background:rgba(0,0,0,.09);border-color:rgba(0,0,0,.32);transform:scale(1.06)}
+  html.hdr-glass .mm-tt svg{fill:#111418}
+  html.hdr-glass .mm-wa svg{fill:#0f8a45}
 
   /* kotak carian mengembang dalam bar (dibina header-glass.js) */
   html.hdr-glass .hg-srch{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:0;height:38px;padding:0;opacity:0;overflow:hidden;
-    border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.07);
+    border:1px solid transparent;border-radius:0;background:rgba(255,255,255,.92);
     transition:width .45s cubic-bezier(.2,.8,.2,1),opacity .3s,padding .35s,border-color .3s}
-  html.hdr-glass .mm.hg-open .hg-srch{width:236px;padding:0 8px 0 12px;opacity:1;border-color:rgba(255,255,255,.42)}
+  html.hdr-glass .mm.hg-open .hg-srch{width:236px;padding:0 8px 0 12px;opacity:1;border-color:rgba(0,0,0,.4)}
   html.hdr-glass .mm.hg-open .mm-ico[data-srch]{display:none}
   html.hdr-glass .mm.hg-open .mm-tt{display:none}
-  html.hdr-glass .hg-srch svg{flex:none;width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}
+  html.hdr-glass .hg-srch svg{flex:none;width:16px;height:16px;fill:none;stroke:#111418;stroke-width:1.9;stroke-linecap:round}
   html.hdr-glass .hg-srch input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;box-shadow:none;border-radius:0;
-    color:#fff;font-family:inherit;font-size:13px;font-weight:500;line-height:1;caret-color:#fff}
-  html.hdr-glass .hg-srch input::placeholder{color:rgba(255,255,255,.45)}
-  html.hdr-glass .hg-srch kbd{flex:none;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);font-family:inherit;font-size:9.5px;font-weight:600;line-height:1;letter-spacing:.06em}
-  html.hdr-glass .hg-x{flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:rgba(255,255,255,.6);cursor:pointer;box-shadow:none;transition:background .2s,color .2s}
-  html.hdr-glass .hg-x:hover{background:rgba(255,255,255,.16);color:#fff}
+    color:#111418;font-family:inherit;font-size:13px;font-weight:500;line-height:1;caret-color:#111418}
+  html.hdr-glass .hg-srch input::placeholder{color:rgba(17,20,24,.6)}
+  html.hdr-glass .hg-srch kbd{flex:none;padding:3px 6px;border-radius:3px;background:rgba(0,0,0,.07);color:rgba(17,20,24,.62);font-family:inherit;font-size:9.5px;font-weight:600;line-height:1;letter-spacing:.06em}
+  html.hdr-glass .hg-x{flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:rgba(17,20,24,.65);cursor:pointer;box-shadow:none;transition:background .2s,color .2s}
+  html.hdr-glass .hg-x:hover{background:rgba(0,0,0,.09);color:#000}
   html.hdr-glass .hg-x svg{width:11px;height:11px;stroke:currentColor;stroke-width:2.2}
   /* skrin desktop sempit: pautan pudar sementara kotak carian terbuka supaya tak bertindih */
 }

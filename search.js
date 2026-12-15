@@ -287,7 +287,7 @@
     if (p === "glass") localStorage.setItem("hdrPreview", "glass"); else if (p === "off") localStorage.removeItem("hdrPreview");
     if (localStorage.getItem("hdrPreview") !== "glass" || !matchMedia("(min-width:1180px) and (min-height:501px)").matches) return;
     document.documentElement.classList.add("hdr-glass");
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/header-glass.css?v=2"; document.head.appendChild(l);
-    const j = document.createElement("script"); j.src = "/header-glass.js?v=2"; j.defer = true; document.body.appendChild(j);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/header-glass.css?v=6"; document.head.appendChild(l);
+    const j = document.createElement("script"); j.src = "/header-glass.js?v=3"; j.defer = true; document.body.appendChild(j);
   } catch (e) { /* simpanan disekat: header biasa */ }
 })();
