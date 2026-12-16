@@ -29,8 +29,9 @@
   };
 
   const mm = gsap.matchMedia();
-  mm.add({ motion: "(min-width: 0px)", desktop: "(min-width: 981px)" }, ctx => {
-    const { motion, desktop } = ctx.conditions;
+  mm.add({ motion: "(min-width: 0px)", desktop: "(min-width: 981px)", besar: "(min-width: 761px)" }, ctx => {
+    const { motion, desktop, besar } = ctx.conditions;
+    // Telefon (<=760px): tiada halaman dipin & tiada gelongsor mendatar (Wan, 16 Dec 2026, demi kelajuan)
     if (!motion) return;
 
     /* Bar kemajuan merah di bawah header */
@@ -62,7 +63,7 @@
     });
     panels.forEach(p => { lastH.set(p, contentH(p)); [...p.children].forEach(c => ro.observe(c)); });
     document.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", () => setTimeout(() => ScrollTrigger.refresh(), 60)));
-    panels.forEach((p, i) => {
+    if (besar) panels.forEach((p, i) => {
       const next = panels[i + 1]; if (!next) return;
       const cover = all[all.indexOf(p) + 1];
       ScrollTrigger.create({ trigger: p, start: () => (contentH(p) <= innerHeight ? "top top" : "bottom bottom"),
@@ -73,7 +74,7 @@
 
     /* Halaman meluncur MENDATAR ikut skrol (Wan, 25 Nov 2026): berselang kiri->kanan, kanan->kiri.
        Setiap halaman (kecuali hero & jalur model) masuk dari sisi sambil naik menutup halaman sebelumnya. */
-    all.filter(s => !s.classList.contains("hero") && !s.classList.contains("marquee") && !s.classList.contains("vhero") && !s.classList.contains("foot")).forEach((s, i) => {
+    if (besar) all.filter(s => !s.classList.contains("hero") && !s.classList.contains("marquee") && !s.classList.contains("vhero") && !s.classList.contains("foot")).forEach((s, i) => {
       gsap.fromTo(s, { xPercent: i % 2 ? 100 : -100 }, { xPercent: 0, ease: "power2.out",
         scrollTrigger: { trigger: s, start: "top bottom", end: "top 20%", scrub: 0.4, invalidateOnRefresh: true } });
     });
