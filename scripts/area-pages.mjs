@@ -39,11 +39,11 @@ const LOCAL = {
 const S = {
   ms: {
     crumb: a => `Toyota ${a}`,
-    title: a => `Sales Advisor Toyota ${a} | Wan Jasni`,
-    desc: (a, min, km, date) => `Sales Advisor Toyota untuk pelanggan ${a}: ${km} km, lebih kurang ${min} minit ke showroom Telok Panglima Garang. Harga OTR, rebate, loan calculator dan harga service. Semakan ${date}.`,
+    title: a => `Toyota ${a}: Sales Advisor Wan Jasni`,
+    desc: (a, min, km, date) => `Toyota ${a}: Sales Advisor Wan Jasni, ${km} km (${min} minit) ke showroom Telok Panglima Garang. Harga OTR, rebate, loan calculator dan harga service.`,
     eye: a => `Untuk pelanggan ${a}`, upd: d => `Dikemas kini: ${d}`,
-    h1: a => `Sales Advisor Toyota ${a}`,
-    lead: (a, min, km) => `Wan Jasni ialah Sales Advisor Toyota di Panglima City Motor, Telok Panglima Garang. Dari ${a} ke showroom ${km} km, lebih kurang <b>${min} minit</b> memandu. Tanya harga, rebate dan loan terus melalui WhatsApp dulu, tak perlu datang berkali-kali.`,
+    h1: a => `Toyota ${a}: Sales Advisor Wan Jasni`,
+    lead: (a, min, km) => `Cari Toyota ${a}? Wan Jasni ialah Sales Advisor Toyota di Panglima City Motor, Telok Panglima Garang. Dari ${a} ke showroom ${km} km, lebih kurang <b>${min} minit</b> memandu. Tanya harga, rebate dan loan terus melalui WhatsApp dulu, tak perlu datang berkali-kali.`,
     factsH: a => `Dari ${a} Ke Showroom`,
     fDist: "Jarak", fTime: "Masa memandu", fRoute: "Laluan terpantas", fAlt: "Laluan kedua", fToll: "Tol", fAddr: "Alamat",
     tollYes: "Ada (laluan terpantas)", tollNo: "Google Maps tak tandakan tol pada laluan terpantas ini",
@@ -59,6 +59,7 @@ const S = {
     nearH: "Kawasan Lain Yang Wan Jasni Layan",
     faqH: a => `Soalan Pelanggan ${a}`,
     faq: (a, min, km, toll, date) => [
+      [`Cari Toyota ${a}, boleh beli dengan Wan Jasni?`, `Boleh. Wan Jasni ialah Sales Advisor di showroom Toyota Telok Panglima Garang (Panglima City Motor), ${km} km dari ${a}, jadi ini bukan cawangan Toyota di ${a}. Tanya harga, rebate dan loan melalui WhatsApp dulu, dan kereta boleh dihantar ke rumah awak.`],
       [`Berapa jauh ${a} ke showroom Toyota Telok Panglima Garang?`, `Google Maps tunjuk ${km} km dan lebih kurang ${min} minit memandu ikut laluan terpantas (diukur 5 December 2026, trafik ringan).`],
       [`Ada tol dari ${a} ke showroom?`, toll ? "Laluan terpantas melalui lebuh raya dan ada tol. Ada laluan alternatif melalui Jalan Sijangkang Utama yang lebih lama; semak tol di Google Maps sebelum bertolak." : "Google Maps tak tandakan tol pada laluan terpantas dari kawasan ini, tetapi sila semak semula sebelum bertolak."],
       [`Boleh tanya harga dan loan melalui WhatsApp dulu?`, "Boleh. WhatsApp Wan Jasni dengan model dan varian yang awak nak, nanti Wan Jasni bagi harga OTR, rebate dan anggaran ansuran sebelum awak datang."],
@@ -74,11 +75,11 @@ const S = {
   },
   en: {
     crumb: a => `Toyota ${a}`,
-    title: a => `Toyota Sales Advisor ${a} | Wan Jasni`,
+    title: a => `Toyota ${a} Sales Advisor | Wan Jasni`,
     desc: (a, min, km, date) => `Toyota Sales Advisor for ${a} customers: ${km} km, about ${min} minutes to the Telok Panglima Garang showroom. OTR prices, rebates, loan calculator and service prices. Checked ${date}.`,
     eye: a => `For ${a} customers`, upd: d => `Updated: ${d}`,
-    h1: a => `Toyota Sales Advisor ${a}`,
-    lead: (a, min, km) => `Wan Jasni is a Toyota Sales Advisor at Panglima City Motor, Telok Panglima Garang. From ${a} the showroom is ${km} km, about <b>${min} minutes</b> by car. Ask about prices, rebates and loans on WhatsApp first so you do not have to make repeated trips.`,
+    h1: a => `Toyota ${a} Sales Advisor: Wan Jasni`,
+    lead: (a, min, km) => `Looking for Toyota ${a}? Wan Jasni is a Toyota Sales Advisor at Panglima City Motor, Telok Panglima Garang. From ${a} the showroom is ${km} km, about <b>${min} minutes</b> by car. Ask about prices, rebates and loans on WhatsApp first so you do not have to make repeated trips.`,
     factsH: a => `From ${a} To The Showroom`,
     fDist: "Distance", fTime: "Driving time", fRoute: "Fastest route", fAlt: "Second route", fToll: "Tolls", fAddr: "Address",
     tollYes: "Yes (fastest route)", tollNo: "Google Maps shows no tolls on this fastest route",
@@ -94,6 +95,7 @@ const S = {
     nearH: "Other Areas Wan Jasni Serves",
     faqH: a => `${a} Customer Questions`,
     faq: (a, min, km, toll, date) => [
+      [`Looking for Toyota ${a}, can I buy from Wan Jasni?`, `Yes. Wan Jasni is a Sales Advisor at the Toyota Telok Panglima Garang showroom (Panglima City Motor), ${km} km from ${a}, so this is not a Toyota branch in ${a}. Ask about price, rebate and loan on WhatsApp first, and the car can be delivered to your home.`],
       [`How far is ${a} from the Toyota Telok Panglima Garang showroom?`, `Google Maps shows ${km} km and about ${min} minutes by car on the fastest route (measured 5 December 2026, light traffic).`],
       [`Are there tolls from ${a} to the showroom?`, toll ? "The fastest route uses highways and has tolls. There is a longer alternative via Jalan Sijangkang Utama; check Google Maps for tolls before you leave." : "Google Maps shows no tolls on the fastest route from this area, but please check again before you leave."],
       ["Can I ask about prices and loans on WhatsApp first?", "Yes. WhatsApp Wan Jasni with the model and variant you want, and Wan Jasni will give you the OTR price, rebate and an instalment estimate before you visit."],
