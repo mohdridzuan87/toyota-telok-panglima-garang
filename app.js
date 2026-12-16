@@ -28,7 +28,7 @@ Insurance: included in the loan (±${i})`,
     sendX: (c, cp, rb) => `\nColour: ${c}${cp ? " (+" + cp + ")" : ""}\nRebate: ${rb}`, seeAll: n => `Full list of ${n} models →`, models: n => `EVERY TOYOTA MODEL,`,
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" }, electric: "Electric",
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
-    colourWord: " in ", askColour: "Colour: ask Wan Jasni", illus: "colour illustration",
+    colourWord: " in ", askColour: "Colour: ask Wan Jasni", illus: "colour illustration", colMark: "*Tap The Car To Change Colour", colTap: "Tap the car to change colour",
     specs: ["Engine", "Fuel", "Body type", "Variants"],
     colNote: (c, p) => `${c} colour adds ${p}.`, otrNote: "Peninsular OTR price, including SST, without insurance.",
     ask: (g, c) => `Hi Wan Jasni, I'm interested in the Toyota ${g}${c ? " in " + c : ""}. Could you share more details?`,
@@ -72,7 +72,7 @@ Insurans: masuk dalam loan (±${i})`,
     sendX: (c, cp, rb) => `\nWarna: ${c}${cp ? " (+" + cp + ")" : ""}\nRebate: ${rb}`, seeAll: n => `Senarai penuh ${n} model →`, models: n => `SEMUA MODEL TOYOTA,`,
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pikap", Van: "Van", Coupe: "Coupe" }, electric: "Elektrik",
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Elektrik (EV)" },
-    colourWord: " warna ", askColour: "Warna: tanya Wan Jasni", illus: "gambar ilustrasi warna",
+    colourWord: " warna ", askColour: "Warna: tanya Wan Jasni", illus: "gambar ilustrasi warna", colMark: "*Touch Kereta Untuk Tukar Warna", colTap: "Sentuh kereta untuk tukar warna",
     specs: ["Enjin", "Bahan api", "Jenis badan", "Varian"],
     colNote: (c, p) => `Warna ${c} tambah ${p}.`, otrNote: "Harga on-the-road Semenanjung, dah masuk SST, belum masuk insurans.",
     ask: (g, c) => `Salam Wan Jasni, saya berminat dengan Toyota ${g}${c ? " warna " + c : ""}. Boleh beri maklumat lanjut?`,
@@ -177,6 +177,8 @@ Insurans: masuk dalam loan (±${i})`,
     [...$("modelTabs").children].forEach(b => { const on = b.dataset.id === id; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); if (on) { const t = $("modelTabs"); t.scrollTo({ left: b.offsetLeft - t.offsetLeft - 8, behavior: "smooth" }); } });
     renderModel();
   }
+  // Ayat "sentuh kereta" & kursor hanya bila varian ada lebih daripada satu warna
+  function stageCarTap(n) { const c = $("mImg").parentNode; c.classList.toggle("can-tap", n > 1); }
   function renderModel() {
     const { m } = cur, g = m.grades[cur.g], col = g.cols[cur.c];
     $("mType").textContent = TYPE[m.type] || m.type;
@@ -196,6 +198,7 @@ Insurans: masuk dalam loan (±${i})`,
     $("mColName").innerHTML = col ? col.n + (col.p ? ` (${amt("+" + rm(col.p))})` : "") + (illus ? ` · ${L.illus}` : "") : L.askColour;
     $("mSwatches").innerHTML = g.cols.map((c, i) => `<button type="button" class="${i === cur.c ? "on" : ""}" data-i="${i}" style="background:${c.hex}" title="${c.n}" aria-label="${c.n}"></button>`).join("");
     const fuels = [...new Set(m.grades.map(x => L.fuel[x.fuel] || x.fuel))].join(" / ");
+    stageCarTap(g.cols.length);
     $("mSpecs").innerHTML = [[L.specs[0], engineOf(m, g) ? engineOf(m, g) + " L" : L.electric], [L.specs[1], L.fuel[g.fuel] || g.fuel], [L.specs[2], TYPE[m.type] || m.type], [L.specs[3], m.grades.length + " (" + fuels + ")"]]
       .map(([k, v]) => `<dl><dt>${k}</dt><dd>${v}</dd></dl>`).join("");
     $("mPrice").textContent = rm(g.price);
@@ -206,6 +209,13 @@ Insurans: masuk dalam loan (±${i})`,
   }
   $("mGrades").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cur.g = +b.dataset.i; const f = cur.m.grades[cur.g].cols.findIndex(c => !c.p); cur.c = f < 0 ? 0 : f; renderModel(); });
   $("mSwatches").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cur.c = +b.dataset.i; renderModel(); });
+  /* Sentuh kereta terus tukar ke warna seterusnya (Wan, 17 Dec 2026); bulatan warna kekal berfungsi */
+  const stageCar = $("mImg").parentNode, mTap = document.createElement("p");
+  mTap.className = "stage-tap"; mTap.textContent = L.colMark; stageCar.after(mTap);
+  stageCar.setAttribute("role", "button"); stageCar.tabIndex = 0; stageCar.setAttribute("aria-label", L.colTap);
+  const nextCol = () => { const n = cur.m.grades[cur.g].cols.length; if (n < 2) return; cur.c = (cur.c + 1) % n; renderModel(); };
+  stageCar.addEventListener("click", nextCol);
+  stageCar.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nextCol(); } });
   $("mCalc").addEventListener("click", () => { calcSet(cur.m.id, cur.g, cur.c); $("kalkulator").scrollIntoView({ behavior: "smooth" }); });
   showModel(M[0].id);
 
