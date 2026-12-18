@@ -234,7 +234,7 @@ export function servicePage(lang, id, m, ctx, helpers) {
       return [T.qAt(n, km(k)), a.replace(/; \./, ".").replace(/;\s*\./, ".")];
     });
     const c1 = first.packages.find(p => p.key === "c1");
-    if (c1) faq.unshift([T.qFirst(n), T.aFirst(first.code || first.label, c1.intervals[0][0], km(c1.intervals[0][1]), c1.labour)]);
+    if (c1) faq.unshift([T.qFirst(n), T.aFirst(first.code || first.label, c1.intervals[0][0], km(c1.intervals[0][1]), c1.labour) + (m.tiada2nd ? (lang === "ms" ? " Selepas itu, service setiap 10,000km atau 6 bulan." : " After that, service every 10,000km or 6 months.") : "")]);
   }
   else {   // semua jadual gagal semakan: papar penerangan berguna (bukan harga) supaya halaman tak nipis
     const F = T.imgFaq, v0 = m.variants[0];

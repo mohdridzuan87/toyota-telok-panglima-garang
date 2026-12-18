@@ -12,21 +12,21 @@ const S = {
   ms: {
     crumb: "Kos Service",
     title: "Kos Service Toyota Malaysia: Compulsory 1st & 2nd Service Semua Model | Wan Jasni",
-    desc: (n, date) => `Berapa kos service Toyota? Harga Compulsory 1st Service (1,000km) dan Compulsory 2nd Service (5,000km) untuk ${n} model, dengan alat banding service sehingga 3 kereta (jumlah setahun dan sehingga 100,000km). Rujukan Toyota Maxcheck, semakan ${date}.`,
+    desc: (n, date) => `Berapa kos service Toyota? Harga Compulsory 1st Service (1,000km) untuk ${n} model, dengan alat banding service sehingga 3 kereta (jumlah setahun dan sehingga 100,000km). Rujukan Toyota Maxcheck, semakan ${date}.`,
     eye: "Toyota Maxcheck", upd: d => `Dikemas kini: ${d}`,
     h1: "Kos Service Toyota Malaysia",
-    lead: "Harga Compulsory 1st Service dan Compulsory 2nd Service untuk setiap model Toyota, ikut jadual Maxcheck Toyota Malaysia. Tekan nama model untuk tengok harga penuh ikut kilometer sampai 200,000km.",
+    lead: "Harga Compulsory 1st Service (dan Compulsory 2nd Service untuk model yang ada) bagi setiap model Toyota, ikut jadual Maxcheck Toyota Malaysia. Tekan nama model untuk tengok harga penuh ikut kilometer sampai 200,000km.",
     noteH: "Nota Penting", note: "Harga di halaman ini berdasarkan jadual Toyota Maxcheck, untuk rujukan sahaja. Sila sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre. Halaman ini dikendalikan oleh Sales Advisor Toyota, bukan Service Advisor.",
     whatH: "Apa Itu Compulsory 1st dan 2nd Service",
-    what: (c1, c2) => `Dalam jadual Maxcheck, dua service pertama ialah <b>Compulsory 1st Service</b> (${c1}) dan <b>Compulsory 2nd Service</b> (${c2}). Dua bil awal ini selalunya paling murah berbanding service berkala seterusnya. Ikut mana yang sampai dulu: bulan atau kilometer. Harga di bawah ialah Package Price (Synthetic Formulation) bagi pakej itu.`,
+    none: "Tiada", what: (c1, c2) => `Service pertama ialah <b>Compulsory 1st Service</b> (${c1}). Vios, Yaris, Yaris Cross dan Veloz baru hanya wajib Compulsory 1st, selepas itu service setiap 10,000km atau 6 bulan. Sesetengah model lain, contohnya Hilux, ada juga <b>Compulsory 2nd Service</b> (${c2}). Bil awal ini selalunya paling murah berbanding service berkala seterusnya. Ikut mana yang sampai dulu: bulan atau kilometer. Harga di bawah ialah Package Price (Synthetic Formulation) bagi pakej itu.`,
     tblH: "Harga Compulsory 1st & 2nd Service Ikut Model",
     thModel: "Model", th1: "Compulsory 1st Service", th2: "Compulsory 2nd Service",
-    hint: "Harga julat bermaksud berbeza ikut kod model atau varian. Tanda – bermaksud jadual model itu tak guna bentuk 1,000km atau 5,000km. Tekan nama model untuk lihat kod dan harga tepat.",
+    hint: "Harga julat bermaksud berbeza ikut kod model atau varian. Tanda – bermaksud jadual model itu tak guna bentuk 1,000km atau 5,000km. “Tiada” bermaksud model itu tak ada Compulsory 2nd Service. Tekan nama model untuk lihat kod dan harga tepat.",
     otherH: "Model Lain", other: "Untuk model di bawah, jadual service awal berlainan atau tak dipapar dalam teks. Tekan untuk lihat jadual Toyota.",
     faqH: "Soalan Lazim Kos Service Toyota",
     faq: (lo, hi, n2lo, n2hi, date) => [
       ["Berapa kos service pertama Toyota?", `Untuk kebanyakan model, Compulsory 1st Service (1,000km atau 1 bulan, mana yang sampai dulu) ialah antara ${lo} hingga ${hi} ikut model dan kod. Rujukan jadual Maxcheck Toyota Malaysia, semakan ${date}.`],
-      ["Berapa kos service kedua Toyota?", `Compulsory 2nd Service (5,000km atau 3 bulan, mana yang sampai dulu) ialah antara ${n2lo} hingga ${n2hi} untuk kebanyakan model. Tekan model awak di atas untuk harga tepat.`],
+      ["Berapa kos service kedua Toyota?", `Vios, Yaris, Yaris Cross dan Veloz baru tiada Compulsory 2nd Service; selepas Compulsory 1st, service setiap 10,000km atau 6 bulan. Untuk model yang ada, contohnya Hilux, harganya antara ${n2lo} hingga ${n2hi}. Tekan model awak di atas untuk harga tepat.`],
       ["Harga ni dah termasuk keperluan service lain ke?", "Belum. Keperluan service lain (contohnya item tambahan yang Toyota senaraikan dalam jadual) dikira berasingan, dan harga boleh berubah. Sila sahkan jumlah akhir dengan Service Advisor di Toyota Service Centre."],
       ["Dari mana harga ni datang?", "Daripada jadual Maxcheck di laman Toyota Malaysia, ditaip semula dengan semakan automatik. Jadual PDF asal dan gambar jadual ada di halaman setiap model."]
     ],
@@ -39,21 +39,21 @@ const S = {
   en: {
     crumb: "Service Cost",
     title: "Toyota Service Cost Malaysia: Compulsory 1st & 2nd Service Price, All Models | Wan Jasni",
-    desc: (n, date) => `How much does a Toyota service cost? Compulsory 1st Service (1,000km) and Compulsory 2nd Service (5,000km) prices for ${n} models, plus a tool to compare up to 3 cars (yearly cost and cost up to 100,000km). Based on Toyota Maxcheck, checked ${date}.`,
+    desc: (n, date) => `How much does a Toyota service cost? Compulsory 1st Service (1,000km) prices for ${n} models, plus a tool to compare up to 3 cars (yearly cost and cost up to 100,000km). Based on Toyota Maxcheck, checked ${date}.`,
     eye: "Toyota Maxcheck", upd: d => `Updated: ${d}`,
     h1: "Toyota Service Cost Malaysia",
-    lead: "Compulsory 1st Service and Compulsory 2nd Service prices for every Toyota model, following the Toyota Malaysia Maxcheck schedule. Tap a model name to see the full prices by kilometre up to 200,000km.",
+    lead: "Compulsory 1st Service prices (and Compulsory 2nd Service where a model has one) for every Toyota model, following the Toyota Malaysia Maxcheck schedule. Tap a model name to see the full prices by kilometre up to 200,000km.",
     noteH: "Important Note", note: "Prices on this page are based on the Toyota Maxcheck schedule and are for reference only. Please confirm the final amount with your Service Advisor at a Toyota Service Centre. This page is run by a Toyota Sales Advisor, not a Service Advisor.",
     whatH: "What Are The Compulsory 1st and 2nd Service",
-    what: (c1, c2) => `In the Maxcheck schedule, the first two services are the <b>Compulsory 1st Service</b> (${c1}) and the <b>Compulsory 2nd Service</b> (${c2}). These first two bills are usually the lowest compared with the later periodic services. Whichever comes first: age or kilometres. The prices below are the Package Price (Synthetic Formulation) for that package.`,
+    none: "None", what: (c1, c2) => `The first service is the <b>Compulsory 1st Service</b> (${c1}). The new Vios, Yaris, Yaris Cross and Veloz only require the Compulsory 1st, then a service every 10,000km or 6 months. Some other models, such as the Hilux, also have a <b>Compulsory 2nd Service</b> (${c2}). These early bills are usually the lowest compared with the later periodic services. Whichever comes first: age or kilometres. The prices below are the Package Price (Synthetic Formulation) for that package.`,
     tblH: "Compulsory 1st & 2nd Service Price By Model",
     thModel: "Model", th1: "Compulsory 1st Service", th2: "Compulsory 2nd Service",
-    hint: "A price range means it differs by model code or variant. A dash (–) means that model's schedule does not use the 1,000km or 5,000km format. Tap the model name to see the exact code and price.",
+    hint: "A price range means it differs by model code or variant. A dash (–) means that model's schedule does not use the 1,000km or 5,000km format. “None” means the model has no Compulsory 2nd Service. Tap the model name to see the exact code and price.",
     otherH: "Other Models", other: "For the models below, the early service schedule is different or not shown as text. Tap to see Toyota's schedule.",
     faqH: "Toyota Service Cost FAQ",
     faq: (lo, hi, n2lo, n2hi, date) => [
       ["How much is the first Toyota service?", `For most models, the Compulsory 1st Service (1,000km or 1 month, whichever comes first) is between ${lo} and ${hi} depending on model and code. Based on the Toyota Malaysia Maxcheck schedule, checked ${date}.`],
-      ["How much is the second Toyota service?", `The Compulsory 2nd Service (5,000km or 3 months, whichever comes first) is between ${n2lo} and ${n2hi} for most models. Tap your model above for the exact price.`],
+      ["How much is the second Toyota service?", `The new Vios, Yaris, Yaris Cross and Veloz have no Compulsory 2nd Service; after the Compulsory 1st, service every 10,000km or 6 months. For models that have one, such as the Hilux, it is between ${n2lo} and ${n2hi}. Tap your model above for the exact price.`],
       ["Do these prices include other service requirements?", "No. Other service requirements (for example extra items Toyota lists in the schedule) are charged separately, and prices may change. Please confirm the final amount with your Service Advisor at a Toyota Service Centre."],
       ["Where do these prices come from?", "From the Maxcheck schedule on the Toyota Malaysia website, retyped with automatic checks. The original PDF and the sheet image are on each model's page."]
     ],
@@ -72,7 +72,7 @@ export function serviceCostRows(SERVICE) {
   return Object.entries(SERVICE).map(([id, m]) => {
     const ok = m.variants.filter(v => v.ok), c1 = [], c2 = [];
     for (const v of ok) for (const p of v.packages) { if (p.key === "c1" && is(p, 1, 1000)) c1.push(priceOf(p)); if (p.key === "c2" && is(p, 3, 5000)) c2.push(priceOf(p)); }
-    return { id, name: [m.name.replace(/^Toyota\s+/i, ""), ...(m.also || [])].join(" & "), c1, c2 };
+    return { id, name: [m.name.replace(/^Toyota\s+/i, ""), ...(m.also || [])].join(" & "), c1, c2: m.tiada2nd ? [] : c2, tiada2nd: !!m.tiada2nd };
   });
 }
 
@@ -101,7 +101,7 @@ export function serviceCostPage(lang, SERVICE, ctx, h) {
   const typical = a => { const s = [...a].sort((x, y) => x - y); return [s[Math.floor(s.length * 0.1)], s[Math.floor(s.length * 0.9)]]; };
   const [l1, h1] = typical(all1), [l2, h2] = typical(all2);
   const faq = T.faq(money(l1), money(h1), money(l2), money(h2), date);
-  const cell = a => (a.length ? `<b>${range(a)}</b>` : "–");
+  const cell = (a, none) => (a.length ? `<b>${range(a)}</b>` : none || "–");
   const body = `<nav class="p-crumb" aria-label="Breadcrumb"><a href="${home}">${navHome}</a> › <span>${T.crumb}</span></nav>
 <section class="p-hero">
   <p class="p-eye">${T.eye}</p>
@@ -123,7 +123,7 @@ export function serviceCostPage(lang, SERVICE, ctx, h) {
   <h2>${T.tblH}</h2>
   <p class="p-note">${T.hint}</p>
   <div class="p-table"><table><thead><tr><th scope="col">${T.thModel}</th><th scope="col">${T.th1}</th><th scope="col">${T.th2}</th></tr></thead><tbody>
-${main.map(r => `<tr><th scope="row"><a href="${serviceUrl(r.id)}">${esc(r.name)}</a></th><td data-l="${T.th1}">${cell(r.c1)}</td><td data-l="${T.th2}">${cell(r.c2)}</td></tr>`).join("\n")}
+${main.map(r => `<tr><th scope="row"><a href="${serviceUrl(r.id)}">${esc(r.name)}</a></th><td data-l="${T.th1}">${cell(r.c1)}</td><td data-l="${T.th2}">${cell(r.c2, r.tiada2nd && T.none)}</td></tr>`).join("\n")}
 </tbody></table></div>
 </section>
 ${other.length ? `<section>

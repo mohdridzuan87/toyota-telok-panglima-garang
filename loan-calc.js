@@ -295,14 +295,7 @@ Insurans: masuk dalam loan (±${i})`,
   }
   calcSet((byId("vios") || calcModels[0] || M[0]).id);
   const want = byId(new URLSearchParams(location.search).get("model") || "");
-  if (want && calcModels.includes(want)) {
-    // Pautan siap isi (bot WhatsApp): ?model=corolla-cross&grade=1&dep=20000 (atau &depPct=15)
-    const q = new URLSearchParams(location.search), gi = parseInt(q.get("grade"), 10);
-    calcSet(want.id, gi >= 0 && gi < want.grades.length ? gi : 0);
-    const dep = parseInt(q.get("dep"), 10), pct = parseFloat(q.get("depPct"));
-    if (dep >= 1000 && dep <= 9999999) { C.depAmt = dep; depBox.value = num(dep); calc(); }
-    else if (pct >= 0 && pct <= 90) { C.depAmt = null; $("cDep").value = Math.round(pct); calc(); }
-  }
+  if (want && calcModels.includes(want)) calcSet(want.id);
   // Desktop: besarkan kalkulator supaya memenuhi tinggi skrin (bahagian bawah hanya nampak bila skrol). Rujukan tinggi tetap supaya tidak melompat bila tukar model.
   const calcBox = document.querySelector(".calc");
   function fitCalc() {

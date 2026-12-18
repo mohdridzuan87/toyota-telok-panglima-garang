@@ -729,6 +729,15 @@ export function buildSeo(root, data) {
   const write = (rel, txt) => { const f = path.join(root, rel); mkdirSync(path.dirname(f), { recursive: true }); const old = existsSync(f) ? readFileSync(f, "utf8").replace(/\r\n/g, "\n") : null; if (old !== txt) writeFileSync(f, txt); };
 
   try { SERVICE = JSON.parse(readFileSync(path.join(root, "data", "service.json"), "utf8")).models || {}; } catch { SERVICE = {}; }
+  // Wan 18 Dis 2026: kereta baru enjin 1.5 service setiap 10,000km / 6 bulan, wajib Compulsory 1st (1,000km) sahaja.
+  // Buang 5,000km dan selangnya (15,000km, 25,000km ...) untuk varian semasa. null = semua varian; kod lama (kereta lama) kekal ikut jadual Toyota.
+  const BARU15 = { vios: ["NGC102"], yaris: ["NSP151"], "vios-grs": ["NSP151"], "vios-hev": null, "yaris-cross": null, "yaris-cross-hev": null, veloz: null };
+  for (const [id, codes] of Object.entries(BARU15)) {
+    if (!SERVICE[id]) continue;
+    SERVICE[id].tiada2nd = true;
+    for (const v of SERVICE[id].variants) if (v.ok && (!codes || codes.includes(v.code)))
+      v.packages = v.packages.map(p => ({ ...p, intervals: p.intervals.filter(([, k]) => k === 1000 || k % 10000 === 0) })).filter(p => p.intervals.length);
+  }
   try { FEAT = JSON.parse(readFileSync(path.join(root, "data", "features.json"), "utf8")); } catch { FEAT = null; }
   const MXNOW = {};
   try { const c = { window: {} }; vm.runInNewContext(readFileSync(path.join(root, "maxcheck", "data.js"), "utf8"), c); for (const g of c.window.MAXCHECK.groups) for (const x of g.models) MXNOW[x.id] = x; } catch { }
