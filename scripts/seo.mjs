@@ -731,7 +731,9 @@ export function buildSeo(root, data) {
   try { SERVICE = JSON.parse(readFileSync(path.join(root, "data", "service.json"), "utf8")).models || {}; } catch { SERVICE = {}; }
   // Wan 18 Dis 2026: kereta baru enjin 1.5 service setiap 10,000km / 6 bulan, wajib Compulsory 1st (1,000km) sahaja.
   // Buang 5,000km dan selangnya (15,000km, 25,000km ...) untuk varian semasa. null = semua varian; kod lama (kereta lama) kekal ikut jadual Toyota.
-  const BARU15 = { vios: ["NGC102"], yaris: ["NSP151"], "vios-grs": ["NSP151"], "vios-hev": null, "yaris-cross": null, "yaris-cross-hev": null, veloz: null };
+  const BARU15 = { vios: ["NGC102"], yaris: ["NSP151"], "vios-grs": ["NSP151"], "vios-hev": null, "yaris-cross": null, "yaris-cross-hev": null, veloz: null,
+    // Wan 19 Dis 2026: 1.8 dan 2.0 sama (1,000km, setiap 10,000km, Advance Plus setiap 40,000km): Corolla, Corolla Cross, Innova Zenix.
+    "corolla-altis": ["ZRE211"], "corolla-gr-sport": ["ZRE211"], "corolla-cross": ["ZSG10"], "corolla-cross-hev": ["ZVG10"], "corolla-cross-gr-s": ["ZSG10"], innova: ["MAGA10"], "innova-zenix-hev": ["MAGH10"] };
   for (const [id, codes] of Object.entries(BARU15)) {
     if (!SERVICE[id]) continue;
     SERVICE[id].tiada2nd = true;
