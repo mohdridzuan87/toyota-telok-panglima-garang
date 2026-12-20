@@ -126,6 +126,8 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
   html.bm a.l-bm.mm-i,html.bm a.l-bm.mm-brand{display:block!important}
   html.bm a.l-bm.mm-wa{display:inline-flex!important}
 }
+/* QR senarai harga (scan terus ke /en/price/) di bawah butang menu telefon / tablet (Wan 21 Dis) */
+@media (max-width:1179.98px),(max-height:500px) and (max-width:950px){.mm-panel::after{content:"";display:block;width:140px;aspect-ratio:600/673;margin-top:26px;background:url(/img/qr-price-list.webp?v=1) center/contain no-repeat}}
 @media (max-height:500px) and (max-width:950px){.mm-i{font-size:17px;padding:10px 0}.mm-foot{margin-top:16px}}
 html.mm-lock .wa-fab,html.mm-lock .float-wa{display:none!important}
 @media (max-width:1179.98px),(max-height:500px) and (max-width:950px){.mm-foot .mm-fsrch{display:none!important}}
