@@ -2,6 +2,18 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
+<!-- English lalai (Wan 21 Dis 2026): pelawat yang datang terus ke "/" (bio TikTok, QR, WhatsApp, taip alamat) dibawa ke /en/.
+     Kekal BM: datang dari enjin carian (Google dah pilih bahasa ikut carian), dari halaman lain laman ini, pernah pilih BM, atau bot carian (supaya "/" terus diindeks). -->
+<script>(function(){try{
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest('a[hreflang="en"],a[data-lang="en"]'))localStorage.removeItem("wjLang");},true);
+if(location.hash==="#maxcheck"||/[?&]maxcheck=/.test(location.search))return;
+if(/bot|crawl|spider|slurp|inspectiontool|lighthouse/i.test(navigator.userAgent))return;
+var u=document.referrer?new URL(document.referrer):null;
+if(u&&u.host===location.host&&!/^\/tt\/?$/.test(u.pathname)){if(/^\/en\//.test(u.pathname))localStorage.setItem("wjLang","bm");return;}
+if(localStorage.getItem("wjLang")==="bm")return;
+if(u&&/^((www|m)\.)?(google|bing|yahoo|duckduckgo|yandex|baidu|ecosia|startpage)\.[a-z.]+$|(^|\.)search\.(yahoo|brave)\.com$|googlequicksearchbox/.test(u.host))return;
+location.replace("/en/"+location.search+location.hash);
+}catch(e){}})();</script>
 <script>(function(){var q=new URLSearchParams(location.search).get("maxcheck");if(q||location.hash==="#maxcheck")location.replace("/maxcheck/"+(q?"?model="+encodeURIComponent(q):""));})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="QLERqrT6OOJUm8DYJESfa52wWw5pV2OJHpbVyvScK1A" />
