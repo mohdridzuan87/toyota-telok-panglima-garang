@@ -108,6 +108,10 @@ html body .srch-hit:hover,html body .srch-hit.on{border-color:#6d28d9;background
   .mm-burger i:first-child{top:15.5px}
   .mm-burger i:nth-child(2){top:21.2px;transition:opacity .2s,transform .3s,top .3s}
   .mm-burger i:last-child{top:27px}
+  /* Wan 21 Dis: 3 garis berdenyut perlahan supaya pengunjung tahu boleh ditekan; henti bila menu dibuka */
+  .mm:not(.open) .mm-burger{animation:mmPulse 2.4s ease-in-out infinite}
+  @keyframes mmPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.mm:not(.open) .mm-burger{animation:none}}
   .mm.open .mm-burger i:first-child{top:22px;transform:rotate(45deg)}
   .mm.open .mm-burger i:last-child{top:22px;transform:rotate(-45deg)}
   .mm-panel{position:fixed;left:0;right:0;top:48px;bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 24px calc(28px + env(safe-area-inset-bottom));background:#fff;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
