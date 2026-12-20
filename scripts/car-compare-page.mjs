@@ -104,7 +104,7 @@ export function carCompareData(root, D, SERVICE, FEAT) {
 
 const GROUPS_MS = { engine: "Enjin", measurements: "Ukuran", inVehicleFeats: "Ciri Dalam Kereta", safety: "Keselamatan" };
 const ROWS_MS = {
-  engine: "Jenis enjin", displacement: "Sesaran enjin", maxout: "Kuasa maksimum", maxtorque: "Tork maksimum", transmission: "Transmisi", suspension: "Jenis suspension (depan / belakang)",
+  engine: "Jenis enjin", displacement: "Kapasiti enjin", maxout: "Kuasa maksimum", maxtorque: "Tork maksimum", transmission: "Transmisi", suspension: "Jenis suspension (depan / belakang)",
   length: "Panjang", width: "Lebar", height: "Tinggi", wheelbase: "Jarak roda (wheelbase)", groundclearance: "Ground clearance", fueltankcapacity: "Kapasiti tangki minyak", bootcapacity: "Kapasiti boot", seating: "Kapasiti tempat duduk (orang)",
   headsupdisplay: "Heads-up Display (HUD)", wirelesscharger: "Port pengecas", digitalinformationdisplay: "Paparan maklumat digital", entertainmentscreen: "Skrin hiburan",
   applecarplayorandroidauto: "Apple CarPlay / Android Auto", smartentry: "Smart Entry",
