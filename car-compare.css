@@ -9,6 +9,8 @@
 .cc-table tbody td{text-align:center;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .cc-table tr.cc-f td{font-size:13px;line-height:1.4}
 .cc-table tr:not(.cc-f) td{white-space:nowrap}
+/* ayat panjang (warranty, "tiada data") mesti pecah baris, jika tidak ia bertindih pada telefon (Wan 21 Dis) */
+.cc-table tr.cc-w td,.cc-table tr td.cc-na{white-space:normal;overflow-wrap:break-word;line-height:1.4}
 .cc-table .cc-na{color:var(--grey);font-weight:500}
 .cc-table .cc-sec th{padding:14px 12px 8px;background:var(--soft);color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-align:left;white-space:normal}
 .cc-table .sc-total td{font-size:15px}
