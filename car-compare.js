@@ -81,7 +81,7 @@
   }
 
   function render() {
-    var cars = sel.filter(function (x) { return x != null; }).map(function (i) { var c = C[i]; return { c: c, mo: monthly(c.price) }; });
+    var cars = sel.filter(function (x) { return x != null; }).map(function (i) { var c = C[i]; return { c: c, mo: monthly(c.price - (c.r || 0)) }; });
     out.textContent = "";
     if (!cars.length) { out.appendChild(el("p", "p-note", L.empty)); return; }
     var n = cars.length, many = n > 1;
@@ -114,8 +114,18 @@
     }
     var minMo = Math.min.apply(null, cars.map(function (x) { return x.mo; }));
     var svs = cars.map(function (x) { return x.c.sv; }).filter(function (v) { return v != null; }), minSv = svs.length ? Math.min.apply(null, svs) : null;
-    var minPrice = Math.min.apply(null, cars.map(function (x) { return x.c.price; }));
-    row(L.price, cars.map(function (x) { return [rm(x.c.price), many && x.c.price === minPrice ? "sc-low" : ""]; }));
+    
+    // harga selepas rebate di bawah harga OTR (Wan 21 Dis 2026); yang paling murah dikira selepas rebate
+    var minNet = Math.min.apply(null, cars.map(function (x) { return x.c.price - (x.c.r || 0); }));
+    row(L.price, cars.map(function (x) { return [rm(x.c.price), many && x.c.price - (x.c.r || 0) === minNet ? "sc-low" : ""]; }));
+    (function (tr) {
+      cars.forEach(function (x, i) {
+        var td = tr.querySelectorAll("td")[i]; if (!td) return;
+        if (!x.c.r) { td.appendChild(el("span", "cc-reb", L.noReb)); return; }
+        td.appendChild(el("span", "cc-net", rm(x.c.price - x.c.r)));
+        td.appendChild(el("span", "cc-reb", L.rebOf.replace("{r}", rm(x.c.r))));
+      });
+    })(body.lastChild);
     row(L.monthly, cars.map(function (x) {
       var low = Math.round(x.mo) === Math.round(minMo);
       return [rm(x.mo), many && low ? "sc-low" : "", many ? (low ? L.low : "+" + rm(x.mo - minMo)) : ""];
