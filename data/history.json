@@ -1,6 +1,6 @@
 {
  "note": "Harga OTR (Individual Private, Semenanjung Malaysia, termasuk SST, tanpa insurans) dan rebate setiap varian Toyota, direkod oleh wanjasni.my daripada laman Toyota Malaysia. g = { 'model|varian': [harga OTR RM, rebate RM] }. Snapshot baharu hanya bila ada perubahan.",
- "checkedAt": "2026-12-15",
+ "checkedAt": "2026-12-22",
  "names": {
   "gr86": "GR86",
   "gr-yaris": "GR Yaris",
@@ -3112,12 +3112,12 @@
  ],
  "liveFrom": "2026-11-24",
  "allNew": {
-  "vios|Vios 1.5 HEV AT": "2026-12-15",
-  "vios|Vios 1.5 HEV GR Sport": "2026-12-15",
-  "yaris-cross|Yaris Cross 1.5S": "2026-12-15",
-  "yaris-cross|Yaris Cross 1.5S HEV": "2026-12-15",
-  "hilux|Hilux D/CAB BEV": "2026-12-15",
-  "bz4x|bZ4X": "2026-12-15",
-  "urban-cruiser|Urban Cruiser": "2026-12-15"
+  "vios|Vios 1.5 HEV AT": "2026-12-22",
+  "vios|Vios 1.5 HEV GR Sport": "2026-12-22",
+  "yaris-cross|Yaris Cross 1.5S": "2026-12-22",
+  "yaris-cross|Yaris Cross 1.5S HEV": "2026-12-22",
+  "hilux|Hilux D/CAB BEV": "2026-12-22",
+  "bz4x|bZ4X": "2026-12-22",
+  "urban-cruiser|Urban Cruiser": "2026-12-22"
  }
 }
