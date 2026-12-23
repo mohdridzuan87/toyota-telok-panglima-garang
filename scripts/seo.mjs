@@ -248,6 +248,7 @@ ${body}
     <div class="p-me"><img src="/img/wan-card-white.webp?v=2" alt="Wan Jasni, Toyota Sales Advisor" width="64" height="84" loading="lazy">
       <div><b>Wan Jasni</b><span>Toyota Sales Advisor · Panglima City Motor Sdn Bhd</span><span>Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor</span></div></div>
     ${waBtn(waMsg, "WhatsApp 016-331 3607")}
+    <p class="p-flinks">${lang === "ms" ? `<a href="${urlOf(lang)}">Senarai Harga Toyota 2026</a> · <a href="/pricelist/?lang=bm">Senarai Harga Rasmi (gambar)</a> · <a href="${rebateUrl(lang)}">Rebate Toyota</a> · <a href="${loanUrl(lang)}">Loan Calculator</a>` : `<a href="${urlOf(lang)}">Toyota Price List 2026</a> · <a href="/pricelist/">Official Price List (images)</a> · <a href="${rebateUrl(lang)}">Toyota Rebate</a> · <a href="${loanUrl(lang)}">${T.navCalc}</a>`}</p>
     <p>${foot || T.foot(date)}</p>
     <p>${T.privacy}</p>
   </div>
@@ -436,8 +437,8 @@ const SHEETS = {
   },
   pl: {
     dir: "pricelist", section: "pricelist", crumb: "Price", global: "PRICELIST",
-    title: y => `Toyota Price List ${y} Peninsular Malaysia, All Models | Wan Jasni`,
-    titleBm: y => `Senarai Harga Toyota ${y} Semenanjung, Semua Model | Wan Jasni`,
+    title: y => `Toyota Price List ${y} Malaysia, Official Senarai Harga`,
+    titleBm: y => `Senarai Harga Rasmi Toyota ${y} Semenanjung, Semua Model`,
     desc: n => `Official Toyota price lists for ${n} models in Peninsular Malaysia: every variant, on-the-road price and colour. View instantly, share on WhatsApp or save the image. Senarai harga rasmi Toyota.`,
     eye: "Peninsular Malaysia", h1: ["Toyota price list", "Senarai harga Toyota"],
     lead: (dEn, dBm) => [`Choose your model to see its official price list straight away, then share it on WhatsApp or save the image. Peninsular Malaysia only, from the price list on the Toyota Malaysia website (checked ${dEn}). Prices may change at any time.`, `Tekan model kereta awak, terus keluar senarai harga rasmi, boleh kongsi ke WhatsApp atau simpan gambarnya. Untuk Semenanjung Malaysia sahaja, ikut senarai harga di laman Toyota Malaysia (semakan ${dBm}). Harga boleh berubah bila-bila masa.`],
@@ -558,6 +559,7 @@ ${kind === "mx" ? careSection(L) : ""}
     <div class="p-me"><img src="/img/wan-card-white.webp?v=2" alt="Wan Jasni, Toyota Sales Advisor" width="64" height="84" loading="lazy">
       <div><b>Wan Jasni</b><span>Toyota Sales Advisor · Panglima City Motor Sdn Bhd</span><span>Lot 7159, Jalan Klang, Batu 8, 42500 Telok Panglima Garang, Selangor</span></div></div>
     ${waFoot}
+    <p class="p-flinks">${A("", "/en/price/", "/harga/", "Toyota Price List 2026", "Senarai Harga Toyota 2026")} · ${A("", "/pricelist/", "/pricelist/?lang=bm", "Official Price List (images)", "Senarai Harga Rasmi (gambar)")} · ${A("", rebateUrl("en"), rebateUrl("ms"), "Toyota Rebate", "Rebate Toyota")} · ${A("", loanUrl("en"), loanUrl("ms"), E.navCalc, M.navCalc)}</p>
     <p>${L(E.foot(ctx.date.en), M.foot(ctx.date.ms))}</p>
     <p>${L(E.privacy, M.privacy)}</p>
   </div>
@@ -611,7 +613,8 @@ function homeBlock(lang, D, ctx) {
     <ul class="price-index">
 ${D.models.map(m => `      <li><a href="${urlOf(lang, m.id).slice(lang === "en" ? 4 : 1)}">${homeSide(m)}<b>Toyota ${esc(m.name)}</b><span>${T.fromW} ${rm(Math.min(...m.grades.map(g => g.price)))}*</span></a></li>`).join("\n")}
     </ul>
-    <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>${Object.keys(SERVICE).length ? `\n    <p class="price-all"><a href="${lang === "en" ? "../maxcheck/" : "maxcheck/?lang=bm"}">${serviceHubText(lang)} →</a></p>` : ""}${REBATE ? `\n    <p class="price-all"><a href="${rebateUrl(lang).slice(lang === "en" ? 4 : 1)}">${rebateText(lang, T.month(REBATE.month))} →</a></p>` : ""}
+    <p class="price-all"><a href="${urlOf(lang).slice(lang === "en" ? 4 : 1)}">${T.homeAll}</a></p>
+    <p class="price-all"><a href="${lang === "en" ? "../pricelist/" : "pricelist/?lang=bm"}">${lang === "en" ? "Official Toyota price list 2026 (images) →" : "Senarai harga rasmi Toyota 2026 (gambar) →"}</a></p>${Object.keys(SERVICE).length ? `\n    <p class="price-all"><a href="${lang === "en" ? "../maxcheck/" : "maxcheck/?lang=bm"}">${serviceHubText(lang)} →</a></p>` : ""}${REBATE ? `\n    <p class="price-all"><a href="${rebateUrl(lang).slice(lang === "en" ? 4 : 1)}">${rebateText(lang, T.month(REBATE.month))} →</a></p>` : ""}
     <p class="price-all"><a href="${loanUrl(lang).slice(lang === "en" ? 4 : 1)}">${loanText(lang)} →</a></p>${Object.keys(SERVICE).length ? `
     <p class="price-all"><a href="${serviceCostUrl(lang).slice(lang === "en" ? 4 : 1)}">${serviceCostText(lang)} →</a></p>
     <p class="price-all"><a href="${compareUrl(lang).slice(lang === "en" ? 4 : 1)}">${compareText(lang)} →</a></p>` : ""}

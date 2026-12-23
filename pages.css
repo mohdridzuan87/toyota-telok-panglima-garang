@@ -121,6 +121,7 @@ main section.p-cta{background:var(--soft);border-radius:22px;padding:28px 20px;t
 .p-me b{display:block;color:var(--ink);font-size:15px}
 .p-me span{display:block}
 .p-foot p{margin-top:16px}
+.p-flinks a{color:var(--grey);text-decoration:underline;text-underline-offset:2px}.p-flinks a:hover{color:var(--ink,#1d1d1f)}
 
 @media (max-width:760px){
   .p-hide{display:none}
