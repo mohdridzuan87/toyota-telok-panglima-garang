@@ -60,8 +60,8 @@ const TXT = {
     waMsg: n => `Salam Wan Jasni, saya nak tanya pasal Toyota ${n}.`, waGeneral: "Salam Wan Jasni, saya nak tanya pasal kereta Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
-    title: (n, y, van) => van ? `Harga Toyota ${n} ${y} | Wan Jasni` : `Harga Toyota ${n} ${y} & Ansuran Bulanan | Wan Jasni`,
-    desc: (n, y, from, date, van) => `Harga OTR Toyota ${n} ${y} dari ${from} (Semenanjung, tanpa rebate*), rebate semasa, warna${van ? "" : " dan anggaran ansuran bulanan"}. Semakan ${date}. WhatsApp Wan Jasni.`,
+    title: (n, y, van, from, mp) => [`Harga Toyota ${n} ${y} dari ${from}, Ansuran ±${mp}/Bulan`, `Harga Toyota ${n} ${y} dari ${from}, ±${mp}/Bulan`, `Harga Toyota ${n} ${y} dari ${from} | Wan Jasni`, `Harga Toyota ${n} ${y} dari ${from}`].filter(t => van ? /Wan Jasni|^Harga Toyota [^,]*dari [^,]*$/.test(t) : true).find(t => t.length <= 60) || `Harga Toyota ${n} ${y}`,
+    desc: (n, y, from, date, van, x) => `Harga OTR Toyota ${n} ${y} dari ${from} sebelum rebate*, Semenanjung${van ? "" : `, ansuran ±${x.mp} sebulan`}${x.reb ? `, promo ${x.mo} sehingga ${x.reb}*` : ""}. Semua varian dan warna, semakan ${date}.`,
     h1: (n, y) => `Harga Toyota ${n} ${y}`,
     lead: (n, from, to, count, date) => count > 1
       ? `Harga on-the-road Toyota ${n} bermula <b>${from}</b> sampai <b>${to}</b> untuk ${count} varian (Semenanjung, tanpa rebate*, semakan ${date}).`
@@ -96,8 +96,8 @@ const TXT = {
     ],
     ctaH: n => `Nak harga penuh Toyota ${n} untuk warna pilihan awak?`, ctaP: "WhatsApp je Wan Jasni untuk tanya cara booking, berapa lama prosesnya dan anggaran masa dapat kereta. Wan Jasni juga boleh tolong semak loan dengan bank.",
     others: "Harga model Toyota lain", fromW: "dari",
-    hubTitle: (mo, y) => `Senarai Harga Toyota ${y} Semenanjung | Wan Jasni`,
-    hubDesc: (count, date) => `Senarai harga on-the-road ${count} model Toyota di Semenanjung Malaysia, setiap varian dengan rebate semasa dan anggaran ansuran bulanan. Semakan ${date}.`,
+    hubTitle: (mo, y) => `Senarai Harga Toyota ${y}: Ansuran Bulanan & Rebate`,
+    hubDesc: (count, date, y) => `Senarai harga OTR ${count} model Toyota ${y} di Semenanjung: Vios, Yaris, Veloz, Hilux, Fortuner dll, dengan ansuran bulanan dan rebate. Semakan ${date}.`,
     hubH1: y => `Senarai Harga Toyota ${y}`,
     hubLead: (count, vars, date) => `Harga on-the-road rasmi Toyota untuk <b>${count} model (${vars} varian)</b> di Semenanjung Malaysia, semakan ${date}. Tekan nama model untuk tengok warna, soalan lazim dan anggaran ansuran.`,
     homeEye: "Senarai harga", homeH2: mo => `<b>Harga Toyota</b> ${mo}`,
@@ -114,8 +114,8 @@ const TXT = {
     waMsg: n => `Hi Wan Jasni, I'd like to ask about the Toyota ${n}.`, waGeneral: "Hi Wan Jasni, I'd like to ask about a Toyota.",
     type: { Sedan: "Sedan", Hatchback: "Hatchback", SUV: "SUV", MPV: "MPV", Pickup: "Pickup", Van: "Van", Coupe: "Coupe" },
     fuel: { Petrol: "Petrol", HEV: "HEV", Diesel: "Diesel", EV: "Electric (EV)" },
-    title: (n, y, van) => van ? `Toyota ${n} Price ${y} Malaysia | Wan Jasni` : `Toyota ${n} Price ${y} & Monthly Instalment | Wan Jasni`,
-    desc: (n, y, from, date, van) => `Toyota ${n} ${y} on-the-road price from ${from} (Peninsular Malaysia, before rebate*), current rebate, colours${van ? "" : " and estimated monthly instalment"}. Checked ${date}.`,
+    title: (n, y, van, from, mp) => [`Toyota ${n} Price ${y}: From ${from}, ±${mp}/Month`, `Toyota ${n} Price ${y} Malaysia, From ${from}`, `Toyota ${n} Price ${y} Malaysia | Wan Jasni`].filter(t => van ? !/\/Month/.test(t) : true).find(t => t.length <= 60) || `Toyota ${n} Price ${y}`,
+    desc: (n, y, from, date, van, x) => `Toyota ${n} ${y} price from ${from} before rebate*, Peninsular Malaysia${van ? "" : `, instalment ±${x.mp} a month`}${x.reb ? `, ${x.mo} promo up to ${x.reb}*` : ""}. All variants and colours, checked ${date}.`,
     h1: (n, y) => `Toyota ${n} price ${y}`,
     lead: (n, from, to, count, date) => count > 1
       ? `The Toyota ${n} on-the-road price ranges from <b>${from}</b> to <b>${to}</b> across ${count} variants (Peninsular Malaysia, before rebate*, checked ${date}).`
@@ -150,8 +150,8 @@ const TXT = {
     ],
     ctaH: n => `Want the full Toyota ${n} price for your colour?`, ctaP: "WhatsApp Wan Jasni to ask how booking works, how long the process takes and the estimated time to get the car. Wan Jasni can also help check your loan with the bank.",
     others: "Other Toyota model prices", fromW: "from",
-    hubTitle: (mo, y) => `Toyota Price List ${y} Malaysia | Wan Jasni`,
-    hubDesc: (count, date) => `On-the-road prices for ${count} Toyota models in Peninsular Malaysia, every variant with current rebate and estimated monthly instalment. Checked ${date}.`,
+    hubTitle: (mo, y) => `Toyota Price List ${y} Malaysia: Monthly Instalment & Rebate`,
+    hubDesc: (count, date, y) => `${y} Toyota price list, ${count} models in Peninsular Malaysia: Vios, Yaris, Veloz, Hilux, Fortuner and more, with monthly instalment and rebate. Checked ${date}.`,
     hubH1: y => `Toyota Price List ${y}`,
     hubLead: (count, vars, date) => `Official Toyota on-the-road prices for <b>${count} models (${vars} variants)</b> in Peninsular Malaysia, checked ${date}. Select a model for colours, common questions and instalment estimates.`,
     homeEye: "Price list", homeH2: mo => `<b>Toyota prices</b> ${mo}`,
@@ -380,7 +380,7 @@ ${!hasView && colourBlocks ? `<section>
       seller: { "@type": "AutoDealer", name: "Panglima City Motor Sdn Bhd", telephone: "+60163313607", url: HOME + "/" } }
   };
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
-  return shell(lang, { id: m.id, title: T.title(n, ctx.year, van), desc: T.desc(n, ctx.year, from, ctx.date[lang], van), body,
+  return shell(lang, { id: m.id, title: T.title(n, ctx.year, van, from, van ? "" : rm(monthly(cheapest))), desc: T.desc(n, ctx.year, from, ctx.date[lang], van, { mp: van ? "" : rm(monthly(cheapest)), mo: ctx.month[lang], reb: maxReb ? (CHOICE[m.id] ? choiceR(CHOICE[m.id]).worth : maxReb) : "" }), body,
     jsonld: [crumbs([[T.navHome, T.home], [T.navList, urlOf(lang)], ["Toyota " + n, urlOf(lang, m.id)]]), carLd, faqLd], date: ctx.date[lang], waMsg: T.waMsg(n), v: ctx.v });
 }
 
@@ -593,7 +593,7 @@ ${D.models.map(m => `<section id="${m.id}">
 <p class="p-note">${T.assume(ctx.month[lang])}</p>
 <div class="p-actions"><a class="p-btn p-blue" href="${loanUrl(lang)}">${T.calcFull}</a>${REBATE ? `<a class="p-btn p-ghost" href="${rebateUrl(lang)}">${rebateText(lang, T.month(REBATE.month))}</a>` : ""}${waBtn(T.waGeneral, T.wa)}</div>`;
   const listLd = { "@context": "https://schema.org", "@type": "ItemList", name: T.hubH1(ctx.year, ctx.month[lang]), itemListElement: D.models.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: "Toyota " + m.name, url: HOME + urlOf(lang, m.id) })) };
-  return shell(lang, { id: "", title: T.hubTitle(ctx.month[lang], ctx.year), desc: T.hubDesc(D.models.length, ctx.date[lang]), body,
+  return shell(lang, { id: "", title: T.hubTitle(ctx.month[lang], ctx.year), desc: T.hubDesc(D.models.length, ctx.date[lang], ctx.year), body,
     jsonld: [crumbs([[T.navHome, T.home], [T.navList, urlOf(lang)]]), listLd], date: ctx.date[lang], waMsg: T.waGeneral, v: ctx.v });
 }
 
