@@ -67,7 +67,19 @@ export function buildLoanCalcJs(appJs) {
   }
   ${calc.trim()}
   const want = byId(new URLSearchParams(location.search).get("model") || "");
-  if (want && calcModels.includes(want)) calcSet(want.id);
+  if (want && calcModels.includes(want)) {
+    // Pautan siap isi (bot WhatsApp): ?model=corolla-cross&grade=1&dep=20000 (atau &depPct=15), pilihan &ins=1 &book=0 &years=7
+    const q = new URLSearchParams(location.search), gi = parseInt(q.get("grade"), 10);
+    calcSet(want.id, gi >= 0 && gi < want.grades.length ? gi : 0);
+    const dep = parseInt(q.get("dep"), 10), pct = parseFloat(q.get("depPct"));
+    const book = parseInt(q.get("book"), 10), yrs = parseInt(q.get("years"), 10);
+    if (book >= 0 && book <= 5000) $("cBook").value = book;
+    if (yrs >= 1 && yrs <= 9) $("cYears").value = yrs;
+    if (q.get("ins") === "1") $("cInsLoan").checked = true;
+    if (dep >= 0 && dep <= 9999999) { C.depAmt = dep; depBox.value = num(dep); }
+    else if (pct >= 0 && pct <= 90) { C.depAmt = null; $("cDep").value = Math.round(pct); }
+    calc();
+  }
   // Desktop: besarkan kalkulator supaya memenuhi tinggi skrin (bahagian bawah hanya nampak bila skrol). Rujukan tinggi tetap supaya tidak melompat bila tukar model.
   const calcBox = document.querySelector(".calc");
   function fitCalc() {
