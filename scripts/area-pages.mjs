@@ -42,8 +42,8 @@ const S = {
     title: (a, km) => [`Toyota ${a}: Harga, Rebate & Showroom ${km} km | Wan Jasni`, `Toyota ${a}: Harga, Rebate & Showroom ${km} km`].find(t => t.length <= 60) || `Toyota ${a}: Sales Advisor Wan Jasni`,
     desc: (a, min, km, date) => `Sales Advisor Toyota untuk ${a}, Wan Jasni: showroom Panglima City Motor, Telok Panglima Garang, ${km} km (${min} minit). WhatsApp 016-331 3607. Harga OTR, rebate dan loan calculator.`,
     eye: a => `Untuk pelanggan ${a}`, upd: d => `Dikemas kini: ${d}`,
-    h1: a => `Toyota ${a}: Sales Advisor Wan Jasni`,
-    lead: (a, min, km) => `Cari Toyota ${a}? Wan Jasni ialah Sales Advisor Toyota di Panglima City Motor, Telok Panglima Garang. Dari ${a} ke showroom ${km} km, lebih kurang <b>${min} minit</b> memandu. Tanya harga, rebate dan loan terus melalui WhatsApp dulu, tak perlu datang berkali-kali.`,
+    h1: a => `Toyota ${a}: Sales Advisor Wan Jasni (Dealer Panglima City Motor)`,
+    lead: (a, min, km) => `Cari Toyota ${a}, dealer atau showroom? Wan Jasni ialah Sales Advisor Toyota di Panglima City Motor, dealer Toyota di Telok Panglima Garang. Dari ${a} ke showroom ${km} km, lebih kurang <b>${min} minit</b> memandu. Tanya harga, rebate dan loan terus melalui WhatsApp dulu, tak perlu datang berkali-kali.`,
     factsH: a => `Dari ${a} Ke Showroom`,
     fDist: "Jarak", fTime: "Masa memandu", fRoute: "Laluan terpantas", fAlt: "Laluan kedua", fToll: "Tol", fAddr: "Alamat",
     tollYes: "Ada (laluan terpantas)", tollNo: "Google Maps tak tandakan tol pada laluan terpantas ini",
@@ -78,8 +78,8 @@ const S = {
     title: (a, km) => [`Toyota ${a}: Price, Rebate & Showroom ${km} km | Wan Jasni`, `Toyota ${a}: Price, Rebate & Showroom ${km} km`].find(t => t.length <= 60) || `Toyota ${a} Sales Advisor | Wan Jasni`,
     desc: (a, min, km, date) => `Toyota Sales Advisor for ${a}, Wan Jasni: Panglima City Motor showroom in Telok Panglima Garang, ${km} km (${min} min) from ${a}. WhatsApp 016-331 3607. OTR prices, rebates and loan calculator.`,
     eye: a => `For ${a} customers`, upd: d => `Updated: ${d}`,
-    h1: a => `Toyota ${a} Sales Advisor: Wan Jasni`,
-    lead: (a, min, km) => `Looking for Toyota ${a}? Wan Jasni is a Toyota Sales Advisor at Panglima City Motor, Telok Panglima Garang. From ${a} the showroom is ${km} km, about <b>${min} minutes</b> by car. Ask about prices, rebates and loans on WhatsApp first so you do not have to make repeated trips.`,
+    h1: a => `Toyota ${a} Sales Advisor: Wan Jasni (Panglima City Motor Dealer)`,
+    lead: (a, min, km) => `Looking for a Toyota dealer or showroom near ${a}? Wan Jasni is a Toyota Sales Advisor at Panglima City Motor, a Toyota dealer in Telok Panglima Garang. From ${a} the showroom is ${km} km, about <b>${min} minutes</b> by car. Ask about prices, rebates and loans on WhatsApp first so you do not have to make repeated trips.`,
     factsH: a => `From ${a} To The Showroom`,
     fDist: "Distance", fTime: "Driving time", fRoute: "Fastest route", fAlt: "Second route", fToll: "Tolls", fAddr: "Address",
     tollYes: "Yes (fastest route)", tollNo: "Google Maps shows no tolls on this fastest route",
@@ -161,10 +161,18 @@ export function areaPage(lang, a, ctx, h) {
   <div class="p-actions">${near.map(o => `<a class="p-btn p-ghost" href="${areaUrl(lang, o.id)}">${T.link(o.name)}</a>`).join("")}</div>
 </section>`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) };
+  const dealerLd = {
+    "@context": "https://schema.org", "@type": "AutoDealer", name: "Panglima City Motor Sdn Bhd", url: home.startsWith("http") ? home : "https://wanjasni.my" + home,
+    telephone: "+60163313607", image: "https://wanjasni.my/img/og.jpg?v=3",
+    address: { "@type": "PostalAddress", streetAddress: "Lot 7159, Jalan Klang, Batu 8", addressLocality: "Telok Panglima Garang", postalCode: "42500", addressRegion: "Selangor", addressCountry: "MY" },
+    areaServed: [{ "@type": "City", name: n }, { "@type": "AdministrativeArea", name: "Selangor" }],
+    brand: { "@type": "Brand", name: "Toyota" },
+    employee: { "@type": "Person", name: "Wan Jasni", jobTitle: "Toyota Sales Advisor" }
+  };
   return shell(lang, {
     title: T.title(n, a.km), desc: T.desc(n, a.min, a.km, date), body, bodyClass: "lc-page", cur: "pl", foot: T.foot(date),
     paths: { ms: areaUrl("ms", a.id), en: areaUrl("en", a.id) }, head: `<link rel="stylesheet" href="/loan.css?v=${css}">\n`,
-    jsonld: [crumbs([[navHome, home], [T.crumb(n), areaUrl(lang, a.id)]]), faqLd], date, waMsg: T.wa(n), v: ctx.v
+    jsonld: [crumbs([[navHome, home], [T.crumb(n), areaUrl(lang, a.id)]]), dealerLd, faqLd], date, waMsg: T.wa(n), v: ctx.v
   });
 }
 
