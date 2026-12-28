@@ -39,8 +39,8 @@ const LOCAL = {
 const S = {
   ms: {
     crumb: a => `Toyota ${a}`,
-    title: a => `Toyota ${a}: Sales Advisor Wan Jasni`,
-    desc: (a, min, km, date) => `Toyota ${a}: Sales Advisor Wan Jasni, ${km} km (${min} minit) ke showroom Telok Panglima Garang. Harga OTR, rebate, loan calculator dan harga service.`,
+    title: (a, km) => [`Toyota ${a}: Harga, Rebate & Showroom ${km} km | Wan Jasni`, `Toyota ${a}: Harga, Rebate & Showroom ${km} km`].find(t => t.length <= 60) || `Toyota ${a}: Sales Advisor Wan Jasni`,
+    desc: (a, min, km, date) => `Sales Advisor Toyota untuk ${a}, Wan Jasni: showroom Panglima City Motor, Telok Panglima Garang, ${km} km (${min} minit). WhatsApp 016-331 3607. Harga OTR, rebate dan loan calculator.`,
     eye: a => `Untuk pelanggan ${a}`, upd: d => `Dikemas kini: ${d}`,
     h1: a => `Toyota ${a}: Sales Advisor Wan Jasni`,
     lead: (a, min, km) => `Cari Toyota ${a}? Wan Jasni ialah Sales Advisor Toyota di Panglima City Motor, Telok Panglima Garang. Dari ${a} ke showroom ${km} km, lebih kurang <b>${min} minit</b> memandu. Tanya harga, rebate dan loan terus melalui WhatsApp dulu, tak perlu datang berkali-kali.`,
@@ -75,8 +75,8 @@ const S = {
   },
   en: {
     crumb: a => `Toyota ${a}`,
-    title: a => `Toyota ${a} Sales Advisor | Wan Jasni`,
-    desc: (a, min, km, date) => `Toyota Sales Advisor for ${a} customers: ${km} km, about ${min} minutes to the Telok Panglima Garang showroom. OTR prices, rebates, loan calculator and service prices. Checked ${date}.`,
+    title: (a, km) => [`Toyota ${a}: Price, Rebate & Showroom ${km} km | Wan Jasni`, `Toyota ${a}: Price, Rebate & Showroom ${km} km`].find(t => t.length <= 60) || `Toyota ${a} Sales Advisor | Wan Jasni`,
+    desc: (a, min, km, date) => `Toyota Sales Advisor for ${a}, Wan Jasni: Panglima City Motor showroom in Telok Panglima Garang, ${km} km (${min} min) from ${a}. WhatsApp 016-331 3607. OTR prices, rebates and loan calculator.`,
     eye: a => `For ${a} customers`, upd: d => `Updated: ${d}`,
     h1: a => `Toyota ${a} Sales Advisor: Wan Jasni`,
     lead: (a, min, km) => `Looking for Toyota ${a}? Wan Jasni is a Toyota Sales Advisor at Panglima City Motor, Telok Panglima Garang. From ${a} the showroom is ${km} km, about <b>${min} minutes</b> by car. Ask about prices, rebates and loans on WhatsApp first so you do not have to make repeated trips.`,
@@ -162,7 +162,7 @@ export function areaPage(lang, a, ctx, h) {
 </section>`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) };
   return shell(lang, {
-    title: T.title(n), desc: T.desc(n, a.min, a.km, date), body, bodyClass: "lc-page", cur: "pl", foot: T.foot(date),
+    title: T.title(n, a.km), desc: T.desc(n, a.min, a.km, date), body, bodyClass: "lc-page", cur: "pl", foot: T.foot(date),
     paths: { ms: areaUrl("ms", a.id), en: areaUrl("en", a.id) }, head: `<link rel="stylesheet" href="/loan.css?v=${css}">\n`,
     jsonld: [crumbs([[navHome, home], [T.crumb(n), areaUrl(lang, a.id)]]), faqLd], date, waMsg: T.wa(n), v: ctx.v
   });
