@@ -5,7 +5,9 @@ name: Kemas kini senarai harga rasmi (pricelist)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "55 0 1,2,3,4,7,15,22,28 * *"
+    - cron: "40 0 1 * *"
+      timezone: "Asia/Kuala_Lumpur"
+    - cron: "55 0 2,3,4,7,15,22,28 * *"
       timezone: "Asia/Kuala_Lumpur"
     - cron: "25 3 1,2,3,4,7,15,22,28 * *"
       timezone: "Asia/Kuala_Lumpur"
