@@ -1,6 +1,6 @@
 {
  "note": "Harga OTR (Individual Private, Semenanjung Malaysia, termasuk SST, tanpa insurans) dan rebate setiap varian Toyota, direkod oleh wanjasni.my daripada laman Toyota Malaysia. g = { 'model|varian': [harga OTR RM, rebate RM] }. Snapshot baharu hanya bila ada perubahan.",
- "checkedAt": "2026-12-28",
+ "checkedAt": "2027-01-01",
  "names": {
   "gr86": "GR86",
   "gr-yaris": "GR Yaris",
@@ -3108,16 +3108,192 @@
      0
     ]
    }
+  },
+  {
+   "d": "2027-01-01",
+   "month": "January 2027",
+   "g": {
+    "vios|Vios 1.5E AT": [
+     90600,
+     12000
+    ],
+    "vios|Vios 1.5G AT": [
+     96600,
+     12000
+    ],
+    "vios|Vios 1.5 HEV AT": [
+     103900,
+     14000
+    ],
+    "vios|Vios 1.5 HEV GR Sport": [
+     109900,
+     12000
+    ],
+    "yaris|Yaris 1.5E AT": [
+     90400,
+     7500,
+     5000
+    ],
+    "yaris|Yaris 1.5G AT": [
+     96400,
+     7500,
+     5000
+    ],
+    "yaris-cross|Yaris Cross 1.5S": [
+     99900,
+     3500
+    ],
+    "yaris-cross|Yaris Cross 1.5S HEV": [
+     109900,
+     3500
+    ],
+    "corolla|Corolla 1.8G": [
+     144800,
+     18000
+    ],
+    "corolla|Corolla GR Sport": [
+     149800,
+     18000
+    ],
+    "corolla-cross|Corolla Cross 1.8V AT": [
+     133800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV": [
+     140800,
+     13000
+    ],
+    "corolla-cross|Corolla Cross HEV GR Sport": [
+     148800,
+     13000
+    ],
+    "camry|Camry 2.5V AT": [
+     221800,
+     20000
+    ],
+    "camry|Camry 2.5 HEV": [
+     248800,
+     12000
+    ],
+    "veloz|Veloz 1.5 AT": [
+     95000,
+     5000
+    ],
+    "zenix|Innova Zenix 2.0V": [
+     165000,
+     10000
+    ],
+    "zenix|Innova Zenix 2.0 HEV": [
+     202000,
+     11000
+    ],
+    "fortuner|Fortuner 2.4 AT 4WD": [
+     195880,
+     11000
+    ],
+    "fortuner|Fortuner 2.7 SRZ AT 4WD": [
+     202880,
+     11000
+    ],
+    "fortuner|Fortuner 2.8 VRZ AT 4WD": [
+     241880,
+     11000
+    ],
+    "hilux|Hilux Single Cab 2.4 MT 4WD": [
+     104880,
+     9000
+    ],
+    "hilux|Hilux Double Cab 2.4E MT 4WD": [
+     117880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4E AT 4WD": [
+     119880,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.4V AT 4WD": [
+     149580,
+     14000
+    ],
+    "hilux|Hilux Double Cab 2.8 Rogue AT 4WD": [
+     163080,
+     14000
+    ],
+    "hilux|Hilux GR Sport": [
+     173280,
+     14000
+    ],
+    "hilux|Hilux D/CAB BEV": [
+     226300,
+     80000
+    ],
+    "hiace|Hiace Panel Van 3.0 Turbo Diesel": [
+     127800,
+     0
+    ],
+    "hiace-slwb|Hiace SLWB 2.8 Turbo Diesel": [
+     172000,
+     0
+    ],
+    "harrier|Harrier 2.5 HEV": [
+     289000,
+     0
+    ],
+    "bz4x|bZ4X": [
+     220000,
+     40000
+    ],
+    "urban-cruiser|Urban Cruiser": [
+     198000,
+     0
+    ],
+    "alphard|Alphard 2.4T Executive Lounge": [
+     548000,
+     0
+    ],
+    "vellfire|Vellfire 2.5": [
+     448000,
+     0
+    ],
+    "vellfire|Vellfire 2.5 HEV AT Executive Lounge": [
+     549900,
+     0
+    ],
+    "gr86|GR86 M/T": [
+     296000,
+     0
+    ],
+    "gr86|GR86 A/T": [
+     306000,
+     0
+    ],
+    "gr-yaris|GR Yaris M/T": [
+     315600,
+     0
+    ],
+    "gr-yaris|GR Yaris A/T": [
+     325600,
+     0
+    ],
+    "gr-corolla|GR Corolla M/T": [
+     368950,
+     0
+    ],
+    "gr-corolla|GR Corolla A/T": [
+     378950,
+     0
+    ]
+   }
   }
  ],
  "liveFrom": "2026-11-24",
  "allNew": {
-  "vios|Vios 1.5 HEV AT": "2026-12-28",
-  "vios|Vios 1.5 HEV GR Sport": "2026-12-28",
-  "yaris-cross|Yaris Cross 1.5S": "2026-12-28",
-  "yaris-cross|Yaris Cross 1.5S HEV": "2026-12-28",
-  "hilux|Hilux D/CAB BEV": "2026-12-28",
-  "bz4x|bZ4X": "2026-12-28",
-  "urban-cruiser|Urban Cruiser": "2026-12-28"
+  "vios|Vios 1.5 HEV AT": "2027-01-01",
+  "vios|Vios 1.5 HEV GR Sport": "2027-01-01",
+  "yaris-cross|Yaris Cross 1.5S": "2027-01-01",
+  "yaris-cross|Yaris Cross 1.5S HEV": "2027-01-01",
+  "hilux|Hilux D/CAB BEV": "2027-01-01",
+  "bz4x|bZ4X": "2027-01-01",
+  "urban-cruiser|Urban Cruiser": "2027-01-01"
  }
 }
