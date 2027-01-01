@@ -122,7 +122,7 @@ Price facts (data checked 1 January 2027):
 - [Toyota Innova Zenix](https://wanjasni.my/en/price/zenix/): MPV, OTR RM165,000 to RM202,000 (2 variants), January 2027 rebate up to RM11,000. Bahasa Malaysia: https://wanjasni.my/harga/zenix/
 - [Toyota Fortuner](https://wanjasni.my/en/price/fortuner/): SUV, OTR RM195,880 to RM241,880 (3 variants), January 2027 rebate up to RM11,000. Bahasa Malaysia: https://wanjasni.my/harga/fortuner/
 - [Toyota Hilux](https://wanjasni.my/en/price/hilux/): Pickup, OTR RM104,880 to RM226,300 (7 variants), January 2027 rebate up to RM80,000. Bahasa Malaysia: https://wanjasni.my/harga/hilux/
-- [Toyota Hiace](https://wanjasni.my/en/price/hiace/): Van, OTR RM127,800 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/hiace/
+- [Toyota Hiace](https://wanjasni.my/en/price/hiace/): Van, OTR RM128,352 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/hiace/
 - [Toyota Hiace SLWB](https://wanjasni.my/en/price/hiace-slwb/): Van, OTR RM172,000 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/hiace-slwb/
 - [Toyota Harrier](https://wanjasni.my/en/price/harrier/): SUV, OTR RM289,000 (1 variant). Bahasa Malaysia: https://wanjasni.my/harga/harrier/
 - [Toyota bZ4X](https://wanjasni.my/en/price/bz4x/): SUV, OTR RM220,000 (1 variant), January 2027 rebate up to RM40,000. Bahasa Malaysia: https://wanjasni.my/harga/bz4x/

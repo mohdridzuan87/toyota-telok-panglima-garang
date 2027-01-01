@@ -192,95 +192,6 @@
    }
   ]
  },
- "/content/dam/malaysia/price-list-maintenance-packages/hilux/july-2026/v3/1.0-pm-(ipte)-hilux-price-list.pdf": {
-  "cols": [
-   "HILUX D/CAB GR-S",
-   "HILUX D/CAB",
-   "HILUX S/CAB"
-  ],
-  "rows": [
-   {
-    "name": "Crimson Spark Red Metallic",
-    "code": "3T6",
-    "price": 0,
-    "avail": [
-     true,
-     true,
-     false
-    ]
-   },
-   {
-    "name": "Attitude Black",
-    "code": "218",
-    "price": 0,
-    "avail": [
-     true,
-     true,
-     false
-    ]
-   },
-   {
-    "name": "Super White 2",
-    "code": "040",
-    "price": 0,
-    "avail": [
-     true,
-     true,
-     false
-    ]
-   },
-   {
-    "name": "Bronze Mica Metallic",
-    "code": "4T3",
-    "price": 0,
-    "avail": [
-     false,
-     true,
-     false
-    ]
-   },
-   {
-    "name": "Phantom Brown Metallic",
-    "code": "4W9",
-    "price": 0,
-    "avail": [
-     false,
-     true,
-     false
-    ]
-   },
-   {
-    "name": "Medium Silver Metallic",
-    "code": "1F8",
-    "price": 0,
-    "avail": [
-     false,
-     true,
-     false
-    ]
-   },
-   {
-    "name": "Silver Metallic",
-    "code": "1D4",
-    "price": 0,
-    "avail": [
-     false,
-     true,
-     false
-    ]
-   },
-   {
-    "name": "Solid White",
-    "code": "058",
-    "price": 0,
-    "avail": [
-     false,
-     false,
-     true
-    ]
-   }
-  ]
- },
  "/content/dam/malaysia/price-list-maintenance-packages/hilux-bev/march-2026/v2/1.0-pm-(ipte-cpte)-hilux-bev-price-list.pdf": {
   "cols": [
    "Hilux D/Cab BEV 4x4"
@@ -741,97 +652,6 @@
    }
   ]
  },
- "/content/dam/malaysia/price-list-maintenance-packages/fortuner/july-2026/v4/1.0-pm-(ipte)-fortuner-price-list.pdf": {
-  "cols": [
-   "2.4 A/T 4x4",
-   "2.8 VRZ A/T 4x4",
-   "2.7 SRZ A/T 4x4"
-  ],
-  "rows": [
-   {
-    "name": "Bronze Mica Metallic with Black Roof",
-    "code": "2VM",
-    "price": 1500,
-    "avail": [
-     false,
-     true,
-     false
-    ],
-    "star": true
-   },
-   {
-    "name": "Super White 2 with Black Roof",
-    "code": "2UE",
-    "price": 1500,
-    "avail": [
-     false,
-     true,
-     false
-    ],
-    "star": true
-   },
-   {
-    "name": "Bronze Mica Metallic",
-    "code": "4T3",
-    "price": 0,
-    "avail": [
-     true,
-     false,
-     true
-    ]
-   },
-   {
-    "name": "Super White 2",
-    "code": "040",
-    "price": 0,
-    "avail": [
-     true,
-     false,
-     true
-    ]
-   },
-   {
-    "name": "Silver Metallic",
-    "code": "1D4",
-    "price": 0,
-    "avail": [
-     true,
-     true,
-     true
-    ]
-   },
-   {
-    "name": "Attitude Black",
-    "code": "218",
-    "price": 0,
-    "avail": [
-     true,
-     true,
-     true
-    ]
-   },
-   {
-    "name": "Medium Silver Metallic",
-    "code": "1F8",
-    "price": 0,
-    "avail": [
-     true,
-     true,
-     true
-    ]
-   },
-   {
-    "name": "Phantom Brown Metallic",
-    "code": "4W9",
-    "price": 0,
-    "avail": [
-     true,
-     true,
-     true
-    ]
-   }
-  ]
- },
  "/content/dam/malaysia/price-list-maintenance-packages/yaris/november-2026/1.0-pm(ipte)-yaris-price-list.pdf": {
   "cols": [
    "1.5E AT",
@@ -966,7 +786,187 @@
    }
   ]
  },
- "/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/1.0-pm-(ipte)(cpte)-hiace-slwb.pdf": {
+ "/content/dam/malaysia/price-list-maintenance-packages/hilux/january-2027/1.0-pm-(ipte)-hilux-price-list.pdf": {
+  "cols": [
+   "HILUX D/CAB GR-S",
+   "HILUX D/CAB",
+   "HILUX S/CAB"
+  ],
+  "rows": [
+   {
+    "name": "Crimson Spark Red Metallic",
+    "code": "3T6",
+    "price": 0,
+    "avail": [
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "name": "Attitude Black",
+    "code": "218",
+    "price": 0,
+    "avail": [
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "name": "Super White 2",
+    "code": "040",
+    "price": 0,
+    "avail": [
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "name": "Bronze Mica Metallic",
+    "code": "4T3",
+    "price": 0,
+    "avail": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "name": "Phantom Brown Metallic",
+    "code": "4W9",
+    "price": 0,
+    "avail": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "name": "Medium Silver Metallic",
+    "code": "1F8",
+    "price": 0,
+    "avail": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "name": "Silver Metallic",
+    "code": "1D4",
+    "price": 0,
+    "avail": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "name": "Solid White",
+    "code": "058",
+    "price": 0,
+    "avail": [
+     false,
+     false,
+     true
+    ]
+   }
+  ]
+ },
+ "/content/dam/malaysia/price-list-maintenance-packages/fortuner/january-2027/1.0-pm-(ipte)-fortuner-price-list.pdf": {
+  "cols": [
+   "2.4 A/T 4x4",
+   "2.8 VRZ A/T 4x4",
+   "2.7 SRZ A/T 4x4"
+  ],
+  "rows": [
+   {
+    "name": "Bronze Mica Metallic with Black Roof",
+    "code": "2VM",
+    "price": 1500,
+    "avail": [
+     false,
+     true,
+     false
+    ],
+    "star": true
+   },
+   {
+    "name": "Super White 2 with Black Roof",
+    "code": "2UE",
+    "price": 1500,
+    "avail": [
+     false,
+     true,
+     false
+    ],
+    "star": true
+   },
+   {
+    "name": "Bronze Mica Metallic",
+    "code": "4T3",
+    "price": 0,
+    "avail": [
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "name": "Super White 2",
+    "code": "040",
+    "price": 0,
+    "avail": [
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "name": "Silver Metallic",
+    "code": "1D4",
+    "price": 0,
+    "avail": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "name": "Attitude Black",
+    "code": "218",
+    "price": 0,
+    "avail": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "name": "Medium Silver Metallic",
+    "code": "1F8",
+    "price": 0,
+    "avail": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "name": "Phantom Brown Metallic",
+    "code": "4W9",
+    "price": 0,
+    "avail": [
+     true,
+     true,
+     true
+    ]
+   }
+  ]
+ },
+ "/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/january-2027/1.0-pm-(ipte)(cpte)-slwb.pdf": {
   "cols": [
    "HIACE SLWB 2.8D AT WINDOW VAN"
   ],
